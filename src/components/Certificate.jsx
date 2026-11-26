@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FiArrowUpRight, FiX } from "react-icons/fi";
 import useScrollReveal from "../hooks/useScrollReveal";
 
 import Dibimbingdata from "../assets/dibimbing.png";
@@ -272,7 +273,7 @@ const certificates = [
     link: "https://drive.google.com/drive/folders/1M65gfTOgRRHrrj6FeNNlnJ2cNa9kesD2?usp=sharing",
   },
   {
-    title: "Data Series Fair 17.0 - Data Engineering",
+    title: "Data Series Fair 17.0: Data Engineering",
     organizer: "Dibimbing",
     date: "February 2025",
     category: "Data Engineering",
@@ -397,12 +398,36 @@ const getCertificateTime = (dateText) => {
   return 0;
 };
 
+/* Introductory badges kept in the data but left off the page so the stronger certificates stand out. */
+const hiddenCertificates = new Set([
+  "Unleashing the Power of AI Agents",
+  "Large Language Model Basics",
+  "Mastering the Art of Prompting",
+  "AI Literacy",
+  "Exploring Artificial Intelligence",
+  "Interacting with AI",
+  "Getting Started with Artificial Intelligence",
+  "Introduction to Artificial Intelligence",
+  "Data Science Landscape",
+  "Getting Started with Data",
+  "Introduction to Data Concepts",
+  "Earn it! Accept it! Share it! | IBM SkillsBuild",
+]);
+
+/* "25 Jun 2026" and "July 2025" both display as "Jun 2026" / "Jul 2025". */
+const formatCertificateDate = (date) => {
+  const parts = date.trim().split(/\s+/);
+  const year = parts[parts.length - 1];
+  const month = parts[parts.length - 2] ?? "";
+  return month ? `${month.slice(0, 3)} ${year}` : year;
+};
+
 const Certificate = () => {
   const [selectedCert, setSelectedCert] = useState(null);
   const [showAll, setShowAll] = useState(false);
   const revealRef = useScrollReveal();
 
-  const sortedCertificates = [...certificates].sort(
+  const sortedCertificates = certificates.filter((cert) => !hiddenCertificates.has(cert.title)).sort(
     (a, b) => getCertificateTime(b.date) - getCertificateTime(a.date),
   );
 
@@ -413,118 +438,84 @@ const Certificate = () => {
   return (
     <section
       id="certificates"
-      className="wave-divider relative overflow-hidden bg-[var(--bg-main)] py-14 md:py-16 text-[var(--text-main)] transition-colors duration-200"
+      className="relative bg-[var(--bg-main)] py-24 text-[var(--text-main)] transition-colors duration-200 md:py-32"
     >
-      <div ref={revealRef} className="container relative z-10 mx-auto px-6 pt-2 md:px-12 lg:px-24">
+      <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
-        <div className="reveal mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="clay-pill mb-3 inline-block bg-[var(--accent-soft)] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-main)]">
-              Certificates
-            </p>
-
-            <h2 className="text-3xl font-extrabold leading-tight text-[var(--text-main)] md:text-5xl">
-              Licenses & <span className="text-[var(--accent-main)]">Certifications</span>
-            </h2>
-
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
-              A collection of industry certifications that validate my skills across data science, database architectures, and artificial intelligence.
-            </p>
-          </div>
-
-          <div className="clay-card-static px-6 py-4 text-center">
-            <p className="text-3xl font-extrabold text-[var(--accent-main)]">
-              {sortedCertificates.length}+
-            </p>
-            <p className="text-xs font-semibold text-[var(--text-muted)]">
-              Total Certificates
+        <div className="reveal mb-14 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
+          <p className="font-mono text-xs leading-6 text-[var(--text-muted)]">
+            <span className="text-[var(--accent-main)]">04</span> — Certificates
+          </p>
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h2 className="text-[clamp(2.5rem,5.6vw,4.5rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
+                Licenses & Certifications
+              </h2>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
+                Courses and certificates in data analysis, SQL, Python, and AI. Select one to view it or verify it.
+              </p>
+            </div>
+            <p className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
+              <span className="font-display mr-2 text-3xl font-bold tracking-[-0.04em] text-[var(--text-main)]">{sortedCertificates.length}</span>
+              total certificates
             </p>
           </div>
         </div>
 
-        {/* Certificate Grid */}
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {/* Certificate list */}
+        <ul className="border-t border-[var(--border-main)]">
           {visibleCertificates.map((cert, index) => (
-            <article
+            <li
               key={`${cert.title}-${index}`}
-              className="reveal clay-card group overflow-hidden"
-              data-delay={(index % 6) * 70}
+              className="reveal group grid grid-cols-[72px_minmax(0,1fr)] items-center gap-x-5 gap-y-3 border-b border-[var(--border-main)] py-4 md:grid-cols-[96px_minmax(0,1fr)_180px_110px_auto]"
+              data-delay={(index % 6) * 60}
             >
-              {/* Image */}
               <button
                 type="button"
                 onClick={() => setSelectedCert(cert)}
-                className="relative block h-44 w-full overflow-hidden bg-[var(--bg-soft)] text-left"
-                style={{ borderRadius: "26px 26px 0 0" }}
+                className="block aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--border-main)] bg-[var(--bg-soft)]"
+                aria-label={`Preview ${cert.title}`}
               >
                 <img
                   src={cert.image}
-                  alt={cert.title}
+                  alt=""
+                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)]/50 via-transparent to-transparent" />
-
-                <span
-                  className="clay-pill absolute left-4 top-4 bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-bold text-[var(--accent-main)]"
-                  style={{ backdropFilter: "blur(6px)" }}
-                >
-                  {cert.category}
-                </span>
-
-                <div className="absolute inset-0 flex items-center justify-center bg-[var(--bg-main)]/35 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <span className="clay-pill bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-bold text-[var(--text-main)] shadow-md">
-                    Click to Preview
-                  </span>
-                </div>
               </button>
 
-              {/* Content */}
-              <div className="p-6">
-                <h3 className="line-clamp-2 text-base font-bold leading-snug text-[var(--text-main)] transition-colors duration-200 group-hover:text-[var(--accent-main)]">
-                  {cert.title}
-                </h3>
-
-                <p className="mt-2 text-xs font-bold text-[var(--accent-main)]">
-                  {cert.organizer}
-                </p>
-
-                <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                  {cert.date}
-                </p>
-
-                <div className="mt-5 flex gap-2.5 border-t border-[var(--border-soft)] pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCert(cert)}
-                    className="clay-button flex-1 bg-[var(--bg-card)] px-4 py-2 text-center text-xs font-bold text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--accent-main)]"
-                  >
-                    Preview
+              <div className="min-w-0">
+                <h3 className="text-lg font-medium leading-snug text-[var(--text-main)]">
+                  <button type="button" onClick={() => setSelectedCert(cert)} className="text-left hover:underline hover:decoration-[var(--accent-main)] hover:decoration-2 hover:underline-offset-4">
+                    {cert.title}
                   </button>
-
-                  <a
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="clay-button-primary flex-1 px-4 py-2 text-center text-xs font-bold"
-                    style={{ borderRadius: "14px" }}
-                  >
-                    Verify ↗
-                  </a>
-                </div>
+                </h3>
+                <p className="mt-0.5 text-base text-[var(--text-muted)]">{cert.organizer}</p>
               </div>
-            </article>
+
+              <p className="hidden font-mono text-xs text-[var(--accent-main)] md:block">{cert.category}</p>
+              <p className="col-start-2 font-mono text-xs text-[var(--text-muted)] md:col-start-auto md:text-right">{formatCertificateDate(cert.date)}</p>
+
+              <a
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="col-start-2 inline-flex items-center gap-1 justify-self-start text-sm font-medium text-[var(--text-soft)] underline decoration-[var(--border-main)] decoration-2 underline-offset-[5px] transition-colors hover:text-[var(--text-main)] hover:decoration-[var(--accent-main)] md:col-start-auto md:justify-self-end"
+              >
+                Verify <FiArrowUpRight className="text-xs" aria-hidden="true" />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
         {/* Show More Button */}
-        <div className="reveal mt-10 flex justify-center" data-delay="150">
+        <div className="reveal mt-8 flex justify-center" data-delay="150">
           <button
             type="button"
             onClick={() => setShowAll(!showAll)}
-            className="clay-button bg-[var(--bg-card)] px-6 py-3 text-xs font-bold text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--accent-main)]"
+            className="clay-button bg-[var(--bg-main)] px-6 py-3 text-sm font-medium text-[var(--text-soft)]"
           >
-            {showAll ? "Show Less Certificates" : "View All Certificates"}
+            {showAll ? "Show fewer certificates" : `View all ${sortedCertificates.length} certificates`}
           </button>
         </div>
       </div>
@@ -546,17 +537,17 @@ const Certificate = () => {
                   {selectedCert.title}
                 </h3>
                 <p className="text-xs text-[var(--text-muted)]">
-                  {selectedCert.organizer} • {selectedCert.date}
+                  {selectedCert.organizer} • {formatCertificateDate(selectedCert.date)}
                 </p>
               </div>
 
               <button
                 type="button"
-                className="clay-button flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--bg-soft)] text-xs text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--accent-main)]"
-                style={{ borderRadius: "50%" }}
+                className="clay-button flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--bg-soft)] text-sm text-[var(--text-soft)]"
                 onClick={() => setSelectedCert(null)}
+                aria-label="Close preview"
               >
-                ✕
+                <FiX aria-hidden="true" />
               </button>
             </div>
 
@@ -573,10 +564,9 @@ const Certificate = () => {
                 href={selectedCert.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="clay-button-primary inline-flex px-4 py-2 text-xs font-bold"
-                style={{ borderRadius: "14px" }}
+                className="clay-button-primary inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium"
               >
-                Open Certificate ↗
+                Open Certificate <FiArrowUpRight aria-hidden="true" />
               </a>
             </div>
           </div>

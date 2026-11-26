@@ -1,455 +1,122 @@
-import { useState, useRef } from "react";
-import PropTypes from "prop-types";
-import Fotodiri from "../assets/fotodiri.jpg";
+import Portrait from "../assets/bimo-portrait.webp";
 import useScrollReveal from "../hooks/useScrollReveal";
-import {
-  FiMail,
-  FiGithub,
-  FiLinkedin,
-  FiArrowUpRight,
-  FiRepeat,
-  FiRefreshCw,
-  FiCheckCircle,
-} from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
+import PropTypes from "prop-types";
+import useCountUp from "../hooks/useCountUp";
 
-const Hero = ({ recruiterMode = true }) => {
-  const githubPath = "https://github.com/bimoghanis";
-  const linkedinPath =
-    "https://www.linkedin.com/in/bimo-ghanis-surya-putra-wibowo-967667217";
+const stats = [
+  { value: 1, suffix: "+", label: "Years of experience" },
+  { value: 50, suffix: "M+", label: "Records migrated" },
+  { text: "S.Kom.", label: "Informatics, Telkom University" },
+];
 
+const headline = [
+  { word: "Junior" },
+  { word: "Data" },
+  { word: "&" },
+  { word: "Software", accent: true },
+  { word: "Engineer.", accent: true },
+];
+
+const StatValue = ({ value, suffix, text }) => {
+  const { count, countRef } = useCountUp(value ?? 0, 1600);
+  if (text) return <span>{text}</span>;
+  return (
+    <span ref={countRef}>
+      {count}
+      {suffix}
+    </span>
+  );
+};
+
+StatValue.propTypes = {
+  value: PropTypes.number,
+  suffix: PropTypes.string,
+  text: PropTypes.string,
+};
+
+const Hero = () => {
   const revealRef = useScrollReveal();
-
-  // 3D Card Interactive Display States (Controlled 100% by user motion)
-  const [rotationY, setRotationY] = useState(0);
-  const [tiltX, setTiltX] = useState(0);
-  const [tiltY, setTiltY] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const startXRef = useRef(0);
-  const currentRotRef = useRef(0);
-  const cardSceneRef = useRef(null);
-
-  const handleToggleFlip = () => {
-    setRotationY((prev) => (Math.abs(prev) > 90 ? 0 : 180));
-    setTiltX(0);
-    setTiltY(0);
-  };
-
-  const handleResetCenter = () => {
-    setRotationY(0);
-    setTiltX(0);
-    setTiltY(0);
-  };
-
-  // Subtle Mouse Hover Tilt
-  const handleMouseMove = (e) => {
-    if (isDragging || !cardSceneRef.current) return;
-    const rect = cardSceneRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    setTiltX(-(y / (rect.height / 2)) * 8);
-    setTiltY((x / (rect.width / 2)) * 8);
-  };
-
-  const handleMouseLeave = () => {
-    if (!isDragging) {
-      setTiltX(0);
-      setTiltY(0);
-    }
-  };
-
-  // Direct Mouse / Touch Drag Handlers (Natural 1:1 user motion)
-  const handlePointerDown = (e) => {
-    setIsDragging(true);
-    const clientX = e.clientX ?? (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
-    startXRef.current = clientX;
-    currentRotRef.current = rotationY;
-  };
-
-  const handlePointerMove = (e) => {
-    if (!isDragging) return;
-    const clientX = e.clientX ?? (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
-    const deltaX = clientX - startXRef.current;
-    let newRot = currentRotRef.current + deltaX * 0.65;
-    while (newRot > 180) newRot -= 360;
-    while (newRot < -180) newRot += 360;
-    setRotationY(newRot);
-  };
-
-  const handlePointerUp = () => {
-    setIsDragging(false);
-  };
-
-  const stats = [
-    {
-      number: "1",
-      suffix: "+",
-      title: "Years of Experience",
-      desc: "Hands-on in software & data migration",
-      icon: "▣",
-      color: "var(--clay-sky)",
-      ref: null,
-    },
-    {
-      number: "12",
-      suffix: "+",
-      title: "Completed Projects",
-      desc: "Web applications, analytics & ML models",
-      icon: "▤",
-      color: "var(--clay-mint)",
-      ref: null,
-    },
-    {
-      number: "Passed",
-      suffix: " 🎓",
-      title: "S.Kom. (Informatics)",
-      desc: "Yudisium Passed • Telkom University",
-      icon: "◎",
-      color: "var(--clay-lavender)",
-      ref: null,
-      isText: true,
-    },
-  ];
 
   return (
     <section
       id="home"
-      className="relative min-h-screen overflow-hidden bg-[var(--bg-main)] pb-16 pt-32 text-[var(--text-main)] transition-colors duration-200"
+      className="relative overflow-hidden bg-[var(--bg-main)] pb-4 pt-32 text-[var(--text-main)] transition-colors duration-200 md:pt-40"
     >
-      {/* Background Blobs */}
-      <div
-        className="floating-shape"
-        style={{
-          width: 300,
-          height: 300,
-          top: "10%",
-          left: "-5%",
-          background: "linear-gradient(135deg, var(--accent-main), var(--accent-secondary))",
-          opacity: 0.08,
-          animationDelay: "0s",
-        }}
-      />
-      <div
-        className="floating-shape"
-        style={{
-          width: 240,
-          height: 240,
-          top: "48%",
-          right: "-3%",
-          background: "linear-gradient(135deg, var(--accent-secondary), var(--clay-lavender))",
-          opacity: 0.06,
-          animationDelay: "-3.5s",
-        }}
-      />
-
+      <div className="hero-backdrop" aria-hidden="true" />
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
-        {/* Status Tag */}
-        <div className="reveal mb-5 flex items-center" data-delay="50">
-          <div className="clay-pill inline-flex items-center gap-2 bg-[var(--bg-card)] px-4 py-1.5 text-xs font-semibold text-[var(--text-soft)]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--success-main)] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--success-main)]" />
-            </span>
-            <span className="font-bold text-[var(--success-main)]">Yudisium Passed</span>
-            <span className="text-[var(--text-muted)]">• Ready for Full-Time Roles</span>
+        <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
+          {/* Portrait */}
+          <div className="reveal w-[180px] sm:w-[220px] md:w-[250px]" data-delay="50">
+            <img
+              src={Portrait}
+              alt="Portrait of Bimo Ghanis"
+              width="860"
+              height="873"
+              className="hero-portrait block h-auto w-full select-none"
+              draggable="false"
+            />
           </div>
-        </div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          {/* Left Content */}
-          <div>
-            <p
-              className="reveal clay-pill mb-4 inline-block bg-[var(--accent-soft)] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-main)]"
-              data-delay="100"
-            >
-              Data, software & analytics
-            </p>
-
-            <h1
-              className="reveal max-w-4xl text-4xl font-extrabold tracking-tight leading-[1.18] text-[var(--text-main)] md:text-5xl lg:text-6xl"
-              data-delay="180"
-            >
-              Junior <span className="text-[var(--accent-main)]">Data</span> &{" "}
-              <span className="text-[var(--accent-secondary)]">Software Engineer.</span>
-            </h1>
-
-            <p
-              className="reveal mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] md:text-lg"
-              data-delay="300"
-            >
-              Informatics graduate candidate from <span className="font-semibold text-[var(--text-main)]">Telkom University</span> with hands-on experience in multi-campus data migration, ETL documentation, Python analysis, and React applications.
-            </p>
-
-            {/* CTAs */}
-            <div className="reveal mt-8 flex flex-wrap items-center gap-3.5" data-delay="400">
-              <a
-                href="#contact"
-                className="clay-button-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-bold shadow-md"
-                style={{ borderRadius: "18px" }}
-              >
-                <FiMail className="text-base" />
-                Get in Touch
-              </a>
-
-              <a
-                href="#projects"
-                className="clay-button inline-flex items-center gap-2 bg-[var(--bg-card)] px-5 py-3 text-sm font-bold text-[var(--accent-main)] transition-all duration-200 hover:scale-105"
-              >
-                View Case Studies <FiArrowUpRight className="text-xs opacity-70" />
-              </a>
-
-              {!recruiterMode && (
-                <a
-                  href="#dev-gacha"
-                  className="clay-button inline-flex items-center gap-2 bg-[var(--bg-card)] px-5 py-3 text-sm font-bold text-[var(--accent-main)] transition-all duration-200 hover:scale-105"
+          <h1
+            className="mt-8 text-[clamp(3rem,7.6vw,7rem)] font-bold leading-[0.96] tracking-[-0.045em] text-[var(--text-main)] [text-wrap:balance]"
+            aria-label="Junior Data & Software Engineer."
+          >
+            {headline.map((item, index) => (
+              <span key={item.word} aria-hidden="true">
+                <span
+                  className={`word-rise ${item.accent ? "text-[var(--accent-main)]" : ""}`}
+                  style={{ animationDelay: `${180 + index * 90}ms` }}
                 >
-                  <span>🎴</span> Explore Dev-Mon
-                </a>
-              )}
-
-              <a
-                href={githubPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="clay-button inline-flex items-center gap-2 bg-[var(--bg-card)] px-5 py-3 text-sm font-bold text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--accent-main)]"
-              >
-                <FiGithub className="text-base" />
-                GitHub
-                <FiArrowUpRight className="text-xs opacity-60" />
-              </a>
-
-              <a
-                href={linkedinPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="clay-button inline-flex items-center gap-2 bg-[var(--bg-card)] px-5 py-3 text-sm font-bold text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--accent-secondary)]"
-              >
-                <FiLinkedin className="text-base" />
-                LinkedIn
-                <FiArrowUpRight className="text-xs opacity-60" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right: 3D Interactive Card Showcase + Minimal Floating Capsule Controller */}
-          <div className="reveal-right flex flex-col items-center lg:items-end select-none" data-delay="250">
-            {/* 3D Perspective Scene */}
-            <div
-              ref={cardSceneRef}
-              className="card-3d-scene w-full max-w-md cursor-grab active:cursor-grabbing select-none"
-              style={{ touchAction: "pan-y" }}
-              onMouseDown={handlePointerDown}
-              onMouseMove={(e) => {
-                if (isDragging) handlePointerMove(e);
-                else handleMouseMove(e);
-              }}
-              onMouseUp={handlePointerUp}
-              onMouseLeave={() => {
-                handlePointerUp();
-                handleMouseLeave();
-              }}
-              onTouchStart={handlePointerDown}
-              onTouchMove={handlePointerMove}
-              onTouchEnd={handlePointerUp}
-              title="Geser langsung kartu untuk memutar secara 3D!"
-            >
-              <div
-                className="card-3d-wrapper"
-                style={{
-                  transform: `rotateX(${tiltX}deg) rotateY(${rotationY + tiltY}deg)`,
-                  transition: isDragging ? "none" : "transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)",
-                }}
-              >
-                {/* ─── FRONT FACE: Profile Info Card ─── */}
-                <div className="card-3d-front bg-[var(--bg-card)] p-7">
-                  <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left">
-                    <div className="relative mb-5 sm:mb-0 sm:mr-5">
-                      <div
-                        className="absolute inset-0 rounded-full opacity-35 blur-lg"
-                        style={{ background: "var(--accent-main)" }}
-                      />
-
-                      <div
-                        className="relative h-24 w-24 overflow-hidden rounded-full p-1"
-                        style={{
-                          boxShadow: "var(--shadow-clay-icon)",
-                          background: "var(--bg-soft)",
-                        }}
-                      >
-                        <img
-                          src={Fotodiri}
-                          alt="Bimo Ghanis"
-                          className="h-full w-full rounded-full object-cover object-[center_22%] pointer-events-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <h2 className="text-2xl font-extrabold text-[var(--text-main)]">
-                        Bimo Ghanis
-                      </h2>
-                      <p className="mt-1 text-sm font-bold text-[var(--accent-main)]">
-                        B.Sc. in Informatics (S.Kom.)
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 space-y-2.5">
-                    {[
-                      { label: "Status", value: "Yudisium Passed (S.Kom.)", highlight: true },
-                      { label: "Location", value: "Depok / Jakarta, Indonesia" },
-                      { label: "Degree", value: "Bachelor of Computer Science" },
-                      { label: "Specialization", value: "Data Engineering • ML • Web Dev" },
-                    ].map((item, i) => (
-                      <div key={i} className="clay-inset grid gap-1 p-3 sm:grid-cols-[105px_1fr] sm:gap-3 text-xs">
-                        <p className="font-semibold text-[var(--text-soft)]">{item.label}</p>
-                        <p className={item.highlight ? "font-bold text-[var(--accent-main)]" : "text-[var(--text-muted)]"}>
-                          {item.value}
-                        </p>
-                      </div>
-                    ))}
-
-                    <div className="clay-inset grid gap-1 p-3 sm:grid-cols-[105px_1fr] sm:gap-3 text-xs">
-                      <p className="font-semibold text-[var(--text-soft)]">Availability</p>
-                      <div>
-                        <p className="font-bold text-[var(--success-main)]">Ready for Immediate Hire</p>
-                        <p className="text-[11px] text-[var(--text-muted)]">Full-time roles, contracts & projects</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* ─── BACK FACE: Developer Badge Backplate ─── */}
-                <div className="card-3d-back bg-[var(--bg-card)] p-7 flex flex-col justify-between">
-                  <div>
-                    {/* Header Pass */}
-                    <div className="flex items-center justify-between border-b border-[var(--border-soft)] pb-4">
-                      <div>
-                        <p className="text-[10px] font-extrabold tracking-widest text-[var(--accent-main)] uppercase">
-                          Telkom University Alumni
-                        </p>
-                        <h3 className="text-base font-black text-[var(--text-main)]">
-                          Digital Engineering Pass
-                        </h3>
-                      </div>
-                      <div className="clay-icon-box flex h-10 w-10 items-center justify-center bg-[var(--accent-soft)] text-[var(--accent-main)] font-black text-xs">
-                        S.Kom
-                      </div>
-                    </div>
-
-                    {/* Badge Core Attributes */}
-                    <div className="mt-4 space-y-2 text-xs">
-                      <div className="clay-inset p-3">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Candidate Code</p>
-                        <p className="font-mono font-bold text-[var(--accent-main)] text-sm">BG-INFORMATICS-2026</p>
-                      </div>
-
-                      <div className="clay-inset p-3">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Core Technical Stack</p>
-                        <div className="flex flex-wrap gap-1">
-                          {["Python", "React", "SQL", "Pentaho ETL", "PyTorch", "Tailwind"].map((tech, idx) => (
-                            <span key={idx} className="clay-pill bg-[var(--bg-card)] px-2 py-0.5 text-[10px] font-bold text-[var(--text-soft)]">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="clay-inset p-3">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Engineering Mindset</p>
-                        <p className="text-[11px] italic leading-relaxed text-[var(--text-soft)]">
-                          &ldquo;Transforming complex data structures into scalable, high-impact digital systems.&rdquo;
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Footer Badge Status */}
-                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border-soft)] pt-3 text-[11px]">
-                    <span className="flex items-center gap-1.5 font-bold text-[var(--success-main)]">
-                      <FiCheckCircle /> Yudisium Passed
-                    </span>
-                    <span className="font-mono text-xs text-[var(--text-muted)]">
-                      ID: #967667217
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* ─── MINIMAL FLOATING CONTROLLER (Flip & Reset Sentris) ─── */}
-            <div className="clay-pill mt-4 flex w-full max-w-md items-center justify-between bg-[var(--bg-card)] px-4 py-2.5 shadow-md">
-              {/* Flip Button */}
-              <button
-                type="button"
-                onClick={handleToggleFlip}
-                className="clay-button inline-flex items-center gap-2 bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-main)] hover:bg-[var(--accent-main)] hover:text-white transition-all"
-                title="Flip between Front & Back"
-              >
-                <FiRepeat className="text-xs" />
-                <span>{Math.abs(rotationY) > 90 ? "Lihat Depan" : "🔄 Flip 3D"}</span>
-              </button>
-
-              <span className="text-[11px] font-semibold text-[var(--text-muted)] hidden sm:inline">
-                Geser kartu untuk memutar
+                  {item.word}
+                </span>
+                {index < headline.length - 1 ? " " : ""}
               </span>
+            ))}
+          </h1>
 
-              {/* Reset Sentris Button */}
-              <button
-                type="button"
-                onClick={handleResetCenter}
-                className="clay-button inline-flex items-center gap-1.5 bg-[var(--bg-soft)] px-3.5 py-1.5 text-xs font-bold text-[var(--text-soft)] hover:text-[var(--accent-main)] hover:bg-[var(--accent-soft)] transition-all"
-                title="Kembalikan kartu ke posisi sentris tengah (0°)"
-              >
-                <FiRefreshCw className="text-xs text-[var(--accent-main)]" />
-                <span>Reset Sentris</span>
-              </button>
-            </div>
+          <p
+            className="reveal mt-7 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl"
+            data-delay="220"
+          >
+            I work across data migration, ETL, analysis, and React, turning messy data into systems people can use.
+          </p>
+
+          <div className="reveal mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" data-delay="300">
+            <a
+              href="#contact"
+              className="clay-button-primary inline-flex items-center gap-2 px-8 py-4 text-base font-semibold"
+            >
+              Get in Touch
+            </a>
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 text-base font-medium text-[var(--text-soft)] transition-colors hover:text-[var(--text-main)]"
+            >
+              View my work
+              <FiArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
-        {/* Stats Strip */}
-        <div className="reveal clay-card-static mt-12 grid overflow-hidden md:grid-cols-3" data-delay="450">
+        {/* Stats */}
+        <dl className="reveal mx-auto mt-20 grid max-w-5xl border-t border-[var(--border-main)] text-center sm:grid-cols-3" data-delay="380">
           {stats.map((stat, index) => (
             <div
-              key={index}
-              className={`flex items-center gap-4.5 p-6 ${
-                index !== stats.length - 1
-                  ? "border-b border-[var(--border-soft)] md:border-b-0 md:border-r"
-                  : ""
-              }`}
+              key={stat.label}
+              className={`py-7 ${index !== 0 ? "border-t border-[var(--border-main)] sm:border-l sm:border-t-0" : ""}`}
             >
-              <div
-                className="clay-icon-box flex h-13 w-13 shrink-0 items-center justify-center text-2xl text-[var(--accent-main)]"
-                style={{ background: stat.color }}
-              >
-                {stat.icon}
-              </div>
-
-              <div>
-                <h3
-                  ref={stat.ref}
-                  className="text-3xl font-extrabold text-[var(--text-main)]"
-                >
-                  {stat.isText ? stat.number : stat.number}
-                  {stat.suffix}
-                </h3>
-                <p className="mt-0.5 font-bold text-xs text-[var(--text-soft)]">
-                  {stat.title}
-                </p>
-                <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                  {stat.desc}
-                </p>
-              </div>
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="font-display m-0 text-[clamp(2.5rem,4.8vw,4rem)] font-bold leading-none tracking-[-0.05em] text-[var(--text-main)] tabular-nums">
+                <StatValue value={stat.value} suffix={stat.suffix} text={stat.text} />
+              </dd>
+              <p className="mt-3 text-base text-[var(--text-muted)]" aria-hidden="true">{stat.label}</p>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
 };
 
 export default Hero;
-
-Hero.propTypes = {
-  recruiterMode: PropTypes.bool,
-};

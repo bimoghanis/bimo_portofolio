@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import PropTypes from "prop-types";
 import useScrollReveal from "../hooks/useScrollReveal";
 import { FiArrowUpRight, FiX } from "react-icons/fi";
 
@@ -14,7 +15,7 @@ const projects = [
   {
     title: "Service Operations Data Analysis",
     category: "Data",
-    date: "October 2025",
+    date: "Oct 2025",
     description: "Analyzed 2,666 service-operation records, cleaned missing AI fields to 1,986 usable rows, and identified a 15% night-session satisfaction drop to inform staffing and response monitoring.",
     image: serviceopertation,
     tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
@@ -40,7 +41,7 @@ const projects = [
   {
     title: "NLP Sentiment Analysis",
     category: "Machine Learning",
-    date: "December 2025",
+    date: "Dec 2025",
     description: "Built and evaluated a DistilBERT sentiment classifier for Amazon reviews, documenting preprocessing, training, and error analysis with Hugging Face and PyTorch.",
     image: sentimentAnalysisThumb,
     tech: ["Python", "PyTorch", "Hugging Face", "DistilBERT"],
@@ -56,7 +57,7 @@ const projects = [
   {
     title: "House Price Prediction",
     category: "Machine Learning",
-    date: "December 2025",
+    date: "Dec 2025",
     description: "Trained a house-price regression model and used a Genetic Algorithm to compare feature subsets in a reproducible Google Colab workflow.",
     image: HousePriceThumb,
     tech: ["Python", "Scikit-learn", "Genetic Algorithm", "Colab"],
@@ -72,7 +73,7 @@ const projects = [
   {
     title: "Aldiora Clinic Website",
     category: "Web",
-    date: "December 2025 - March 2026",
+    date: "Dec 2025 – Mar 2026",
     description: "Built and shipped a responsive clinic website with service pages, mobile-first layouts, and reusable React/Tailwind components.",
     image: ClinicImage,
     tech: ["React", "Vite", "Tailwind CSS"],
@@ -80,9 +81,9 @@ const projects = [
     actionLabel: "Live Demo",
   },
   {
-    title: "Sistem Pemilihan Kelompok",
+    title: "Group Selection System",
     category: "Web",
-    date: "December 2024",
+    date: "Dec 2024",
     description: "Built a Next.js web app that automates group selection with combination and permutation logic in a browser-ready interface.",
     image: Webpemilihankel,
     tech: ["Next.js", "Algorithm", "Web App"],
@@ -93,7 +94,7 @@ const projects = [
   {
     title: "Telkom University National Campus",
     category: "Data",
-    date: "July 2023 - September 2024",
+    date: "Jul 2023 – Sep 2024",
     description: "Mapped database structures across Telkom University branch campuses and documented ETL flows for the TUNC migration project using DBeaver and Pentaho PDI.",
     image: Logotunc,
     tech: ["DBeaver", "Pentaho PDI", "ETL", "Database"],
@@ -103,7 +104,7 @@ const projects = [
   {
     title: "Leg5 Mobile App",
     category: "Mobile",
-    date: "January - March 2023",
+    date: "Jan – Mar 2023",
     description: "Built an Android street-food forum connecting users with local vendors through Kotlin and Firebase.",
     image: Leg5appandro,
     tech: ["Kotlin", "Firebase", "Android"],
@@ -115,50 +116,177 @@ const projects = [
 
 const filters = ["All", "Web", "Data", "Machine Learning", "Mobile"];
 
+/* Accent taken from a project screenshot: the most saturated pixel of a 24x24 thumbnail,
+   darkened for light mode or lightened for dark mode so text stays readable. */
+const colorCache = new Map();
+const readDominantColor = (src) =>
+  new Promise((resolve) => {
+    if (colorCache.has(src)) return resolve(colorCache.get(src));
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 24;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, 24, 24);
+        const data = ctx.getImageData(0, 0, 24, 24).data;
+        let best = null;
+        let bestScore = -1;
+        for (let i = 0; i < data.length; i += 4) {
+          const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          const sat = max ? (max - min) / max : 0;
+          const val = max / 255;
+          const score = sat * 1.4 + val * 0.3;
+          if (score > bestScore) {
+            bestScore = score;
+            best = [r, g, b];
+          }
+        }
+        const result = bestScore >= 0.35 ? best : null;
+        colorCache.set(src, result);
+        resolve(result);
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+
+const toReadableAccent = ([r, g, b], dark) => {
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  const adjust = (v) => {
+    if (dark) return Math.round(lum < 0.55 ? v + (255 - v) * 0.35 : v);
+    return Math.round(lum > 0.4 ? v * 0.55 : v);
+  };
+  return `rgb(${adjust(r)}, ${adjust(g)}, ${adjust(b)})`;
+};
+
+const linkStyle =
+  "inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-soft)] underline decoration-[var(--border-main)] decoration-2 underline-offset-[5px] transition-colors hover:text-[var(--text-main)] hover:decoration-[var(--accent-main)]";
+
+const ProjectActions = ({ project, onCaseStudy }) => {
+  const hasDemo = project.demo && project.demo !== "#";
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      {project.caseStudy && (
+        <button type="button" onClick={onCaseStudy} className="clay-button-primary px-4 py-2 text-sm font-medium">
+          Case Study
+        </button>
+      )}
+      {hasDemo && (
+        <a href={project.demo} target="_blank" rel="noopener noreferrer" className={linkStyle}>
+          {project.caseStudy && project.actionLabel === "Case Study" ? "Source materials" : project.actionLabel} <FiArrowUpRight className="text-xs" aria-hidden="true" />
+        </a>
+      )}
+      {project.github && (
+        <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkStyle}>
+          GitHub <FiArrowUpRight className="text-xs" aria-hidden="true" />
+        </a>
+      )}
+      {!project.github && !hasDemo && !project.caseStudy && (
+        <span className="font-mono text-xs text-[var(--text-muted)]">Private project</span>
+      )}
+    </div>
+  );
+};
+
+ProjectActions.propTypes = {
+  project: PropTypes.object.isRequired,
+  onCaseStudy: PropTypes.func.isRequired,
+};
+
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [activeIndex, setActiveIndex] = useState(0);
   const [activeCaseStudy, setActiveCaseStudy] = useState(null);
   const [activeInsight, setActiveInsight] = useState("quality");
   const revealRef = useScrollReveal();
+  const sectionRef = useRef(null);
+  const hoverToken = useRef(0);
 
   const filteredProjects =
     activeFilter === "All"
       ? projects
       : projects.filter((project) => project.category === activeFilter);
+  const activeProject = filteredProjects[Math.min(activeIndex, filteredProjects.length - 1)];
+
+  const openCaseStudy = (project) => {
+    setActiveCaseStudy(project);
+    setActiveInsight("quality");
+  };
+
+  const clearAccent = () => {
+    hoverToken.current += 1;
+    const el = sectionRef.current;
+    if (!el) return;
+    el.style.removeProperty("--accent-main");
+    el.style.removeProperty("--project-tint");
+  };
+
+  const showProject = async (index) => {
+    setActiveIndex(index);
+    const project = filteredProjects[index];
+    if (!project?.image) return;
+    const token = ++hoverToken.current;
+    const rgb = await readDominantColor(project.image);
+    const el = sectionRef.current;
+    if (!el || token !== hoverToken.current) return;
+    if (!rgb) {
+      clearAccent();
+      return;
+    }
+    const dark = document.documentElement.classList.contains("dark");
+    el.style.setProperty("--accent-main", toReadableAccent(rgb, dark));
+    el.style.setProperty("--project-tint", `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${dark ? 0.1 : 0.06})`);
+  };
 
   return (
     <section
       id="projects"
-      className="wave-divider relative overflow-hidden bg-[var(--bg-main)] py-14 md:py-16 text-[var(--text-main)] transition-colors duration-200"
+      ref={sectionRef}
+      className="relative bg-[var(--bg-main)] py-24 text-[var(--text-main)] transition-colors duration-200 md:py-32"
     >
-      <div ref={revealRef} className="container relative z-10 mx-auto px-6 pt-2 md:px-12 lg:px-24">
+      <div
+        className="pointer-events-none absolute inset-0 transition-[background-color] duration-500 motion-reduce:transition-none"
+        style={{ backgroundColor: "var(--project-tint, transparent)" }}
+        aria-hidden="true"
+      />
+      <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
-        <div className="reveal mb-10">
-          <p className="clay-pill mb-3 inline-block bg-[var(--accent-soft)] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-main)]">
-            Featured Projects
+        <div className="reveal mb-14 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
+          <p className="font-mono text-xs leading-6 text-[var(--text-muted)]">
+            <span className="text-[var(--accent-main)]">02</span> — Projects
           </p>
 
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="text-3xl font-extrabold leading-tight text-[var(--text-main)] md:text-5xl">
-                Selected Engineering Works.
+              <h2 className="text-[clamp(2.5rem,5.6vw,4.5rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
+                Featured Projects
               </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
-                Case studies, shipped interfaces, and data workflows across analytics, machine learning, and software engineering.
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
+                Data analysis, machine learning, web, and mobile projects. Pick one to see what it does, the tools behind it, and a link to the work.
               </p>
             </div>
 
-            {/* Filter Buttons */}
-            <div className="flex flex-wrap gap-2.5">
+            {/* Filters */}
+            <div className="flex flex-wrap gap-x-5 gap-y-2" role="group" aria-label="Filter projects">
               {filters.map((filter) => (
                 <button
                   key={filter}
                   type="button"
-                  onClick={() => setActiveFilter(filter)}
-                  className={`clay-pill px-4 py-2 text-xs font-bold transition-all duration-200 ${
+                  aria-pressed={activeFilter === filter}
+                  onClick={() => {
+                    setActiveFilter(filter);
+                    setActiveIndex(0);
+                    clearAccent();
+                  }}
+                  className={`text-base transition-colors duration-200 ${
                     activeFilter === filter
-                      ? "bg-[var(--accent-main)] text-white shadow-md"
-                      : "bg-[var(--bg-card)] text-[var(--text-soft)] hover:text-[var(--accent-main)]"
+                      ? "font-medium text-[var(--text-main)] underline decoration-[var(--accent-main)] decoration-2 underline-offset-[6px]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
                   {filter}
@@ -168,114 +296,112 @@ const Projects = () => {
           </div>
         </div>
 
-        {/* Project Grid */}
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filteredProjects.map((project, index) => (
-            <article
-              key={`${project.title}-${activeFilter}-${index}`}
-              className="reveal clay-card group flex h-full flex-col overflow-hidden"
-              data-delay={(index % 6) * 80}
-            >
-              {/* Image */}
-              <div className="relative h-50 overflow-hidden bg-[var(--bg-soft)]" style={{ borderRadius: "26px 26px 0 0" }}>
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center text-xs text-[var(--text-muted)]">
-                    No Image Provided
-                  </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)]/50 via-transparent to-transparent" />
-                <span className="clay-pill absolute left-4 top-4 bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-bold text-[var(--accent-main)]" style={{ backdropFilter: "blur(6px)" }}>
-                  {project.category}
-                </span>
-              </div>
-
-              {/* Content */}
-              <div className="flex flex-1 flex-col p-6">
-                <p className="mb-2 text-xs font-bold text-[var(--accent-main)]">{project.date}</p>
-                <h3 className="text-lg font-bold text-[var(--text-main)] transition-colors duration-200 group-hover:text-[var(--accent-main)]">
-                  {project.title}
-                </h3>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">{project.description}</p>
-
-                {/* Tech Stack */}
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.tech.map((item, idx) => (
-                    <span key={idx} className="clay-pill skill-glow bg-[var(--bg-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-soft)]">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Buttons */}
-                <div className="mt-5 flex gap-2.5">
-                  {project.caseStudy && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveCaseStudy(project);
-                        setActiveInsight("quality");
-                      }}
-                      className="clay-button flex-1 bg-[var(--bg-card)] px-4 py-2 text-center text-xs font-bold text-[var(--accent-main)] transition-colors duration-200 hover:text-[var(--accent-secondary)]"
-                      style={{ borderRadius: "14px" }}
+        {/* List + preview */}
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-14">
+          <ol className="border-t border-[var(--border-main)]" onMouseLeave={clearAccent}>
+            {filteredProjects.map((project, index) => {
+              const isActive = activeProject === project;
+              return (
+                <li
+                  key={`${project.title}-${activeFilter}`}
+                  className="reveal border-b border-[var(--border-main)]"
+                  data-delay={(index % 6) * 60}
+                >
+                  <button
+                    type="button"
+                    onMouseEnter={() => showProject(index)}
+                    onFocus={() => showProject(index)}
+                    onClick={() => showProject(index)}
+                    aria-current={isActive ? "true" : undefined}
+                    className="grid w-full grid-cols-[40px_minmax(0,1fr)_auto] items-baseline gap-3 py-6 text-left"
+                  >
+                    <span className="font-mono text-xs text-[var(--text-muted)]">{String(index + 1).padStart(2, "0")}</span>
+                    <span
+                      className={`font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.035em] transition-colors duration-200 ${
+                        isActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
+                      }`}
                     >
-                      Case Study
-                    </button>
-                  )}
-                  {project.demo && project.demo !== "#" && (
-                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="clay-button-primary flex-1 px-4 py-2 text-center text-xs font-bold" style={{ borderRadius: "14px" }}>
-                      {project.actionLabel}
-                    </a>
-                  )}
-                  {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="clay-button flex-1 bg-[var(--bg-card)] px-4 py-2 text-center text-xs font-bold text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--accent-main)]">
-                      GitHub
-                    </a>
-                  )}
-                  {!project.github && (!project.demo || project.demo === "#") && (
-                    <span className="clay-pill bg-[var(--bg-soft)] px-4 py-2 text-center text-xs font-semibold text-[var(--text-muted)] w-full">Private Project</span>
-                  )}
+                      {project.title}
+                    </span>
+                    <span className="hidden text-right font-mono text-xs leading-5 text-[var(--text-muted)] sm:block">
+                      <span className="block text-[var(--accent-main)]">{project.category}</span>
+                      {project.date}
+                    </span>
+                  </button>
+
+                  {/* Mobile: details inline */}
+                  <div className="grid gap-4 pb-6 pl-[48px] lg:hidden">
+                    {project.image && (
+                      <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-[16/9] w-full rounded-xl border border-[var(--border-main)] object-cover object-top" />
+                    )}
+                    <p className="font-mono text-xs text-[var(--accent-main)]">{project.category} · {project.date}</p>
+                    <p className="text-[17px] leading-relaxed text-[var(--text-muted)]">{project.description}</p>
+                    <ProjectActions project={project} onCaseStudy={() => openCaseStudy(project)} />
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+
+          {/* Desktop: sticky preview of the hovered project */}
+          {activeProject && (
+            <aside key={activeProject.title} className="fade-swap sticky top-28 hidden lg:block" aria-live="polite">
+              {activeProject.image ? (
+                <img
+                  src={activeProject.image}
+                  alt={`${activeProject.title} screenshot`}
+                  className="aspect-[4/3] w-full rounded-2xl border border-[var(--border-main)] bg-[var(--bg-soft)] object-cover object-top"
+                />
+              ) : (
+                <div className="grid aspect-[4/3] w-full place-items-center rounded-2xl border border-[var(--border-main)] bg-[var(--bg-soft)] text-xs text-[var(--text-muted)]">
+                  No image provided
                 </div>
+              )}
+              <p className="mt-5 flex gap-4 font-mono text-xs text-[var(--text-muted)]">
+                <span className="text-[var(--accent-main)]">{activeProject.category}</span>
+                <span>{activeProject.date}</span>
+              </p>
+              <p className="mt-4 text-[17px] leading-relaxed text-[var(--text-muted)]">{activeProject.description}</p>
+              <p className="mt-4 font-mono text-xs leading-relaxed text-[var(--text-soft)]">
+                {activeProject.tech.join("  /  ")}
+              </p>
+              <div className="mt-6">
+                <ProjectActions project={activeProject} onCaseStudy={() => openCaseStudy(activeProject)} />
               </div>
-            </article>
-          ))}
+            </aside>
+          )}
         </div>
 
         {activeCaseStudy && (
           <div
-            className="fixed inset-0 z-[70] grid place-items-center bg-black/60 px-5 py-8 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] grid place-items-center bg-[var(--bg-overlay)] px-5 py-8 backdrop-blur-sm"
             role="presentation"
             onClick={(event) => {
               if (event.target === event.currentTarget) setActiveCaseStudy(null);
             }}
           >
             <article
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[28px] border border-[var(--border-soft)] bg-[var(--bg-main)] p-6 text-[var(--text-main)] shadow-2xl md:p-8"
+              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-main)] bg-[var(--bg-main)] p-6 text-[var(--text-main)] shadow-2xl md:p-8"
               role="dialog"
               aria-modal="true"
               aria-labelledby="case-study-title"
             >
               <div className="flex items-start justify-between gap-5">
                 <div>
-                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-main)]">Case Study</p>
-                  <h3 id="case-study-title" className="text-2xl font-extrabold md:text-3xl">{activeCaseStudy.title}</h3>
+                  <p className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-main)]">Case Study</p>
+                  <h3 id="case-study-title" className="text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{activeCaseStudy.title}</h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveCaseStudy(null)}
                   aria-label="Close case study"
-                  className="clay-button flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--bg-card)] text-lg text-[var(--text-soft)] hover:text-[var(--accent-main)]"
+                  className="clay-button flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--bg-main)] text-lg text-[var(--text-soft)]"
                 >
-                  <FiX />
+                  <FiX aria-hidden="true" />
                 </button>
               </div>
 
-              <img src={activeCaseStudy.image} alt="" className="mt-6 h-48 w-full rounded-2xl object-cover md:h-60" />
+              <img src={activeCaseStudy.image} alt="" className="mt-6 h-48 w-full rounded-xl border border-[var(--border-main)] object-cover object-top md:h-60" />
 
               <div className="mt-7 grid gap-5">
                 {[
@@ -285,17 +411,17 @@ const Projects = () => {
                   ["Result", activeCaseStudy.caseStudy.result],
                 ].map(([label, copy]) => (
                   <div key={label}>
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-main)]">{label}</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-main)]">{label}</p>
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)] md:text-base">{copy}</p>
                   </div>
                 ))}
               </div>
 
               {activeCaseStudy.caseStudy.insightViews && (
-                <div className="mt-8 rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-card-soft)] p-5">
+                <div className="mt-8 rounded-xl border border-[var(--border-main)] bg-[var(--bg-card-soft)] p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-main)]">Data snapshot</p>
+                      <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-main)]">Data snapshot</p>
                       <p className="mt-1 text-sm text-[var(--text-muted)]">Switch the view to inspect the key finding.</p>
                     </div>
                     <div className="flex gap-2">
@@ -304,7 +430,7 @@ const Projects = () => {
                           key={key}
                           type="button"
                           onClick={() => setActiveInsight(key)}
-                          className={`clay-pill px-3 py-1.5 text-xs font-bold ${activeInsight === key ? "bg-[var(--accent-main)] text-white" : "bg-[var(--bg-card)] text-[var(--text-soft)]"}`}
+                          className={`clay-pill px-3 py-1.5 text-xs font-medium ${activeInsight === key ? "border-transparent bg-[var(--accent-main)] text-[var(--text-inverted)]" : "bg-[var(--bg-main)] text-[var(--text-soft)]"}`}
                         >
                           {label}
                         </button>
@@ -319,7 +445,7 @@ const Projects = () => {
                           <strong className="text-[var(--accent-main)]">{insight.value}</strong>
                         </div>
                         <div className="h-2.5 overflow-hidden rounded-full bg-[var(--bg-soft)]">
-                          <div className="h-full rounded-full bg-gradient-to-r from-[var(--accent-main)] to-[var(--accent-secondary)]" style={{ width: `${insight.percent}%` }} />
+                          <div className="h-full rounded-full bg-[var(--accent-main)]" style={{ width: `${insight.percent}%` }} />
                         </div>
                       </div>
                     ))}
@@ -329,19 +455,19 @@ const Projects = () => {
 
               <div className="mt-8 flex flex-wrap gap-2">
                 {activeCaseStudy.tech.map((item) => (
-                  <span key={item} className="clay-pill bg-[var(--bg-soft)] px-3 py-1 text-xs font-semibold text-[var(--text-soft)]">{item}</span>
+                  <span key={item} className="rounded-full border border-[var(--border-main)] px-3 py-1 font-mono text-xs text-[var(--text-soft)]">{item}</span>
                 ))}
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {activeCaseStudy.demo && activeCaseStudy.demo !== "#" && (
-                  <a href={activeCaseStudy.demo} target="_blank" rel="noopener noreferrer" className="clay-button-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-bold" style={{ borderRadius: "14px" }}>
-                    Open source material <FiArrowUpRight />
+                  <a href={activeCaseStudy.demo} target="_blank" rel="noopener noreferrer" className="clay-button-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium">
+                    Open source material <FiArrowUpRight aria-hidden="true" />
                   </a>
                 )}
                 {activeCaseStudy.github && (
-                  <a href={activeCaseStudy.github} target="_blank" rel="noopener noreferrer" className="clay-button inline-flex items-center gap-2 bg-[var(--bg-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-soft)]" style={{ borderRadius: "14px" }}>
-                    View GitHub <FiArrowUpRight />
+                  <a href={activeCaseStudy.github} target="_blank" rel="noopener noreferrer" className="clay-button inline-flex items-center gap-2 bg-[var(--bg-main)] px-4 py-2.5 text-sm font-medium text-[var(--text-soft)]">
+                    View GitHub <FiArrowUpRight aria-hidden="true" />
                   </a>
                 )}
               </div>

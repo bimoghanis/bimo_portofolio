@@ -1,3 +1,4 @@
+import { FiAward, FiMapPin } from "react-icons/fi";
 import useScrollReveal from "../hooks/useScrollReveal";
 
 const About = () => {
@@ -18,113 +19,90 @@ const About = () => {
     },
   ];
 
-  const softSkills = [
-    { title: "Problem Solving", desc: "Able to break down complex business problems into clear technical solutions.", color: "var(--clay-sky)" },
-    { title: "Data-Driven Thinking", desc: "Comfortable using quantitative data and metrics to guide engineering decisions.", color: "var(--clay-mint)" },
-    { title: "Cross-Functional Collaboration", desc: "Experienced working with multidisciplinary teams, stakeholders, and practicum students.", color: "var(--clay-lavender)" },
-    { title: "Fast Learner & Adaptable", desc: "Quick to master modern tech stacks, libraries, and enterprise database ecosystems.", color: "var(--clay-rose)" },
-  ];
 
   const education = [
     {
       title: "Telkom University",
       degree: "Bachelor of Computer Science in Informatics (S.Kom.)",
-      duration: "2024 - 2025",
+      duration: "Aug 2024 – 2026",
       location: "Bandung, West Java",
-      badge: "🎓 Yudisium Passed (Awaiting Graduation)",
+      badge: "Graduated",
       badgeColor: "var(--success-main)",
-      detail: "Completed Bachelor's degree in Informatics with a strong emphasis on Software Engineering, Data Analytics, ETL pipelines, and Machine Learning systems.",
+      detail: "Focus on software engineering, data analytics, ETL, and machine learning.",
     },
     {
       title: "Telkom University",
       degree: "Diploma in Software Engineering (A.Md.Kom.)",
-      duration: "2021 - 2024",
+      duration: "Aug 2021 – 2024",
       location: "Bandung, West Java",
-      badge: "🌟 Cum Laude (GPA 3.87 / 4.00)",
+      badge: "Cum Laude (GPA 3.87 / 4.00)",
       badgeColor: "var(--accent-main)",
-      detail: "Graduated with Cum Laude distinction. Focused on database systems, fullstack web development, and mobile application architectures.",
+      detail: "Focus on database systems, full-stack web, and mobile development.",
     },
   ];
 
   const highlights = [
-    { icon: "🎓", label: "Academic Degree", value: "S.Kom. (Informatics)" },
-    { icon: "📍", label: "Location", value: "Depok / Jakarta, Indonesia" },
-    { icon: "💼", label: "Current Status", value: "Ready for Full-Time Roles" },
+    { icon: FiAward, label: "Academic Degree", value: "S.Kom. (Informatics)" },
+    { icon: FiMapPin, label: "Location", value: "Jakarta, Indonesia" },
   ];
 
-  const stats = [
-    { number: "1+", label: "Years Experience", desc: "Data migration, web dev & academic lab teaching" },
-    { number: "12+", label: "Portfolio Projects", desc: "Data engineering, AI/ML models & responsive web" },
-    { number: "S.Kom.", label: "Degree Level", desc: "Bachelor of Computer Science graduate" },
-  ];
 
   return (
     <section
       id="about"
-      className="wave-divider relative overflow-hidden bg-[var(--bg-main)] py-14 md:py-16 text-[var(--text-main)] transition-colors duration-300"
+      className="relative bg-[var(--bg-main)] py-24 text-[var(--text-main)] transition-colors duration-300 md:py-32"
     >
-      {/* Background blobs */}
-      <div className="floating-shape morph-blob" style={{ width: 240, height: 240, top: "5%", left: "-4%", background: "var(--accent-main)", opacity: 0.06, animationDelay: "-3s" }} />
-      <div className="floating-shape" style={{ width: 180, height: 180, bottom: "10%", right: "-2%", background: "var(--accent-secondary)", opacity: 0.05, animationDelay: "-6s" }} />
-
-      <div ref={revealRef} className="container relative z-10 mx-auto px-6 pt-2 md:px-12 lg:px-24">
+      <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         {/* Section Header */}
-        <div className="reveal mb-12 max-w-4xl">
-          <p className="clay-pill mb-3 inline-block bg-[var(--accent-soft)] px-4 py-1.5 text-sm font-bold uppercase tracking-[0.25em] text-[var(--accent-main)]">
-            About Me
+        <div className="reveal mb-14 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
+          <p className="font-mono text-xs leading-6 text-[var(--text-muted)]">
+            <span className="text-[var(--accent-main)]">03</span> — About me
           </p>
-
-          <h2 className="text-3xl font-extrabold leading-tight text-[var(--text-main)] md:text-5xl">
-            I build practical data workflows and web products.
-          </h2>
-
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--text-muted)] md:text-lg">
-            I’m an Informatics graduate candidate from Telkom University with hands-on experience in multi-campus data migration, ETL documentation, Python analysis, and React applications. I’m targeting junior Data Analyst, Data Engineer, BI, and software roles where I can turn messy technical problems into reliable, usable systems.
-          </p>
+          <div>
+            <h2 className="max-w-4xl text-[clamp(2.5rem,5.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--text-main)] [text-wrap:balance]">
+              I build practical data workflows and web products.
+            </h2>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
+              I’m looking for junior Data Analyst, Data Engineer, BI, and software roles where I can turn messy technical problems into reliable, usable systems.
+            </p>
+          </div>
         </div>
 
-        {/* Bento Grid Layout */}
-        <div className="grid gap-6 lg:grid-cols-3 lg:grid-rows-2">
-          {/* About Card — spans 1 col, 2 rows */}
-          <div className="reveal clay-card-static p-6 transition-colors duration-300 lg:row-span-2" data-delay="100">
-            <h3 className="text-2xl font-bold text-[var(--text-main)]">Background & Focus</h3>
+        {/* Background + Skills */}
+        <div className="grid gap-12 border-t border-[var(--border-main)] pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
+          <div className="reveal" data-delay="100">
+            <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)] md:text-3xl">Background & Focus</h3>
 
-            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
-              My strongest experience is in data management: mapping branch-campus database structures, documenting migration flows, and working with DBeaver and Pentaho PDI. Outside that work, I build React interfaces and Python/ML projects to keep my engineering range practical.
+            <p className="mt-5 text-lg leading-relaxed text-[var(--text-muted)]">
+              Most of my work is in data management and ETL. On the side I build React interfaces and Python/ML projects. I care about clear handoffs, reproducible analysis, and interfaces people can actually use.
             </p>
 
-            <p className="mt-5 text-base leading-relaxed text-[var(--text-muted)]">
-              I care about clear handoffs, reproducible analysis, and interfaces people can actually use.
-            </p>
-
-            <div className="mt-8 grid gap-4 border-t border-[var(--border-soft)] pt-6">
-              {highlights.map((item, index) => (
-                <div key={index} className="clay-inset flex items-center gap-4 bg-[var(--bg-soft)] p-4">
-                  <span className="clay-icon-box flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--accent-soft)] text-lg text-[var(--accent-main)]">
-                    {item.icon}
-                  </span>
-                  <div>
-                    <p className="text-sm text-[var(--text-muted)]">{item.label}</p>
-                    <p className="font-semibold text-[var(--text-soft)]">{item.value}</p>
+            <dl className="mt-8 border-t border-[var(--border-main)]">
+              {highlights.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.label} className="flex items-center gap-4 border-b border-[var(--border-main)] py-4">
+                    <Icon className="shrink-0 text-lg text-[var(--accent-main)]" aria-hidden="true" />
+                    <dt className="w-36 shrink-0 text-sm text-[var(--text-muted)]">{item.label}</dt>
+                    <dd className="m-0 text-lg font-medium text-[var(--text-soft)]">{item.value}</dd>
                   </div>
-                </div>
-              ))}
-            </div>
+                );
+              })}
+            </dl>
           </div>
 
-          {/* Skills Card — spans 2 cols, 1 row */}
-          <div className="reveal clay-card-static bg-[var(--bg-card-soft)] p-6 transition-colors duration-300 lg:col-span-2" data-delay="200">
-            <h3 className="mb-6 text-2xl font-bold text-[var(--text-main)]">Skills & Tools</h3>
+          <div className="reveal" data-delay="200">
+            <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)] md:text-3xl">Skills & Tools</h3>
 
-            <div className="space-y-7">
-              {skillGroups.map((group, index) => (
-                <div key={index}>
-                  <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-main)]">{group.title}</p>
-                  <div className="flex flex-wrap gap-3">
-                    {group.skills.map((skill, skillIndex) => (
+            <div className="mt-6 space-y-7">
+              {skillGroups.map((group) => (
+                <div key={group.title}>
+                  <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-main)]">{group.title}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
                       <span
-                        key={skillIndex}
-                        className="clay-pill skill-glow bg-[var(--bg-soft)] px-4 py-2 text-sm font-medium text-[var(--text-soft)] transition-all duration-300 hover:bg-[var(--bg-card)] hover:text-[var(--accent-main)]"
+                        key={skill}
+                        className="skill-glow rounded-full border border-[var(--border-main)] px-4 py-2 text-base text-[var(--text-soft)] transition-colors duration-200"
                       >
                         {skill}
                       </span>
@@ -134,72 +112,35 @@ const About = () => {
               ))}
             </div>
           </div>
-
-          {/* Quick Stats — spans 2 cols, 1 row */}
-          <div className="reveal clay-card-static grid overflow-hidden transition-colors duration-300 sm:grid-cols-3 lg:col-span-2" data-delay="300">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className={`p-6 ${
-                  index !== stats.length - 1
-                    ? "border-b border-[var(--border-soft)] sm:border-b-0 sm:border-r"
-                    : ""
-                }`}
-              >
-                <h3 className="text-3xl font-extrabold text-[var(--accent-main)]">{stat.number}</h3>
-                <p className="mt-2 font-semibold text-[var(--text-main)]">{stat.label}</p>
-                <p className="mt-1 text-sm text-[var(--text-muted)]">{stat.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Soft Skills */}
-        <div className="mt-10">
-          <div className="reveal mb-6 flex items-center gap-4">
-            <span className="h-2 w-10 rounded-full" style={{ background: "var(--accent-main)" }} />
-            <h3 className="text-2xl font-bold text-[var(--text-main)]">Soft Skills & Methodologies</h3>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {softSkills.map((skill, index) => (
-              <div key={index} className="reveal clay-card p-6" data-delay={index * 100}>
-                <div className="mb-4 h-2 w-12 rounded-full" style={{ background: skill.color }} />
-                <h4 className="font-bold text-[var(--text-main)]">{skill.title}</h4>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{skill.desc}</p>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Education */}
-        <div className="mt-10">
-          <div className="reveal mb-6 flex items-center gap-4">
-            <span className="h-2 w-10 rounded-full" style={{ background: "var(--accent-secondary)" }} />
-            <h3 className="text-2xl font-bold text-[var(--text-main)]">Education & Degrees</h3>
-          </div>
+        <div className="mt-16">
+          <h3 className="reveal mb-8 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text-main)] md:text-4xl">Education & Degrees</h3>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <ol className="border-t border-[var(--border-main)]">
             {education.map((edu, index) => (
-              <article key={index} className="reveal clay-card group relative p-7" data-delay={index * 150}>
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <span className="clay-pill bg-[var(--accent-soft)] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-main)]">
-                    {edu.duration}
-                  </span>
-                  <span className="clay-pill px-3.5 py-1 text-xs font-bold text-[var(--text-main)]" style={{ background: "var(--bg-soft)", borderLeft: `3px solid ${edu.badgeColor}` }}>
-                    {edu.badge}
-                  </span>
+              <li
+                key={edu.degree}
+                className="reveal grid gap-3 border-b border-[var(--border-main)] py-7 lg:grid-cols-[200px_minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-8"
+                data-delay={index * 150}
+              >
+                <div className="font-mono text-xs leading-6 text-[var(--text-muted)]">
+                  <p>{edu.duration}</p>
+                  <p>{edu.location}</p>
                 </div>
-
-                <h4 className="text-2xl font-bold text-[var(--text-main)] transition-colors duration-300 group-hover:text-[var(--accent-main)]">
-                  {edu.title}
-                </h4>
-                <p className="mt-2 font-semibold text-[var(--text-soft)]">{edu.degree}</p>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">{edu.location}</p>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">{edu.detail}</p>
-              </article>
+                <div>
+                  <h4 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)]">{edu.title}</h4>
+                  <p className="mt-1.5 text-lg text-[var(--text-soft)]">{edu.degree}</p>
+                  <p className="mt-2 inline-flex items-center gap-2 text-sm font-medium" style={{ color: edu.badgeColor }}>
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: edu.badgeColor }} aria-hidden="true" />
+                    {edu.badge}
+                  </p>
+                </div>
+                <p className="text-[17px] leading-relaxed text-[var(--text-muted)]">{edu.detail}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

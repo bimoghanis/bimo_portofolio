@@ -4,6 +4,7 @@ import {
   FiPhone,
   FiGithub,
   FiLinkedin,
+  FiArrowUpRight,
 } from "react-icons/fi";
 import useScrollReveal from "../hooks/useScrollReveal";
 
@@ -25,123 +26,98 @@ const Footer = () => {
 
   const revealRef = useScrollReveal();
 
+  const onWoodLink =
+    "inline-flex items-center gap-1.5 text-sm font-medium text-[var(--on-wood)] underline decoration-[var(--on-wood-line)] decoration-2 underline-offset-[6px] transition-colors hover:decoration-[var(--on-wood)]";
+
+  const contacts = [
+    { icon: FiMail, label: "Email", value: emailAddress, href: mailtoLink },
+    { icon: FiPhone, label: "WhatsApp", value: "+62 877-8137-9800", href: whatsappLink, external: true },
+    { icon: FiMapPin, label: "Location", value: "Jakarta, Indonesia" },
+  ];
+
   return (
     <footer
       id="contact"
-      className="wave-divider relative overflow-hidden bg-[var(--bg-main)] pt-20 text-[var(--text-soft)] transition-colors duration-200"
+      className="wood relative mt-8 text-[var(--on-wood)]"
     >
-      <div ref={revealRef} className="container relative z-10 mx-auto px-6 pt-10 md:px-12 lg:px-24">
-        {/* Contact Card */}
-        <div className="reveal clay-card-static p-8 text-center lg:p-12" data-delay="80">
-          <p className="clay-pill mb-3 inline-block bg-[var(--accent-soft)] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-main)]">
-            Let&apos;s Connect
-          </p>
+      <div ref={revealRef} className="container relative z-10 mx-auto px-6 pt-20 md:px-12 lg:px-24">
+        <div className="reveal grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end" data-delay="80">
+          <div>
+            <p className="mb-5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--on-wood-muted)]">
+              Let&apos;s connect
+            </p>
 
-          <h2 className="mx-auto max-w-4xl text-3xl font-extrabold leading-tight text-[var(--text-main)] md:text-5xl">
-            Open to junior data and software engineering roles.
-            <br />
-            Let&apos;s <span className="text-[var(--accent-main)]">talk about your next project.</span>
-          </h2>
+            <h2 className="max-w-3xl text-[clamp(2.75rem,6.6vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-[var(--on-wood)] [text-wrap:balance]">
+              Open to junior data and software engineering roles.{" "}
+              <span className="text-[var(--on-wood-muted)]">Let&apos;s talk about your next project.</span>
+            </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
-            I’m open to Junior Data Analyst, Data Engineer, BI, and software engineering opportunities. If you have a role or data problem in mind, I’d be happy to talk.
-          </p>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[var(--on-wood-muted)] md:text-xl">
+              Have a role or a data problem in mind? I’d be happy to talk.
+            </p>
 
-          {/* Main Contact Buttons */}
-          <div className="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
-            <a
-              href={mailtoLink}
-              className="clay-button-primary inline-flex items-center justify-center gap-2.5 px-6 py-3 font-bold text-sm"
-              style={{ borderRadius: "16px" }}
-            >
-              <FiMail className="text-base" />
-              Email Me
-            </a>
+            {/* Main Contact Buttons */}
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a
+                href={mailtoLink}
+                className="inline-flex items-center gap-2.5 rounded-full bg-[var(--on-wood)] px-6 py-3 text-sm font-semibold text-[#130a04] transition-opacity hover:opacity-90"
+              >
+                <FiMail className="text-base" aria-hidden="true" />
+                Email Me
+              </a>
 
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="clay-button inline-flex items-center justify-center gap-2.5 bg-[var(--bg-card)] px-6 py-3 font-bold text-sm text-[var(--success-main)] transition-colors duration-200 hover:text-[var(--accent-main)]"
-            >
-              <FiPhone className="text-base" />
-              Chat on WhatsApp
-            </a>
-          </div>
-
-          {/* Contact Info Cards */}
-          <div className="mx-auto mt-9 grid max-w-4xl gap-3.5 md:grid-cols-3">
-            <a
-              href={mailtoLink}
-              className="clay-inset flex items-center gap-3.5 bg-[var(--bg-soft)] p-4 text-left text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--accent-main)]"
-            >
-              <span className="clay-icon-box flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--accent-soft)] text-[var(--accent-main)]">
-                <FiMail />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs text-[var(--text-muted)]">Email</p>
-                <p className="truncate text-xs font-bold">{emailAddress}</p>
-              </div>
-            </a>
-
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="clay-inset flex items-center gap-3.5 bg-[var(--bg-soft)] p-4 text-left text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--success-main)]"
-            >
-              <span className="clay-icon-box flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--accent-soft)] text-[var(--success-main)]">
-                <FiPhone />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs text-[var(--text-muted)]">WhatsApp</p>
-                <p className="truncate text-xs font-bold">+62 877-8137-9800</p>
-              </div>
-            </a>
-
-            <div className="clay-inset flex items-center gap-3.5 bg-[var(--bg-soft)] p-4 text-left text-[var(--text-soft)]">
-              <span className="clay-icon-box flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--accent-soft)] text-[var(--accent-secondary)]">
-                <FiMapPin />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs text-[var(--text-muted)]">Location</p>
-                <p className="truncate text-xs font-bold">Depok / Jakarta, Indonesia</p>
-              </div>
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className={onWoodLink}>
+                <FiPhone aria-hidden="true" />
+                Chat on WhatsApp
+                <FiArrowUpRight className="text-xs" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
-          {/* Social Links */}
-          <div className="mt-7 flex justify-center gap-3">
-            <a
-              href="https://github.com/bimoghanis"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="clay-button flex h-11 w-11 items-center justify-center bg-[var(--bg-card)] text-lg text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--accent-main)]"
-            >
-              <FiGithub />
-            </a>
+          {/* Contact details */}
+          <dl className="border-t border-[var(--on-wood-line)]">
+            {contacts.map((item) => {
+              const Icon = item.icon;
+              const content = (
+                <>
+                  <Icon className="shrink-0 text-[var(--on-wood-muted)]" aria-hidden="true" />
+                  <dt className="w-24 shrink-0 font-mono text-xs text-[var(--on-wood-muted)]">{item.label}</dt>
+                  <dd className="m-0 min-w-0 truncate text-sm font-medium text-[var(--on-wood)]">{item.value}</dd>
+                </>
+              );
+              return (
+                <div key={item.label} className="border-b border-[var(--on-wood-line)]">
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="flex items-center gap-4 py-4 transition-opacity hover:opacity-80"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div className="flex items-center gap-4 py-4">{content}</div>
+                  )}
+                </div>
+              );
+            })}
 
-            <a
-              href="https://www.linkedin.com/in/bimo-ghanis-surya-putra-wibowo-967667217"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="clay-button flex h-11 w-11 items-center justify-center bg-[var(--bg-card)] text-lg text-[var(--text-soft)] transition-colors duration-200 hover:text-[var(--accent-secondary)]"
-            >
-              <FiLinkedin />
-            </a>
-          </div>
+            {/* Social Links */}
+            <div className="flex gap-6 pt-5">
+              <a href="https://github.com/bimoghanis" target="_blank" rel="noopener noreferrer" className={onWoodLink}>
+                <FiGithub aria-hidden="true" /> GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/bimo-ghanis-surya-putra-wibowo-967667217" target="_blank" rel="noopener noreferrer" className={onWoodLink}>
+                <FiLinkedin aria-hidden="true" /> LinkedIn
+              </a>
+            </div>
+          </dl>
         </div>
 
         {/* Bottom Footer */}
-        <div className="reveal mt-10 flex flex-col items-center justify-between gap-3 border-t border-[var(--border-soft)] py-6 text-center text-xs md:flex-row md:text-left" data-delay="150">
-          <p className="text-[var(--text-muted)]">
+        <div className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-[var(--on-wood-line)] py-6 text-center text-xs text-[var(--on-wood-muted)] md:flex-row md:text-left">
+          <p>
             &copy; {new Date().getFullYear()} Bimo Ghanis Surya Putra Wibowo. All rights reserved.
-          </p>
-
-          <p className="font-semibold text-[var(--text-muted)]">
-            Informatics • Data & Software • Telkom University
           </p>
         </div>
       </div>

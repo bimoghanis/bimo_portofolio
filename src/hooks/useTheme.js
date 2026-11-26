@@ -3,8 +3,8 @@ import { useLayoutEffect, useSyncExternalStore } from 'react';
 let currentTheme;
 const themeEvent = 'portfolio-theme-change';
 function readSavedTheme() {
-  try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; }
-  catch { return 'dark'; }
+  try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; }
+  catch { return 'light'; }
 }
 function getSnapshot() { return currentTheme ??= readSavedTheme(); }
 function subscribe(callback) {
@@ -29,7 +29,7 @@ function toggleTheme() {
 
 // Both portfolio modes use the same preference, including changes from another tab.
 export default function useTheme() {
-  const theme = useSyncExternalStore(subscribe, getSnapshot, () => 'dark');
+  const theme = useSyncExternalStore(subscribe, getSnapshot, () => 'light');
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);

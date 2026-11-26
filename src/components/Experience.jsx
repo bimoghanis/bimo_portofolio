@@ -1,52 +1,59 @@
+import { FiMapPin } from "react-icons/fi";
 import useScrollReveal from "../hooks/useScrollReveal";
 
 const experiences = [
   {
+    title: "Speech AI Evaluation Specialist (Freelance)",
+    company: "RWS",
+    duration: "Aug 2026 – Present",
+    location: "Remote",
+    description: [
+      "Evaluate AI-generated Indonesian speech and video dubbing side by side for accuracy, naturalness, lip-sync, and speaker consistency.",
+      "Score outputs against multi-dimension rubrics and write feedback used to train speech AI models.",
+      "Scored 94/100 on QA audits (target 70), with 73% of audited submissions rated Exceptional.",
+    ],
+  },
+  {
+    title: "Web Developer (Freelance)",
+    company: "ARGHA Co.",
+    duration: "Dec 2025 – Present",
+    location: "Depok, West Java",
+    description: [
+      "Designed the Aldiora Beauty Clinic website in Figma and built it with React and Vite, with WhatsApp-based booking.",
+      "Deployed it on Vercel with a custom domain.",
+    ],
+  },
+  {
     title: "Freelance Data Management",
     company: "Direktorat PuTI Telkom University",
-    duration: "Jul 2024 - Sep 2024",
+    duration: "Jul 2024 – Sep 2024",
     location: "Bandung, West Java",
-    icon: "▥",
-    accent: "sky",
     description: [
-      "Handled data migration for Telkom University Surabaya, Purwokerto, and Bandung campuses in the Telkom University National Campus (TUNC) project.",
-      "Analyzed database structures from multiple branch campuses to support data integration and migration planning.",
-      "Created data flow documentation and operated migration tools such as DBeaver and Pentaho PDI.",
+      "Extended the TUNC migration to the Surabaya and Purwokerto campuses, bringing an estimated 50M+ records into the central Bandung database.",
+      "Administered new-student academic data for the Bandung campus with daily reporting to my supervisor.",
     ],
   },
   {
     title: "Data Management Division Internship",
     company: "Direktorat PuTI Telkom University",
-    duration: "Jul 2023 - Jul 2024",
+    duration: "Jul 2023 – Jul 2024",
     location: "Bandung, West Java",
-    icon: "</>",
-    accent: "lavender",
     description: [
-      "Supported data migration activities for Telkom University Surabaya campus as part of the TUNC integration project.",
-      "Analyzed branch campus database structures and prepared data flow mapping for migration requirements.",
-      "Used DBeaver and Pentaho PDI to support database operations, data extraction, transformation, and migration processes.",
+      "Migrated 37.4M+ records across 124 tables for the Surabaya campus with Pentaho PDI ETL workflows.",
+      "Inspected schemas and verified table relationships in DBeaver to keep data integrity during migration.",
     ],
   },
   {
     title: "Course Practicum Assistant",
     company: "Faculty of Applied Sciences, Telkom University",
-    duration: "2022 - 2024",
+    duration: "2022 – 2024",
     location: "Bandung, West Java",
-    icon: "♟",
-    accent: "mint",
     description: [
-      "Assisted lecturers in preparing and delivering learning materials for programming, database, networking, and object-oriented programming courses.",
-      "Managed exams, assignments, and student projects while providing assessment, feedback, and technical guidance.",
-      "Guided students during practicum sessions and helped them understand both theoretical and hands-on programming concepts.",
+      "Ran lab sessions for 4 courses: Website Programming, Database Systems, Network Structure Installation, and Object-Based Programming.",
+      "Prepared materials, assessed student work, and reached 95% satisfaction in lecturer and student evaluations.",
     ],
   },
 ];
-
-const accentStyles = {
-  sky: { iconBg: "var(--clay-sky)", bullet: "bg-[var(--accent-main)]" },
-  lavender: { iconBg: "var(--clay-lavender)", bullet: "bg-[var(--clay-lavender)]" },
-  mint: { iconBg: "var(--clay-mint)", bullet: "bg-[var(--clay-mint)]" },
-};
 
 const Experience = () => {
   const revealRef = useScrollReveal();
@@ -54,67 +61,56 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="wave-divider relative overflow-hidden bg-[var(--bg-main)] py-14 md:py-16 text-[var(--text-main)] transition-colors duration-200"
+      className="relative bg-[var(--bg-main)] py-24 text-[var(--text-main)] transition-colors duration-200 md:py-32"
     >
-      <div ref={revealRef} className="container relative z-10 mx-auto px-6 pt-2 md:px-12 lg:px-24">
-        <div className="reveal mb-10">
-          <p className="clay-pill mb-3 inline-block bg-[var(--accent-soft)] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-main)]">
-            Experience
+      <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
+        <div className="reveal mb-14 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
+          <p className="font-mono text-xs leading-6 text-[var(--text-muted)]">
+            <span className="text-[var(--accent-main)]">01</span> — Experience
           </p>
-          <h2 className="text-3xl font-extrabold leading-tight text-[var(--text-main)] md:text-5xl">
-            Professional Experience
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
-            A summary of my hands-on experience in enterprise data migration, ETL operations, and academic practicum instruction.
-          </p>
+          <div>
+            <h2 className="text-[clamp(2.5rem,5.6vw,4.5rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
+              Professional Experience
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
+              AI evaluation, web development, data migration, and teaching.
+            </p>
+          </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {experiences.map((exp, index) => {
-            const style = accentStyles[exp.accent];
+        <ol className="border-t border-[var(--border-main)]">
+          {experiences.map((exp, index) => (
+            <li
+              key={exp.title}
+              className="reveal grid gap-3 border-b border-[var(--border-main)] py-8 lg:grid-cols-[200px_minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-8"
+              data-delay={index * 120}
+            >
+              <div className="font-mono text-sm leading-7 text-[var(--text-muted)]">
+                <p>{exp.duration}</p>
+                <p className="flex items-center gap-1.5">
+                  <FiMapPin aria-hidden="true" />
+                  {exp.location}
+                </p>
+              </div>
 
-            return (
-              <article
-                key={index}
-                className="reveal clay-card group flex h-full flex-col p-7"
-                data-delay={index * 120}
-              >
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <div
-                    className="clay-icon-box flex h-13 w-13 shrink-0 items-center justify-center text-xl font-bold text-[var(--text-main)]"
-                    style={{ background: style.iconBg }}
-                  >
-                    {exp.icon}
-                  </div>
-                  <span className="clay-pill bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent-main)]">
-                    {exp.duration}
-                  </span>
-                </div>
+              <div>
+                <h3 className="font-display text-2xl font-bold leading-snug tracking-[-0.03em] text-[var(--text-main)] md:text-[1.75rem]">
+                  {exp.title}
+                </h3>
+                <p className="mt-1.5 text-base text-[var(--text-muted)]">{exp.company}</p>
+              </div>
 
-                <div>
-                  <h3 className="text-xl font-bold text-[var(--text-main)] transition-colors duration-200 group-hover:text-[var(--accent-main)]">
-                    {exp.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm font-semibold text-[var(--accent-main)]">{exp.company}</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-                    <span>📍</span>{exp.location}
-                  </p>
-                </div>
-
-                <div className="my-6 h-px w-full bg-[var(--border-soft)]" />
-
-                <ul className="space-y-3 text-sm leading-relaxed text-[var(--text-soft)]">
-                  {exp.description.map((item, idx) => (
-                    <li key={idx} className="flex gap-2.5">
-                      <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${style.bullet}`} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
+              <ul className="space-y-3 text-[17px] leading-relaxed text-[var(--text-soft)]">
+                {exp.description.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-[var(--accent-main)]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
