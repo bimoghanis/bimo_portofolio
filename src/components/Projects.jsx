@@ -16,7 +16,7 @@ const projects = [
     title: "Service Operations Data Analysis",
     category: "Data",
     date: "Oct 2025",
-    description: "Analyzed 2,666 service-operation records, cleaned missing AI fields to 1,986 usable rows, and identified a 15% night-session satisfaction drop to inform staffing and response monitoring.",
+    description: "Found a 15% satisfaction drop in night sessions after cleaning 2,666 service records down to 1,986 usable rows, pointing staffing and monitoring to where it matters.",
     image: serviceopertation,
     tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
     demo: "https://drive.google.com/drive/folders/1IK5_sZJ-BDbkCw4QGl1sIJMVCeU668jI?usp=sharing",
@@ -42,7 +42,7 @@ const projects = [
     title: "NLP Sentiment Analysis",
     category: "Machine Learning",
     date: "Dec 2025",
-    description: "Built and evaluated a DistilBERT sentiment classifier for Amazon reviews, documenting preprocessing, training, and error analysis with Hugging Face and PyTorch.",
+    description: "Fine-tuned a DistilBERT model to read the sentiment of Amazon reviews, with a reproducible pipeline from preprocessing to error analysis.",
     image: sentimentAnalysisThumb,
     tech: ["Python", "PyTorch", "Hugging Face", "DistilBERT"],
     demo: "https://drive.google.com/drive/folders/1Mh2_dArpN_00IomhnAjxPRTPjJxbVvJ9?usp=sharing",
@@ -58,7 +58,7 @@ const projects = [
     title: "House Price Prediction",
     category: "Machine Learning",
     date: "Dec 2025",
-    description: "Trained a house-price regression model and used a Genetic Algorithm to compare feature subsets in a reproducible Google Colab workflow.",
+    description: "Predicted house prices with a regression model and used a Genetic Algorithm to test whether fewer features still hold up.",
     image: HousePriceThumb,
     tech: ["Python", "Scikit-learn", "Genetic Algorithm", "Colab"],
     demo: "https://colab.research.google.com/drive/1pBTbqCIYa_5IEkxqSsqtML9iGEYg6lMZ?usp=sharing",
@@ -74,7 +74,7 @@ const projects = [
     title: "Aldiora Clinic Website",
     category: "Web",
     date: "Dec 2025 – Mar 2026",
-    description: "Built and shipped a responsive clinic website with service pages, mobile-first layouts, and reusable React/Tailwind components.",
+    description: "Designed and shipped a live, mobile-first clinic website with WhatsApp booking, built on reusable React and Tailwind components.",
     image: ClinicImage,
     tech: ["React", "Vite", "Tailwind CSS"],
     demo: "https://bimoghanis.github.io/proyekwebbeautyclinic/#/",
@@ -84,7 +84,7 @@ const projects = [
     title: "Group Selection System",
     category: "Web",
     date: "Dec 2024",
-    description: "Built a Next.js web app that automates group selection with combination and permutation logic in a browser-ready interface.",
+    description: "Automated fair group selection with combination and permutation logic in a Next.js web app.",
     image: Webpemilihankel,
     tech: ["Next.js", "Algorithm", "Web App"],
     github: "https://github.com/bimoghanis/tubes_aka.git",
@@ -95,7 +95,7 @@ const projects = [
     title: "Telkom University National Campus",
     category: "Data",
     date: "Jul 2023 – Sep 2024",
-    description: "Mapped database structures across Telkom University branch campuses and documented ETL flows for the TUNC migration project using DBeaver and Pentaho PDI.",
+    description: "Mapped branch-campus database structures and documented the ETL flows behind a 50M+ record migration, using DBeaver and Pentaho PDI.",
     image: Logotunc,
     tech: ["DBeaver", "Pentaho PDI", "ETL", "Database"],
     demo: "#",
@@ -105,7 +105,7 @@ const projects = [
     title: "Leg5 Mobile App",
     category: "Mobile",
     date: "Jan – Mar 2023",
-    description: "Built an Android street-food forum connecting users with local vendors through Kotlin and Firebase.",
+    description: "Built an Android forum that connects street-food fans with local vendors, using Kotlin and Firebase.",
     image: Leg5appandro,
     tech: ["Kotlin", "Firebase", "Android"],
     github: "https://github.com/bimoghanis/leg5appmobile.git",
@@ -267,7 +267,7 @@ const Projects = () => {
                 Featured Projects
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
-                Data analysis, machine learning, web, and mobile projects. Pick one to see what it does, the tools behind it, and a link to the work.
+                Selected work across data analysis, machine learning, web, and mobile, with the tools and a link for each.
               </p>
             </div>
 

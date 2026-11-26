@@ -91,7 +91,7 @@ const Footer = () => {
             Let&apos;s work together.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--on-wood-muted)]">
-            Open to junior data analyst, data engineer, BI, and software roles. Have a role or a data problem in mind? Send me a message.
+            Open to junior data analyst, data engineer, BI, and software roles. If you have a role or a data problem in mind, my inbox is open.
           </p>
 
           <a

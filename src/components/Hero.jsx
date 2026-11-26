@@ -7,7 +7,7 @@ import useCountUp from "../hooks/useCountUp";
 const stats = [
   { value: 1, suffix: "+", label: "Years of experience" },
   { value: 50, suffix: "M+", label: "Records migrated" },
-  { text: "S.Kom.", label: "Informatics, Telkom University" },
+  { text: "S.Kom.", label: "Informatics graduate, Telkom University" },
 ];
 
 const headline = [
@@ -78,7 +78,7 @@ const Hero = () => {
             className="reveal mt-7 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]"
             data-delay="220"
           >
-            I work across data migration, ETL, analysis, and React, turning messy data into systems people can use.
+            I turn messy data into systems people can trust. I&apos;ve migrated 50M+ university records with ETL and shipped a live website for a client.
           </p>
 
           <div className="reveal mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" data-delay="300">

@@ -20,7 +20,7 @@ const experiences = [
     location: "Depok, West Java",
     description: [
       "Designed the Aldiora Beauty Clinic website in Figma and built it with React and Vite, with WhatsApp-based booking.",
-      "Deployed it on Vercel with a custom domain.",
+      "Launched it on Vercel with a custom domain, so clients can book straight through WhatsApp.",
     ],
   },
   {
@@ -73,7 +73,7 @@ const Experience = () => {
               Professional Experience
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
-              AI evaluation, web development, data migration, and teaching.
+              From migrating 50M+ records to evaluating speech AI.
             </p>
           </div>
         </div>

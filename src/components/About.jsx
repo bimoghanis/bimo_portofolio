@@ -57,7 +57,7 @@ const About = () => {
       location: "Bandung, West Java",
       badge: "Graduated",
       badgeColor: "var(--success-main)",
-      detail: "Focus on software engineering, data analytics, ETL, and machine learning.",
+      detail: "Coursework in software engineering, data analytics, artificial intelligence, and machine learning.",
     },
     {
       title: "Telkom University",
@@ -92,7 +92,7 @@ const About = () => {
               I build practical data workflows and web products.
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--text-muted)]">
-              I’m looking for junior Data Analyst, Data Engineer, BI, and software roles where I can turn messy technical problems into reliable, usable systems.
+              I’m aiming for junior Data Analyst, Data Engineer, BI, and software roles, where clean data and clear tools help a team move faster.
             </p>
           </div>
         </div>
@@ -103,7 +103,7 @@ const About = () => {
             <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)]">Background & Focus</h3>
 
             <p className="mt-5 text-lg leading-relaxed text-[var(--text-muted)]">
-              Most of my work is in data management and ETL. On the side I build React interfaces and Python/ML projects. I care about clear handoffs, reproducible analysis, and interfaces people can actually use.
+              Most of my work is in data: migrating, validating, and documenting it so others can rely on it. On the side I build React interfaces and Python/ML projects. I care about clear handoffs, reproducible analysis, and tools people actually use.
             </p>
 
             <dl className="mt-8 border-t border-[var(--border-main)]">

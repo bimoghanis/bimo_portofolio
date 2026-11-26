@@ -452,7 +452,7 @@ const Certificate = () => {
                 Licenses & Certifications
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
-                Courses and certificates in data analysis, SQL, Python, and AI. Select one to view it or verify it.
+                Courses in data analysis, SQL, Python, and AI. Each one links to the original so you can verify it.
               </p>
             </div>
             <p className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
