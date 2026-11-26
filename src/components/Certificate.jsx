@@ -438,11 +438,11 @@ const Certificate = () => {
   return (
     <section
       id="certificates"
-      className="relative py-16 text-[var(--text-main)] transition-colors duration-200 md:py-20"
+      className="relative py-12 text-[var(--text-main)] transition-colors duration-200 md:py-16"
     >
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
-        <div className="reveal mb-10 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
+        <div className="reveal mb-8 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
           <p className="font-mono text-xs leading-6 text-[var(--text-muted)]">
             <span className="text-[var(--accent-main)]">04</span> — Certificates
           </p>

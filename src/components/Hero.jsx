@@ -99,7 +99,7 @@ const Hero = () => {
         </div>
 
         {/* Stats */}
-        <dl className="reveal mx-auto mt-14 grid max-w-5xl border-t border-[var(--border-main)] text-center sm:grid-cols-3" data-delay="380">
+        <dl className="reveal mx-auto mt-12 grid max-w-5xl border-t border-[var(--border-main)] text-center sm:grid-cols-3" data-delay="380">
           {stats.map((stat, index) => (
             <div
               key={stat.label}

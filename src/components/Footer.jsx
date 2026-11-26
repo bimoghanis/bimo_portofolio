@@ -85,11 +85,9 @@ const Footer = () => {
         aria-hidden="true"
       />
 
-      <div ref={revealRef} className="container relative z-10 mx-auto px-6 pt-20 md:px-12 lg:px-24">
+      <div ref={revealRef} className="container relative z-10 mx-auto px-6 pt-16 md:px-12 lg:px-24">
         <div className="reveal" data-delay="80">
-          <span className="block h-9 w-12 bg-white" style={logoMask(bgLogo)} aria-hidden="true" />
-
-          <h2 className="mt-8 max-w-3xl text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-[var(--on-wood)] [text-wrap:balance]">
+          <h2 className="max-w-3xl text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-[var(--on-wood)] [text-wrap:balance]">
             Let&apos;s work together.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--on-wood-muted)]">
