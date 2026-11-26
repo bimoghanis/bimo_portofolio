@@ -263,10 +263,10 @@ const Projects = () => {
 
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="text-[clamp(2.5rem,5.6vw,4.5rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
+              <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
                 Featured Projects
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
                 Data analysis, machine learning, web, and mobile projects. Pick one to see what it does, the tools behind it, and a link to the work.
               </p>
             </div>
@@ -317,7 +317,7 @@ const Projects = () => {
                   >
                     <span className="font-mono text-xs text-[var(--text-muted)]">{String(index + 1).padStart(2, "0")}</span>
                     <span
-                      className={`font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.035em] transition-colors duration-200 ${
+                      className={`font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.035em] transition-colors duration-200 ${
                         isActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
                       }`}
                     >
@@ -335,7 +335,7 @@ const Projects = () => {
                       <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-[16/9] w-full rounded-xl border border-[var(--border-main)] object-cover object-top" />
                     )}
                     <p className="font-mono text-xs text-[var(--accent-main)]">{project.category} · {project.date}</p>
-                    <p className="text-[17px] leading-relaxed text-[var(--text-muted)]">{project.description}</p>
+                    <p className="text-base leading-relaxed text-[var(--text-muted)]">{project.description}</p>
                     <ProjectActions project={project} onCaseStudy={() => openCaseStudy(project)} />
                   </div>
                 </li>
@@ -361,7 +361,7 @@ const Projects = () => {
                 <span className="text-[var(--accent-main)]">{activeProject.category}</span>
                 <span>{activeProject.date}</span>
               </p>
-              <p className="mt-4 text-[17px] leading-relaxed text-[var(--text-muted)]">{activeProject.description}</p>
+              <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">{activeProject.description}</p>
               <p className="mt-4 font-mono text-xs leading-relaxed text-[var(--text-soft)]">
                 {activeProject.tech.join("  /  ")}
               </p>

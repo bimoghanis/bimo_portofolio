@@ -69,10 +69,10 @@ const Experience = () => {
             <span className="text-[var(--accent-main)]">01</span> — Experience
           </p>
           <div>
-            <h2 className="text-[clamp(2.5rem,5.6vw,4.5rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
+            <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
               Professional Experience
             </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
               AI evaluation, web development, data migration, and teaching.
             </p>
           </div>
@@ -94,13 +94,13 @@ const Experience = () => {
               </div>
 
               <div>
-                <h3 className="font-display text-2xl font-bold leading-snug tracking-[-0.03em] text-[var(--text-main)] md:text-[1.75rem]">
+                <h3 className="font-display text-2xl font-bold leading-snug tracking-[-0.03em] text-[var(--text-main)]">
                   {exp.title}
                 </h3>
                 <p className="mt-1.5 text-base text-[var(--text-muted)]">{exp.company}</p>
               </div>
 
-              <ul className="space-y-3 text-[17px] leading-relaxed text-[var(--text-soft)]">
+              <ul className="space-y-3 text-base leading-relaxed text-[var(--text-soft)]">
                 {exp.description.map((item) => (
                   <li key={item} className="flex gap-3">
                     <span className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-[var(--accent-main)]" aria-hidden="true" />

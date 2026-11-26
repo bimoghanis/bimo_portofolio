@@ -448,10 +448,10 @@ const Certificate = () => {
           </p>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="text-[clamp(2.5rem,5.6vw,4.5rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
+              <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
                 Licenses & Certifications
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
                 Courses and certificates in data analysis, SQL, Python, and AI. Select one to view it or verify it.
               </p>
             </div>
@@ -485,7 +485,7 @@ const Certificate = () => {
               </button>
 
               <div className="min-w-0">
-                <h3 className="text-lg font-medium leading-snug text-[var(--text-main)]">
+                <h3 className="text-[17px] font-medium leading-snug text-[var(--text-main)]">
                   <button type="button" onClick={() => setSelectedCert(cert)} className="text-left hover:underline hover:decoration-[var(--accent-main)] hover:decoration-2 hover:underline-offset-4">
                     {cert.title}
                   </button>

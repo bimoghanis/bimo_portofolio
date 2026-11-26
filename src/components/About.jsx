@@ -59,10 +59,10 @@ const About = () => {
             <span className="text-[var(--accent-main)]">03</span> — About me
           </p>
           <div>
-            <h2 className="max-w-4xl text-[clamp(2.5rem,5.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--text-main)] [text-wrap:balance]">
+            <h2 className="max-w-4xl text-[clamp(2.25rem,4.6vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--text-main)] [text-wrap:balance]">
               I build practical data workflows and web products.
             </h2>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--text-muted)]">
               I’m looking for junior Data Analyst, Data Engineer, BI, and software roles where I can turn messy technical problems into reliable, usable systems.
             </p>
           </div>
@@ -71,7 +71,7 @@ const About = () => {
         {/* Background + Skills */}
         <div className="grid gap-12 border-t border-[var(--border-main)] pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
           <div className="reveal" data-delay="100">
-            <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)] md:text-3xl">Background & Focus</h3>
+            <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)]">Background & Focus</h3>
 
             <p className="mt-5 text-lg leading-relaxed text-[var(--text-muted)]">
               Most of my work is in data management and ETL. On the side I build React interfaces and Python/ML projects. I care about clear handoffs, reproducible analysis, and interfaces people can actually use.
@@ -84,7 +84,7 @@ const About = () => {
                   <div key={item.label} className="flex items-center gap-4 border-b border-[var(--border-main)] py-4">
                     <Icon className="shrink-0 text-lg text-[var(--accent-main)]" aria-hidden="true" />
                     <dt className="w-36 shrink-0 text-sm text-[var(--text-muted)]">{item.label}</dt>
-                    <dd className="m-0 text-lg font-medium text-[var(--text-soft)]">{item.value}</dd>
+                    <dd className="m-0 text-base font-medium text-[var(--text-soft)]">{item.value}</dd>
                   </div>
                 );
               })}
@@ -92,7 +92,7 @@ const About = () => {
           </div>
 
           <div className="reveal" data-delay="200">
-            <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)] md:text-3xl">Skills & Tools</h3>
+            <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)]">Skills & Tools</h3>
 
             <div className="mt-6 space-y-7">
               {skillGroups.map((group) => (
@@ -102,7 +102,7 @@ const About = () => {
                     {group.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="skill-glow rounded-full border border-[var(--border-main)] px-4 py-2 text-base text-[var(--text-soft)] transition-colors duration-200"
+                        className="skill-glow rounded-full border border-[var(--border-main)] px-3.5 py-1.5 text-[15px] text-[var(--text-soft)] transition-colors duration-200"
                       >
                         {skill}
                       </span>
@@ -116,7 +116,7 @@ const About = () => {
 
         {/* Education */}
         <div className="mt-16">
-          <h3 className="reveal mb-8 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text-main)] md:text-4xl">Education & Degrees</h3>
+          <h3 className="reveal mb-8 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text-main)]">Education & Degrees</h3>
 
           <ol className="border-t border-[var(--border-main)]">
             {education.map((edu, index) => (
@@ -137,7 +137,7 @@ const About = () => {
                     {edu.badge}
                   </p>
                 </div>
-                <p className="text-[17px] leading-relaxed text-[var(--text-muted)]">{edu.detail}</p>
+                <p className="text-base leading-relaxed text-[var(--text-muted)]">{edu.detail}</p>
               </li>
             ))}
           </ol>

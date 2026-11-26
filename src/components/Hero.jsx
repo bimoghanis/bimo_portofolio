@@ -59,7 +59,7 @@ const Hero = () => {
           </div>
 
           <h1
-            className="mt-8 text-[clamp(3rem,7.6vw,7rem)] font-bold leading-[0.96] tracking-[-0.045em] text-[var(--text-main)] [text-wrap:balance]"
+            className="mt-8 text-[clamp(2.75rem,6.4vw,5.75rem)] font-bold leading-[0.96] tracking-[-0.045em] text-[var(--text-main)] [text-wrap:balance]"
             aria-label="Junior Data & Software Engineer."
           >
             {headline.map((item, index) => (
@@ -76,7 +76,7 @@ const Hero = () => {
           </h1>
 
           <p
-            className="reveal mt-7 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl"
+            className="reveal mt-7 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]"
             data-delay="220"
           >
             I work across data migration, ETL, analysis, and React, turning messy data into systems people can use.
@@ -85,13 +85,13 @@ const Hero = () => {
           <div className="reveal mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" data-delay="300">
             <a
               href="#contact"
-              className="clay-button-primary inline-flex items-center gap-2 px-8 py-4 text-base font-semibold"
+              className="clay-button-primary inline-flex items-center gap-2 px-7 py-3.5 text-[15px] font-semibold"
             >
               Get in Touch
             </a>
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 text-base font-medium text-[var(--text-soft)] transition-colors hover:text-[var(--text-main)]"
+              className="group inline-flex items-center gap-2 text-[15px] font-medium text-[var(--text-soft)] transition-colors hover:text-[var(--text-main)]"
             >
               View my work
               <FiArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -107,7 +107,7 @@ const Hero = () => {
               className={`py-7 ${index !== 0 ? "border-t border-[var(--border-main)] sm:border-l sm:border-t-0" : ""}`}
             >
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-display m-0 text-[clamp(2.5rem,4.8vw,4rem)] font-bold leading-none tracking-[-0.05em] text-[var(--text-main)] tabular-nums">
+              <dd className="font-display m-0 text-[clamp(2.25rem,4vw,3.25rem)] font-bold leading-none tracking-[-0.05em] text-[var(--text-main)] tabular-nums">
                 <StatValue value={stat.value} suffix={stat.suffix} text={stat.text} />
               </dd>
               <p className="mt-3 text-base text-[var(--text-muted)]" aria-hidden="true">{stat.label}</p>

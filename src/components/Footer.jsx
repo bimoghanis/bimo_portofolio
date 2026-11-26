@@ -47,12 +47,12 @@ const Footer = () => {
               Let&apos;s connect
             </p>
 
-            <h2 className="max-w-3xl text-[clamp(2.75rem,6.6vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-[var(--on-wood)] [text-wrap:balance]">
+            <h2 className="max-w-3xl text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-[var(--on-wood)] [text-wrap:balance]">
               Open to junior data and software engineering roles.{" "}
               <span className="text-[var(--on-wood-muted)]">Let&apos;s talk about your next project.</span>
             </h2>
 
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[var(--on-wood-muted)] md:text-xl">
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[var(--on-wood-muted)]">
               Have a role or a data problem in mind? I’d be happy to talk.
             </p>
 

@@ -128,14 +128,14 @@ const Navbar = () => {
       <nav aria-label="Primary navigation" className="pointer-events-none fixed inset-x-0 top-0 z-50">
         {/*
           The bar morphs on scroll: at the top it spans the page with a wood capsule in the middle.
-          Once you scroll, the whole bar condenses into one floating dark-oak island and the
-          logo, menu and buttons slide together inside it.
+          Once you scroll, it shrinks into a small dark-oak pill in the top-left corner showing the
+          logo, the section you are reading and a menu button, so it stays out of the content.
         */}
         <div
-          className={`pointer-events-auto relative mx-auto grid grid-cols-[1fr_auto] items-center gap-3 transition-all duration-700 ${ease} motion-reduce:transition-none lg:grid-cols-[1fr_auto_1fr] ${
+          className={`pointer-events-auto relative grid items-center gap-3 transition-all duration-700 ${ease} motion-reduce:transition-none ${
             scrolled
-              ? "mt-3 w-[calc(100%-1.5rem)] max-w-[960px] rounded-full px-3 py-2 shadow-[0_22px_50px_-18px_rgba(0,0,0,0.6)]"
-              : "mt-0 w-full max-w-[1280px] rounded-none px-6 py-5 md:px-12 lg:px-24 2xl:max-w-[1536px]"
+              ? "ml-4 mt-3 w-[250px] max-w-[250px] grid-cols-[auto_1fr_auto] rounded-full py-1.5 pl-2.5 pr-1.5 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.6)] md:ml-6"
+              : "ml-[max(0px,calc((100%-1280px)/2))] mt-0 w-full max-w-[1280px] grid-cols-[1fr_auto] rounded-none px-6 py-5 md:px-12 lg:grid-cols-[1fr_auto_1fr] lg:px-24 2xl:ml-[max(0px,calc((100%-1536px)/2))] 2xl:max-w-[1536px]"
           }`}
         >
           {/* Wood surface of the island (fades in on scroll) */}
@@ -153,7 +153,7 @@ const Navbar = () => {
           )}
           {/* Reading progress along the island's bottom edge */}
           <span
-            className={`pointer-events-none absolute inset-x-10 bottom-[3px] h-px bg-white/10 transition-opacity duration-500 ${
+            className={`pointer-events-none absolute inset-x-7 bottom-[3px] h-px bg-white/10 transition-opacity duration-500 ${
               scrolled ? "opacity-100" : "opacity-0"
             }`}
             aria-hidden="true"
@@ -164,12 +164,12 @@ const Navbar = () => {
           {/* Brand: logo mark */}
           <a
             href="#home"
-            className={`group relative inline-flex items-center justify-self-start transition-[padding] duration-700 ${ease} ${scrolled ? "pl-2" : "pl-0"}`}
+            className={`group relative inline-flex items-center justify-self-start transition-[padding] duration-700 ${ease} ${scrolled ? "pl-1" : "pl-0"}`}
             aria-label="Bimo Ghanis, back to home"
           >
             <span
               className={`block transition-all duration-700 ${ease} group-hover:-rotate-6 group-hover:scale-110 ${
-                scrolled ? "h-7 w-10 bg-white" : "h-9 w-12 bg-[var(--text-main)]"
+                scrolled ? "h-6 w-8 bg-white" : "h-9 w-12 bg-[var(--text-main)]"
               }`}
               style={{
                 WebkitMaskImage: `url(${bgLogo})`,
@@ -185,10 +185,21 @@ const Navbar = () => {
             />
           </a>
 
-          {/* Desktop menu: its own wood capsule at the top, merges into the island on scroll */}
+          {/* In the corner pill: the section you are reading */}
+          {scrolled && (
+            <span
+              key={activeHref}
+              className="fade-swap relative truncate border-l border-white/20 pl-3 text-sm font-medium text-white"
+              aria-live="polite"
+            >
+              {navItems.find((item) => item.href === activeHref)?.label ?? "Home"}
+            </span>
+          )}
+
+          {/* Desktop menu: its own wood capsule at the top, hidden once the bar becomes the corner pill */}
           <div
             ref={capsuleRef}
-            className={`relative hidden items-center justify-self-center rounded-full p-1.5 transition-shadow duration-700 ${ease} lg:flex ${
+            className={`relative hidden items-center justify-self-center rounded-full p-1.5 transition-shadow duration-700 ${ease} ${scrolled ? "" : "lg:flex"} ${
               scrolled ? "shadow-none" : "shadow-[0_14px_34px_-14px_rgba(0,0,0,0.45)]"
             }`}
           >
@@ -221,7 +232,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop actions */}
-          <div className="relative hidden items-center gap-2 justify-self-end lg:flex">
+          <div className={`relative hidden items-center gap-2 justify-self-end ${scrolled ? "" : "lg:flex"}`}>
             <button
               type="button"
               onClick={toggleTheme}
@@ -240,7 +251,7 @@ const Navbar = () => {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className={`relative justify-self-end text-lg lg:hidden ${scrolled ? `${woodButton} w-10` : `${iconButton} w-10 px-0`}`}
+            className={`relative justify-self-end text-lg ${scrolled ? `${woodButton} h-9 w-9` : `${iconButton} w-10 px-0 lg:hidden`}`}
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
@@ -250,13 +261,13 @@ const Navbar = () => {
         {/* Mobile Menu */}
         <div
           id="mobile-navigation"
-          className={`pointer-events-auto overflow-hidden transition-all duration-500 ease-in-out lg:hidden ${
+          className={`pointer-events-auto overflow-hidden transition-all duration-500 ease-in-out ${scrolled ? "" : "lg:hidden"} ${
             menuOpen
               ? "mt-3 max-h-[680px] opacity-100"
               : "max-h-0 opacity-0"
           }`}
         >
-          <div className="container mx-auto px-6 pb-5 md:px-12">
+          <div className={scrolled ? "ml-4 w-[250px] pb-5 md:ml-6" : "container mx-auto px-6 pb-5 md:px-12"}>
             <div className="wood flex flex-col rounded-2xl px-5 py-2">
               {navItems.map((item) => (
                 <a
