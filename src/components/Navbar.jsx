@@ -134,7 +134,7 @@ const Navbar = () => {
         <div
           className={`pointer-events-auto relative grid items-center gap-3 transition-all duration-700 ${ease} motion-reduce:transition-none ${
             scrolled
-              ? "ml-4 mt-3 w-[250px] max-w-[250px] grid-cols-[auto_1fr_auto] rounded-full py-1.5 pl-2.5 pr-1.5 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.6)] md:ml-6"
+              ? "ml-4 mt-3 w-[250px] max-w-[250px] grid-cols-[auto_1fr_auto] rounded-full py-1.5 pl-2.5 pr-1.5 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.6)] ring-1 ring-transparent dark:ring-white/12 md:ml-6"
               : "ml-[max(0px,calc((100%-1280px)/2))] mt-0 w-full max-w-[1280px] grid-cols-[1fr_auto] rounded-none px-6 py-5 md:px-12 lg:grid-cols-[1fr_auto_1fr] lg:px-24 2xl:ml-[max(0px,calc((100%-1536px)/2))] 2xl:max-w-[1536px]"
           }`}
         >
@@ -268,30 +268,34 @@ const Navbar = () => {
           }`}
         >
           <div className={scrolled ? "ml-4 w-[250px] pb-5 md:ml-6" : "container mx-auto px-6 pb-5 md:px-12"}>
-            <div className="wood flex flex-col rounded-2xl px-5 py-2">
+            <div className="wood flex flex-col rounded-2xl px-5 pb-4 pt-2 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.6)] ring-1 ring-transparent dark:ring-white/12">
               {navItems.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="border-b border-[var(--on-wood-line)] py-3 font-medium text-[var(--on-wood)] last:border-b-0"
+                  aria-current={activeHref === item.href ? "true" : undefined}
+                  className={`border-b border-[var(--on-wood-line)] py-3 font-medium text-[var(--on-wood)] transition-opacity ${
+                    activeHref === item.href ? "opacity-100" : "opacity-75 hover:opacity-100"
+                  }`}
                 >
                   {item.label}
                 </a>
               ))}
-            </div>
 
-            <div className="mt-3 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className={`${iconButton} flex-1`}
-              >
-                {theme === "dark" ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
-                {theme === "dark" ? "Light" : "Dark"}
-              </button>
+              {/* Theme + resume live inside the panel so nothing floats over the page */}
+              <div className="mt-4 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className={`${woodButton} flex-1 gap-2 px-3`}
+                >
+                  {theme === "dark" ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
+                  {theme === "dark" ? "Light" : "Dark"}
+                </button>
 
-              <ResumeMenu compact />
+                <ResumeMenu compact onWood />
+              </div>
             </div>
           </div>
         </div>
