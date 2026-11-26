@@ -52,6 +52,8 @@ function App() {
   }
   return (
     <div className="min-h-screen text-[var(--text-main)] antialiased transition-colors duration-200">
+      <div className="ambient" aria-hidden="true"><span /><span /><span /></div>
+      <div className="grain" aria-hidden="true" />
       <div className="torch" aria-hidden="true" />
       <Navbar />
       <main>

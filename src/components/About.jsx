@@ -79,11 +79,11 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative py-24 text-[var(--text-main)] transition-colors duration-300 md:py-32"
+      className="relative py-16 text-[var(--text-main)] transition-colors duration-300 md:py-20"
     >
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         {/* Section Header */}
-        <div className="reveal mb-14 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
+        <div className="reveal mb-10 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
           <p className="font-mono text-xs leading-6 text-[var(--text-muted)]">
             <span className="text-[var(--accent-main)]">03</span> — About me
           </p>
@@ -155,7 +155,7 @@ const About = () => {
         </div>
 
         {/* Education */}
-        <div className="mt-16">
+        <div className="mt-12">
           <h3 className="reveal mb-8 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text-main)]">Education & Degrees</h3>
 
           <ol className="border-t border-[var(--border-main)]">

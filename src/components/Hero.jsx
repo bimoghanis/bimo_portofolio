@@ -1,5 +1,4 @@
 import Portrait from "../assets/bimo-portrait.webp";
-import bgLogo from "../assets/bg-logo.png";
 import useScrollReveal from "../hooks/useScrollReveal";
 import { FiArrowRight } from "react-icons/fi";
 import PropTypes from "prop-types";
@@ -44,21 +43,6 @@ const Hero = () => {
       id="home"
       className="relative overflow-hidden pb-4 pt-32 text-[var(--text-main)] transition-colors duration-200 md:pt-40"
     >
-      {/* Giant, barely-there logo behind the hero so the white page doesn't feel empty */}
-      <span
-        className="hero-watermark pointer-events-none absolute left-1/2 top-24 h-[min(62vw,620px)] w-[min(82vw,820px)] bg-[var(--text-main)]"
-        style={{
-          WebkitMaskImage: `url(${bgLogo})`,
-          maskImage: `url(${bgLogo})`,
-          WebkitMaskSize: "contain",
-          maskSize: "contain",
-          WebkitMaskRepeat: "no-repeat",
-          maskRepeat: "no-repeat",
-          WebkitMaskPosition: "center",
-          maskPosition: "center",
-        }}
-        aria-hidden="true"
-      />
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
           {/* Portrait */}
@@ -115,7 +99,7 @@ const Hero = () => {
         </div>
 
         {/* Stats */}
-        <dl className="reveal mx-auto mt-20 grid max-w-5xl border-t border-[var(--border-main)] text-center sm:grid-cols-3" data-delay="380">
+        <dl className="reveal mx-auto mt-14 grid max-w-5xl border-t border-[var(--border-main)] text-center sm:grid-cols-3" data-delay="380">
           {stats.map((stat, index) => (
             <div
               key={stat.label}
