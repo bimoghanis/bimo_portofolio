@@ -1,4 +1,4 @@
-import { FiAward, FiMapPin } from "react-icons/fi";
+import { FiAward, FiMapPin, FiCalendar } from "react-icons/fi";
 import {
   SiReact, SiNextdotjs, SiVite, SiTailwindcss, SiJavascript, SiTypescript,
   SiPython, SiPandas, SiNumpy, SiScikitlearn, SiPytorch, SiPostgresql,
@@ -55,7 +55,7 @@ const About = () => {
       degree: "Bachelor of Computer Science in Informatics (S.Kom.)",
       duration: "Aug 2024 – 2026",
       location: "Bandung, West Java",
-      badge: "Graduated",
+      badge: "GPA 3.71 / 4.00",
       badgeColor: "var(--success-main)",
       detail: "Coursework in software engineering, data analytics, artificial intelligence, and machine learning.",
     },
@@ -166,8 +166,8 @@ const About = () => {
                 data-delay={index * 150}
               >
                 <div className="font-mono text-xs leading-6 text-[var(--text-muted)]">
-                  <p>{edu.duration}</p>
-                  <p>{edu.location}</p>
+                  <p className="flex items-center gap-1.5"><FiCalendar aria-hidden="true" />{edu.duration}</p>
+                  <p className="flex items-center gap-1.5"><FiMapPin aria-hidden="true" />{edu.location}</p>
                 </div>
                 <div>
                   <h4 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)]">{edu.title}</h4>

@@ -1,4 +1,4 @@
-import { FiMapPin } from "react-icons/fi";
+import { FiMapPin, FiCalendar, FiBriefcase } from "react-icons/fi";
 import useScrollReveal from "../hooks/useScrollReveal";
 
 const experiences = [
@@ -82,11 +82,11 @@ const Experience = () => {
           {experiences.map((exp, index) => (
             <li
               key={exp.title}
-              className="reveal grid gap-3 border-b border-[var(--border-main)] py-8 lg:grid-cols-[200px_minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-8"
+              className="reveal group grid gap-3 border-b border-[var(--border-main)] py-8 lg:grid-cols-[200px_minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-8"
               data-delay={index * 120}
             >
               <div className="font-mono text-sm leading-7 text-[var(--text-muted)]">
-                <p>{exp.duration}</p>
+                <p className="flex items-center gap-1.5"><FiCalendar aria-hidden="true" />{exp.duration}</p>
                 <p className="flex items-center gap-1.5">
                   <FiMapPin aria-hidden="true" />
                   {exp.location}
@@ -94,10 +94,10 @@ const Experience = () => {
               </div>
 
               <div>
-                <h3 className="font-display text-2xl font-bold leading-snug tracking-[-0.03em] text-[var(--text-main)]">
+                <h3 className="font-display text-2xl font-bold leading-snug tracking-[-0.03em] text-[var(--text-main)] transition-colors duration-300 group-hover:text-[var(--accent-main)]">
                   {exp.title}
                 </h3>
-                <p className="mt-1.5 text-base text-[var(--text-muted)]">{exp.company}</p>
+                <p className="mt-1.5 flex items-center gap-2 text-base text-[var(--text-muted)]"><FiBriefcase className="shrink-0 text-sm" aria-hidden="true" />{exp.company}</p>
               </div>
 
               <ul className="space-y-3 text-base leading-relaxed text-[var(--text-soft)]">

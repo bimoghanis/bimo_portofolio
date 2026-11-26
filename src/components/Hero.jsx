@@ -1,17 +1,16 @@
 import Portrait from "../assets/bimo-portrait.webp";
 import useScrollReveal from "../hooks/useScrollReveal";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight, FiClock, FiDatabase, FiAward } from "react-icons/fi";
 import PropTypes from "prop-types";
 import useCountUp from "../hooks/useCountUp";
 
 const stats = [
-  { value: 1, suffix: "+", label: "Years of experience" },
-  { value: 50, suffix: "M+", label: "Records migrated" },
-  { text: "S.Kom.", label: "Informatics graduate, Telkom University" },
+  { value: 1, suffix: "+", label: "Years of experience", icon: FiClock },
+  { value: 50, suffix: "M+", label: "Records migrated", icon: FiDatabase },
+  { text: "S.Kom.", label: "Informatics graduate, Telkom University", icon: FiAward },
 ];
 
 const headline = [
-  { word: "Junior" },
   { word: "Data" },
   { word: "&" },
   { word: "Software", accent: true },
@@ -59,7 +58,7 @@ const Hero = () => {
 
           <h1
             className="mt-8 text-[clamp(2.75rem,6.4vw,5.75rem)] font-bold leading-[0.96] tracking-[-0.045em] text-[var(--text-main)] [text-wrap:balance]"
-            aria-label="Junior Data & Software Engineer."
+            aria-label="Data & Software Engineer."
           >
             {headline.map((item, index) => (
               <span key={item.word} aria-hidden="true">
@@ -90,7 +89,7 @@ const Hero = () => {
             </a>
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 text-[15px] font-medium text-[var(--text-soft)] transition-colors hover:text-[var(--text-main)]"
+              className="link-grow group inline-flex items-center gap-2 text-[15px] font-medium text-[var(--text-soft)] transition-colors hover:text-[var(--text-main)]"
             >
               View my work
               <FiArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -109,7 +108,7 @@ const Hero = () => {
               <dd className="font-display m-0 text-[clamp(2.25rem,4vw,3.25rem)] font-bold leading-none tracking-[-0.05em] text-[var(--text-main)] tabular-nums">
                 <StatValue value={stat.value} suffix={stat.suffix} text={stat.text} />
               </dd>
-              <p className="mt-3 text-base text-[var(--text-muted)]" aria-hidden="true">{stat.label}</p>
+              <p className="mt-3 inline-flex items-center gap-2 text-base text-[var(--text-muted)]" aria-hidden="true">{stat.icon && <stat.icon className="text-[var(--accent-main)]" />}{stat.label}</p>
             </div>
           ))}
         </dl>

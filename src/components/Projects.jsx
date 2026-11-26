@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import PropTypes from "prop-types";
 import useScrollReveal from "../hooks/useScrollReveal";
-import { FiArrowUpRight, FiX } from "react-icons/fi";
+import { FiArrowUpRight, FiX, FiDatabase, FiCpu, FiGlobe, FiSmartphone } from "react-icons/fi";
 
 import Logotunc from "../assets/tunc.png";
 import Webpemilihankel from "../assets/webpemilihankelompok.png";
@@ -114,6 +114,25 @@ const projects = [
   },
 ];
 
+const categoryIcons = {
+  Data: FiDatabase,
+  "Machine Learning": FiCpu,
+  Web: FiGlobe,
+  Mobile: FiSmartphone,
+};
+
+const CategoryLabel = ({ category }) => {
+  const Icon = categoryIcons[category];
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      {Icon && <Icon aria-hidden="true" />}
+      {category}
+    </span>
+  );
+};
+
+CategoryLabel.propTypes = { category: PropTypes.string.isRequired };
+
 const filters = ["All", "Web", "Data", "Machine Learning", "Mobile"];
 
 /* Accent taken from a project screenshot: the most saturated pixel of a 24x24 thumbnail,
@@ -165,7 +184,7 @@ const toReadableAccent = ([r, g, b], dark) => {
 };
 
 const linkStyle =
-  "inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-soft)] underline decoration-[var(--border-main)] decoration-2 underline-offset-[5px] transition-colors hover:text-[var(--text-main)] hover:decoration-[var(--accent-main)]";
+  "link-grow inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-soft)] transition-colors hover:text-[var(--text-main)]";
 
 const ProjectActions = ({ project, onCaseStudy }) => {
   const hasDemo = project.demo && project.demo !== "#";
@@ -324,7 +343,7 @@ const Projects = () => {
                       {project.title}
                     </span>
                     <span className="hidden text-right font-mono text-xs leading-5 text-[var(--text-muted)] sm:block">
-                      <span className="block text-[var(--accent-main)]">{project.category}</span>
+                      <span className="flex justify-end text-[var(--accent-main)]"><CategoryLabel category={project.category} /></span>
                       {project.date}
                     </span>
                   </button>
@@ -334,7 +353,7 @@ const Projects = () => {
                     {project.image && (
                       <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-[16/9] w-full rounded-xl border border-[var(--border-main)] object-cover object-top" />
                     )}
-                    <p className="font-mono text-xs text-[var(--accent-main)]">{project.category} · {project.date}</p>
+                    <p className="flex items-center gap-2 font-mono text-xs text-[var(--accent-main)]"><CategoryLabel category={project.category} /> · {project.date}</p>
                     <p className="text-base leading-relaxed text-[var(--text-muted)]">{project.description}</p>
                     <ProjectActions project={project} onCaseStudy={() => openCaseStudy(project)} />
                   </div>
@@ -350,7 +369,7 @@ const Projects = () => {
                 <img
                   src={activeProject.image}
                   alt={`${activeProject.title} screenshot`}
-                  className="aspect-[4/3] w-full rounded-2xl border border-[var(--border-main)] bg-[var(--bg-soft)] object-cover object-top"
+                  className="aspect-[4/3] w-full rounded-2xl border border-[var(--border-main)] bg-[var(--bg-soft)] object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.015]"
                 />
               ) : (
                 <div className="grid aspect-[4/3] w-full place-items-center rounded-2xl border border-[var(--border-main)] bg-[var(--bg-soft)] text-xs text-[var(--text-muted)]">
@@ -358,7 +377,7 @@ const Projects = () => {
                 </div>
               )}
               <p className="mt-5 flex gap-4 font-mono text-xs text-[var(--text-muted)]">
-                <span className="text-[var(--accent-main)]">{activeProject.category}</span>
+                <span className="text-[var(--accent-main)]"><CategoryLabel category={activeProject.category} /></span>
                 <span>{activeProject.date}</span>
               </p>
               <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">{activeProject.description}</p>

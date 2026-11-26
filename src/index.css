@@ -526,6 +526,32 @@ h2,
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 
+/* ─── Links: underline grows from the left on hover ─── */
+.link-grow {
+  background-image: linear-gradient(var(--accent-main), var(--accent-main)), linear-gradient(var(--border-main), var(--border-main));
+  background-size: 0% 2px, 100% 2px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.link-grow:hover,
+.link-grow:focus-visible {
+  background-size: 100% 2px, 100% 2px;
+}
+
+/* ─── Buttons: a soft press ─── */
+.clay-button,
+.clay-button-primary {
+  transition-property: filter, background-color, border-color, color, transform;
+}
+
+.clay-button:active,
+.clay-button-primary:active {
+  transform: scale(0.97);
+}
+
 /* ─── Navbar island: one light sweep when it forms ─── */
 .island-shine {
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.18), transparent);
