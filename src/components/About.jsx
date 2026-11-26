@@ -1,4 +1,33 @@
 import { FiAward, FiMapPin } from "react-icons/fi";
+import {
+  SiReact, SiNextdotjs, SiVite, SiTailwindcss, SiJavascript, SiTypescript,
+  SiPython, SiPandas, SiNumpy, SiScikitlearn, SiPytorch, SiPostgresql,
+  SiGit, SiFigma, SiDbeaver, SiHuggingface,
+} from "react-icons/si";
+import { TbSql, TbApi, TbTransform } from "react-icons/tb";
+
+/* App/brand icon per skill. color: null means it follows the text color (brand marks that are too dark for dark mode). */
+const skillIcons = {
+  React: { Icon: SiReact, color: "#61DAFB" },
+  "Next.js": { Icon: SiNextdotjs, color: null },
+  Vite: { Icon: SiVite, color: "#646CFF" },
+  "Tailwind CSS": { Icon: SiTailwindcss, color: "#06B6D4" },
+  JavaScript: { Icon: SiJavascript, color: "#F0DB4F" },
+  TypeScript: { Icon: SiTypescript, color: "#3178C6" },
+  Python: { Icon: SiPython, color: "#3776AB" },
+  Pandas: { Icon: SiPandas, color: null },
+  NumPy: { Icon: SiNumpy, color: "#4D77CF" },
+  "Scikit-learn": { Icon: SiScikitlearn, color: "#F7931E" },
+  PyTorch: { Icon: SiPytorch, color: "#EE4C2C" },
+  SQL: { Icon: TbSql, color: null },
+  PostgreSQL: { Icon: SiPostgresql, color: "#4169E1" },
+  "Pentaho PDI": { Icon: TbTransform, color: "#1E88E5" },
+  Git: { Icon: SiGit, color: "#F05032" },
+  "REST API": { Icon: TbApi, color: null },
+  Figma: { Icon: SiFigma, color: "#F24E1E" },
+  DBeaver: { Icon: SiDbeaver, color: null },
+  "Hugging Face": { Icon: SiHuggingface, color: "#FFB000" },
+};
 import useScrollReveal from "../hooks/useScrollReveal";
 
 const About = () => {
@@ -50,7 +79,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative bg-[var(--bg-main)] py-24 text-[var(--text-main)] transition-colors duration-300 md:py-32"
+      className="relative py-24 text-[var(--text-main)] transition-colors duration-300 md:py-32"
     >
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         {/* Section Header */}
@@ -99,14 +128,25 @@ const About = () => {
                 <div key={group.title}>
                   <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-main)]">{group.title}</p>
                   <div className="flex flex-wrap gap-2">
-                    {group.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="skill-glow rounded-full border border-[var(--border-main)] px-3.5 py-1.5 text-[15px] text-[var(--text-soft)] transition-colors duration-200"
-                      >
-                        {skill}
-                      </span>
-                    ))}
+                    {group.skills.map((skill) => {
+                      const icon = skillIcons[skill];
+                      const Icon = icon?.Icon;
+                      return (
+                        <span
+                          key={skill}
+                          className="skill-glow inline-flex items-center gap-2 rounded-full border border-[var(--border-main)] bg-[var(--bg-main)] py-1.5 pl-2.5 pr-3.5 text-[15px] text-[var(--text-soft)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5"
+                        >
+                          {Icon && (
+                            <Icon
+                              className="shrink-0 text-[17px]"
+                              style={icon.color ? { color: icon.color } : undefined}
+                              aria-hidden="true"
+                            />
+                          )}
+                          {skill}
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
               ))}

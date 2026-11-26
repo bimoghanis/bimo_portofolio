@@ -247,7 +247,7 @@ const Projects = () => {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative bg-[var(--bg-main)] py-24 text-[var(--text-main)] transition-colors duration-200 md:py-32"
+      className="relative py-24 text-[var(--text-main)] transition-colors duration-200 md:py-32"
     >
       <div
         className="pointer-events-none absolute inset-0 transition-[background-color] duration-500 motion-reduce:transition-none"

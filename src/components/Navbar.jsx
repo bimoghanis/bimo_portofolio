@@ -21,35 +21,76 @@ const cvOptions = [
   { label: "CV Indonesia", file: cvIndonesian, download: "CV-Bimo-Ghanis-ID.pdf" },
 ];
 
-const ResumeMenu = ({ compact = false, onWood = false }) => (
-  <details className={`relative ${compact ? "flex-1" : ""}`}>
-    <summary
-      className={`${compact ? "flex w-full" : "inline-flex"} cursor-pointer list-none items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-[background-color,color,opacity] duration-500 hover:opacity-90 ${
-        onWood ? "bg-white text-[#130a04]" : "bg-[var(--text-main)] text-[var(--bg-main)]"
-      }`}
-      aria-label="Choose CV language"
-    >
-      <FiDownload aria-hidden="true" />
-      Resume
-      <FiChevronDown className="text-xs" aria-hidden="true" />
-    </summary>
-    <div className={`${compact ? "mt-2 w-full" : "absolute right-0 top-full z-50 mt-2 min-w-[180px]"} rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)] p-1.5 shadow-[0_12px_32px_-12px_var(--shadow-main)]`}>
-      {cvOptions.map(option => (
-        <a
-          key={option.label}
-          href={option.file}
-          download={option.download}
-          className="flex items-center justify-between gap-4 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text-soft)] transition-colors hover:bg-[var(--bg-soft)] hover:text-[var(--text-main)]"
-        >
-          {option.label}
-          <FiDownload aria-hidden="true" />
-        </a>
-      ))}
-    </div>
-  </details>
-);
+const dropEase = "ease-[cubic-bezier(0.16,1,0.3,1)]";
 
-ResumeMenu.propTypes = {
+const CvMenu = ({ compact = false, onWood = false }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event) => {
+      if (ref.current && !ref.current.contains(event.target)) setOpen(false);
+    };
+    const onKey = (event) => event.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className={`relative ${compact ? "flex-1" : ""}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Download CV"
+        className={`${compact ? "flex w-full" : "inline-flex"} items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-[background-color,color,opacity] duration-500 hover:opacity-90 ${
+          onWood ? "bg-white text-[#130a04]" : "bg-[var(--text-main)] text-[var(--bg-main)]"
+        }`}
+      >
+        <FiDownload aria-hidden="true" />
+        CV
+        <FiChevronDown className={`text-xs transition-transform duration-300 ${dropEase} ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+      </button>
+
+      <div
+        role="menu"
+        className={`absolute right-0 z-50 min-w-[190px] rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)] p-1.5 shadow-[0_18px_40px_-14px_var(--shadow-main)] transition-[opacity,transform,filter] duration-300 ${dropEase} ${
+          compact ? "bottom-full mb-2 origin-bottom-right" : "top-full mt-2 origin-top-right"
+        } ${
+          open
+            ? "pointer-events-auto translate-y-0 scale-100 opacity-100 blur-0"
+            : `pointer-events-none scale-95 opacity-0 blur-[2px] ${compact ? "translate-y-2" : "-translate-y-2"}`
+        }`}
+      >
+        {cvOptions.map((option, index) => (
+          <a
+            key={option.label}
+            role="menuitem"
+            href={option.file}
+            download={option.download}
+            tabIndex={open ? 0 : -1}
+            onClick={() => setOpen(false)}
+            className={`flex items-center justify-between gap-4 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text-soft)] transition-[background-color,color,opacity,transform] duration-300 ${dropEase} hover:bg-[var(--bg-soft)] hover:text-[var(--text-main)] ${
+              open ? "translate-x-0 opacity-100" : "translate-x-1 opacity-0"
+            }`}
+            style={{ transitionDelay: open ? `${90 + index * 60}ms` : "0ms" }}
+          >
+            {option.label}
+            <FiDownload aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+CvMenu.propTypes = {
   compact: PropTypes.bool,
   onWood: PropTypes.bool,
 };
@@ -108,7 +149,8 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      // Hysteresis so the bar doesn't flicker around the threshold.
+      setScrolled((was) => (was ? window.scrollY > 16 : window.scrollY > 80));
 
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
@@ -121,7 +163,7 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const ease = "ease-[cubic-bezier(0.16,1,0.3,1)]";
+  const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
   return (
     <>
@@ -132,10 +174,10 @@ const Navbar = () => {
           logo, the section you are reading and a menu button, so it stays out of the content.
         */}
         <div
-          className={`pointer-events-auto relative grid items-center gap-3 transition-all duration-700 ${ease} motion-reduce:transition-none ${
+          className={`pointer-events-auto relative flex items-center transition-all duration-[900ms] will-change-[width,margin,padding] ${ease} motion-reduce:transition-none ${
             scrolled
-              ? "ml-4 mt-3 w-[250px] max-w-[250px] grid-cols-[auto_1fr_auto] rounded-full py-1.5 pl-2.5 pr-1.5 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.6)] ring-1 ring-transparent dark:ring-white/12 md:ml-6"
-              : "ml-[max(0px,calc((100%-1280px)/2))] mt-0 w-full max-w-[1280px] grid-cols-[1fr_auto] rounded-none px-6 py-5 md:px-12 lg:grid-cols-[1fr_auto_1fr] lg:px-24 2xl:ml-[max(0px,calc((100%-1536px)/2))] 2xl:max-w-[1536px]"
+              ? "ml-4 mt-3 w-[250px] max-w-[250px] rounded-full py-1.5 pl-2.5 pr-1.5 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.6)] ring-1 ring-transparent dark:ring-white/12 md:ml-6"
+              : "ml-[max(0px,calc((100%-1280px)/2))] mt-0 w-full max-w-[1280px] rounded-none px-6 py-5 md:px-12 lg:px-24 2xl:ml-[max(0px,calc((100%-1536px)/2))] 2xl:max-w-[1536px]"
           }`}
         >
           {/* Wood surface of the island (fades in on scroll) */}
@@ -164,7 +206,7 @@ const Navbar = () => {
           {/* Brand: logo mark */}
           <a
             href="#home"
-            className={`group relative inline-flex items-center justify-self-start transition-[padding] duration-700 ${ease} ${scrolled ? "pl-1" : "pl-0"}`}
+            className={`group relative inline-flex items-center transition-[padding] duration-700 ${ease} ${scrolled ? "flex-none pl-1" : "flex-1 pl-0"}`}
             aria-label="Bimo Ghanis, back to home"
           >
             <span
@@ -186,22 +228,26 @@ const Navbar = () => {
           </a>
 
           {/* In the corner pill: the section you are reading */}
-          {scrolled && (
-            <span
-              key={activeHref}
-              className="fade-swap relative truncate border-l border-white/20 pl-3 text-sm font-medium text-white"
-              aria-live="polite"
-            >
+          <span
+            className={`relative overflow-hidden whitespace-nowrap border-l text-sm font-medium text-white transition-[max-width,opacity,margin,padding,border-color] duration-700 ${ease} ${
+              scrolled ? "ml-3 max-w-[150px] flex-1 border-white/20 pl-3 opacity-100 delay-200" : "ml-0 max-w-0 border-transparent pl-0 opacity-0"
+            }`}
+            aria-live="polite"
+          >
+            <span key={activeHref} className="fade-swap block truncate">
               {navItems.find((item) => item.href === activeHref)?.label ?? "Home"}
             </span>
-          )}
+          </span>
 
           {/* Desktop menu: its own wood capsule at the top, hidden once the bar becomes the corner pill */}
           <div
             ref={capsuleRef}
-            className={`relative hidden items-center justify-self-center rounded-full p-1.5 transition-shadow duration-700 ${ease} ${scrolled ? "" : "lg:flex"} ${
-              scrolled ? "shadow-none" : "shadow-[0_14px_34px_-14px_rgba(0,0,0,0.45)]"
+            className={`relative hidden flex-none items-center overflow-hidden rounded-full transition-[max-width,opacity,padding,box-shadow] duration-[600ms] ${ease} lg:flex ${
+              scrolled
+                ? "pointer-events-none max-w-0 p-0 opacity-0 shadow-none"
+                : "max-w-[760px] p-1.5 opacity-100 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.45)]"
             }`}
+            aria-hidden={scrolled ? "true" : undefined}
           >
             <span
               className={`wood pointer-events-none absolute inset-0 rounded-full transition-opacity duration-700 ${ease} ${
@@ -221,7 +267,8 @@ const Navbar = () => {
                   key={item.label}
                   href={item.href}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative z-10 rounded-full px-4 py-2 text-[15px] font-medium text-white transition-opacity duration-300 ${
+                  tabIndex={scrolled ? -1 : undefined}
+                  className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-medium text-white transition-opacity duration-300 ${
                     isActive ? "opacity-100" : "opacity-80 hover:opacity-100"
                   }`}
                 >
@@ -232,7 +279,12 @@ const Navbar = () => {
           </div>
 
           {/* Desktop actions */}
-          <div className={`relative hidden items-center gap-2 justify-self-end ${scrolled ? "" : "lg:flex"}`}>
+          <div
+            className={`relative hidden items-center justify-end gap-2 transition-[max-width,opacity] duration-[600ms] ${ease} lg:flex ${
+              scrolled ? "pointer-events-none max-w-0 flex-none opacity-0" : "max-w-[400px] flex-1 opacity-100"
+            }`}
+            aria-hidden={scrolled ? "true" : undefined}
+          >
             <button
               type="button"
               onClick={toggleTheme}
@@ -242,7 +294,7 @@ const Navbar = () => {
               {theme === "dark" ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
             </button>
 
-            <ResumeMenu onWood={scrolled} />
+            <CvMenu onWood={scrolled} />
           </div>
 
           {/* Mobile Menu Button */}
@@ -251,7 +303,7 @@ const Navbar = () => {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className={`relative justify-self-end text-lg ${scrolled ? `${woodButton} h-9 w-9` : `${iconButton} w-10 px-0 lg:hidden`}`}
+            className={`relative ml-2 text-lg ${scrolled ? `${woodButton} fade-swap h-9 w-9` : `${iconButton} w-10 px-0 lg:hidden`}`}
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
@@ -261,23 +313,27 @@ const Navbar = () => {
         {/* Mobile Menu */}
         <div
           id="mobile-navigation"
-          className={`pointer-events-auto overflow-hidden transition-all duration-500 ease-in-out ${scrolled ? "" : "lg:hidden"} ${
+          className={`mt-3 origin-top-left transition-[opacity,transform,filter] duration-500 ${ease} ${scrolled ? "" : "lg:hidden"} ${
             menuOpen
-              ? "mt-3 max-h-[680px] opacity-100"
-              : "max-h-0 opacity-0"
+              ? "pointer-events-auto translate-y-0 scale-100 opacity-100 blur-0"
+              : "pointer-events-none -translate-y-3 scale-[0.96] opacity-0 blur-[3px]"
           }`}
         >
           <div className={scrolled ? "ml-4 w-[250px] pb-5 md:ml-6" : "container mx-auto px-6 pb-5 md:px-12"}>
             <div className="wood flex flex-col rounded-2xl px-5 pb-4 pt-2 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.6)] ring-1 ring-transparent dark:ring-white/12">
-              {navItems.map((item) => (
+              {navItems.map((item, index) => (
                 <a
                   key={item.label}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
+                  tabIndex={menuOpen ? undefined : -1}
                   aria-current={activeHref === item.href ? "true" : undefined}
-                  className={`border-b border-[var(--on-wood-line)] py-3 font-medium text-[var(--on-wood)] transition-opacity ${
-                    activeHref === item.href ? "opacity-100" : "opacity-75 hover:opacity-100"
+                  className={`border-b border-[var(--on-wood-line)] py-3 font-medium text-[var(--on-wood)] transition-[opacity,transform] duration-500 ${ease} ${
+                    menuOpen ? "translate-y-0" : "-translate-y-1.5"
+                  } ${
+                    !menuOpen ? "opacity-0" : activeHref === item.href ? "opacity-100" : "opacity-75 hover:opacity-100"
                   }`}
+                  style={{ transitionDelay: menuOpen ? `${80 + index * 45}ms` : "0ms" }}
                 >
                   {item.label}
                 </a>
@@ -294,7 +350,7 @@ const Navbar = () => {
                   {theme === "dark" ? "Light" : "Dark"}
                 </button>
 
-                <ResumeMenu compact onWood />
+                <CvMenu compact onWood />
               </div>
             </div>
           </div>

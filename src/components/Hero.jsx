@@ -41,9 +41,8 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[var(--bg-main)] pb-4 pt-32 text-[var(--text-main)] transition-colors duration-200 md:pt-40"
+      className="relative overflow-hidden pb-4 pt-32 text-[var(--text-main)] transition-colors duration-200 md:pt-40"
     >
-      <div className="hero-backdrop" aria-hidden="true" />
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
           {/* Portrait */}

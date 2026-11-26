@@ -438,7 +438,7 @@ const Certificate = () => {
   return (
     <section
       id="certificates"
-      className="relative bg-[var(--bg-main)] py-24 text-[var(--text-main)] transition-colors duration-200 md:py-32"
+      className="relative py-24 text-[var(--text-main)] transition-colors duration-200 md:py-32"
     >
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
