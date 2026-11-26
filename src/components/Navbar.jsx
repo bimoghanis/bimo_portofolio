@@ -163,7 +163,8 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+  // One shared in-out curve and duration so every part of the morph moves together.
+  const ease = "ease-[cubic-bezier(0.65,0,0.35,1)]";
 
   return (
     <>
@@ -174,7 +175,7 @@ const Navbar = () => {
           logo, the section you are reading and a menu button, so it stays out of the content.
         */}
         <div
-          className={`pointer-events-auto relative flex items-center transition-all duration-[900ms] will-change-[width,margin,padding] ${ease} motion-reduce:transition-none ${
+          className={`pointer-events-auto relative flex items-center transition-all duration-[800ms] will-change-[width,margin,padding] ${ease} motion-reduce:transition-none ${
             scrolled
               ? "ml-4 mt-3 w-[250px] max-w-[250px] rounded-full py-1.5 pl-2.5 pr-1.5 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.6)] ring-1 ring-transparent dark:ring-white/12 md:ml-6"
               : "ml-[max(0px,calc((100%-1280px)/2))] mt-0 w-full max-w-[1280px] rounded-none px-6 py-5 md:px-12 lg:px-24 2xl:ml-[max(0px,calc((100%-1536px)/2))] 2xl:max-w-[1536px]"
@@ -182,7 +183,7 @@ const Navbar = () => {
         >
           {/* Wood surface of the island (fades in on scroll) */}
           <span
-            className={`wood pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-700 ${ease} ${
+            className={`wood pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-[800ms] ${ease} ${
               scrolled ? "opacity-100" : "opacity-0"
             }`}
             aria-hidden="true"
@@ -206,11 +207,11 @@ const Navbar = () => {
           {/* Brand: logo mark */}
           <a
             href="#home"
-            className={`group relative inline-flex items-center transition-[padding] duration-700 ${ease} ${scrolled ? "flex-none pl-1" : "flex-1 pl-0"}`}
+            className={`group relative inline-flex items-center transition-[padding] duration-[800ms] ${ease} ${scrolled ? "flex-none pl-1" : "flex-1 pl-0"}`}
             aria-label="Bimo Ghanis, back to home"
           >
             <span
-              className={`block transition-all duration-700 ${ease} group-hover:-rotate-6 group-hover:scale-110 ${
+              className={`block transition-all duration-[800ms] ${ease} group-hover:-rotate-6 group-hover:scale-110 ${
                 scrolled ? "h-6 w-8 bg-white" : "h-9 w-12 bg-[var(--text-main)]"
               }`}
               style={{
@@ -229,8 +230,8 @@ const Navbar = () => {
 
           {/* In the corner pill: the section you are reading */}
           <span
-            className={`relative overflow-hidden whitespace-nowrap border-l text-sm font-medium text-white transition-[max-width,opacity,margin,padding,border-color] duration-700 ${ease} ${
-              scrolled ? "ml-3 max-w-[150px] flex-1 border-white/20 pl-3 opacity-100 delay-200" : "ml-0 max-w-0 border-transparent pl-0 opacity-0"
+            className={`relative overflow-hidden whitespace-nowrap border-l text-sm font-medium text-white transition-[max-width,opacity,margin,padding,border-color] duration-[800ms] ${ease} ${
+              scrolled ? "ml-3 max-w-[150px] flex-1 border-white/20 pl-3 opacity-100 delay-150" : "ml-0 max-w-0 border-transparent pl-0 opacity-0"
             }`}
             aria-live="polite"
           >
@@ -242,15 +243,15 @@ const Navbar = () => {
           {/* Desktop menu: its own wood capsule at the top, hidden once the bar becomes the corner pill */}
           <div
             ref={capsuleRef}
-            className={`relative hidden flex-none items-center overflow-hidden rounded-full transition-[max-width,opacity,padding,box-shadow] duration-[600ms] ${ease} lg:flex ${
+            className={`relative hidden flex-none items-center overflow-hidden rounded-full transition-[max-width,opacity,padding,box-shadow] duration-[800ms] ${ease} lg:flex ${
               scrolled
                 ? "pointer-events-none max-w-0 p-0 opacity-0 shadow-none"
-                : "max-w-[760px] p-1.5 opacity-100 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.45)]"
+                : "max-w-[760px] p-1.5 opacity-100 shadow-[0_10px_28px_-18px_rgba(0,0,0,0.35)]"
             }`}
             aria-hidden={scrolled ? "true" : undefined}
           >
             <span
-              className={`wood pointer-events-none absolute inset-0 rounded-full transition-opacity duration-700 ${ease} ${
+              className={`wood pointer-events-none absolute inset-0 rounded-full transition-opacity duration-[800ms] ${ease} ${
                 scrolled ? "opacity-0" : "opacity-100"
               }`}
               aria-hidden="true"
@@ -280,7 +281,7 @@ const Navbar = () => {
 
           {/* Desktop actions */}
           <div
-            className={`relative hidden items-center justify-end gap-2 transition-[max-width,opacity] duration-[600ms] ${ease} lg:flex ${
+            className={`relative hidden items-center justify-end gap-2 transition-[max-width,opacity] duration-[800ms] ${ease} lg:flex ${
               scrolled ? "pointer-events-none max-w-0 flex-none opacity-0" : "max-w-[400px] flex-1 opacity-100"
             }`}
             aria-hidden={scrolled ? "true" : undefined}

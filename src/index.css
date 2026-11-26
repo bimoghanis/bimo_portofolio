@@ -384,6 +384,29 @@ h2,
   border-color: var(--accent-main);
 }
 
+/* ─── Hero watermark: very faint logo that drifts slowly ─── */
+.hero-watermark {
+  opacity: 0.035;
+  animation: watermarkIn 1.8s cubic-bezier(0.16, 1, 0.3, 1) both, watermarkDrift 18s ease-in-out 1.8s infinite alternate;
+}
+
+.dark .hero-watermark {
+  opacity: 0.05;
+}
+
+@keyframes watermarkIn {
+  from { opacity: 0; transform: translateX(-50%) scale(1.08) rotate(-4deg); }
+}
+
+@keyframes watermarkDrift {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) translateY(14px) rotate(-2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-watermark { animation: none; }
+}
+
 /* ─── Torch: cursor-following light on a pure white (or charcoal) page ─── */
 .torch {
   position: fixed;
