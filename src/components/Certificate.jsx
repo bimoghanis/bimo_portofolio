@@ -443,12 +443,12 @@ const Certificate = () => {
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
         <div className="reveal mb-8 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
-          <p className="font-mono text-xs leading-6 text-[var(--text-muted)]">
+          <p className="font-mono text-xs font-semibold uppercase leading-6 tracking-[0.12em] text-[var(--text-soft)]">
             <span className="text-[var(--accent-main)]">04</span> — Certificates
           </p>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-semibold leading-none tracking-[-0.05em] text-[var(--text-main)]">
+              <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--text-main)]">
                 Licenses & Certifications
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
