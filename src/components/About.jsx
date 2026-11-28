@@ -1,4 +1,4 @@
-import { FiAward, FiMapPin, FiCalendar } from "react-icons/fi";
+import { FiAward, FiMapPin, FiCalendar, FiChevronDown, FiArrowUpRight } from "react-icons/fi";
 import {
   SiReact, SiNextdotjs, SiVite, SiTailwindcss, SiJavascript, SiTypescript,
   SiPython, SiPandas, SiNumpy, SiScikitlearn, SiPytorch, SiPostgresql,
@@ -75,7 +75,17 @@ const About = () => {
       location: "Online",
       badge: "In progress",
       badgeColor: "var(--accent-main)",
-      detail: "Hands-on work in SQL, Python, Pandas, statistics, data visualization, and Looker Studio dashboards. Seven projects are listed under Projects.",
+      detail: "Hands-on work in SQL, Python, Pandas, statistics, data visualization, and Looker Studio dashboards. Eight projects are listed under Projects.",
+      /* Weekly Learning Progress Review posts on LinkedIn (each post carries that week's slides). */
+      reviews: [
+        { week: 1, topic: "Data science foundations & databases", post: "https://www.linkedin.com/posts/bimo-ghanis-surya-putra-wibowo_digital-skola-data-science-pb1-ugcPost-7514713815024943104-N7Ar/" },
+        { week: 2, topic: "SQL with PostgreSQL", post: "https://www.linkedin.com/posts/bimo-ghanis-surya-putra-wibowo_data-scientist-lpr-week-2-digital-skola-ugcPost-7517186357081935873-LeFo/" },
+        { week: 3, topic: "Git, GitHub & Python basics", post: "https://www.linkedin.com/posts/bimo-ghanis-surya-putra-wibowo_lpr-week-3-digital-skola-data-science-bootcamp-ugcPost-7520113686972104704-Zhg8/" },
+        { week: 4, topic: "Python functions & NumPy", post: "https://www.linkedin.com/posts/bimo-ghanis-surya-putra-wibowo_lpr-week-4-data-scientist-digital-skola-ugcPost-7522335680614825985-Rd7E/" },
+        { week: 5, topic: "Data manipulation with Pandas", post: "https://www.linkedin.com/posts/bimo-ghanis-surya-putra-wibowo_lpr-data-scientist-digital-skola-week-5-ugcPost-7524756385495080960-MG-x/" },
+        { week: 6, topic: "Data wrangling & basic statistics", post: "https://www.linkedin.com/posts/bimo-ghanis-surya-putra-wibowo_lpr-week-6-digital-skola-data-scientist-botocamp-ugcPost-7527400425830936576-bsWV/" },
+        { week: 7, topic: "Hypothesis testing & data visualization", post: "https://www.linkedin.com/posts/bimo-ghanis-surya-putra-wibowo_lpr-week-7-digital-skola-data-scientist-bootcamp-ugcPost-7529903984812417024-wBx2/" },
+      ],
     },
   ];
 
@@ -186,7 +196,28 @@ const About = () => {
                     {edu.badge}
                   </p>
                 </div>
-                <p className="text-base leading-relaxed text-[var(--text-muted)]">{edu.detail}</p>
+                <div>
+                  <p className="text-base leading-relaxed text-[var(--text-muted)]">{edu.detail}</p>
+                  {edu.reviews && (
+                    <details className="group mt-4">
+                      <summary className="flex cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent-main)] [&::-webkit-details-marker]:hidden">
+                        <FiChevronDown className="transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
+                        Weekly learning reviews ({edu.reviews.length})
+                      </summary>
+                      <ol className="mt-3 border-t border-[var(--border-main)]">
+                        {edu.reviews.map((review) => (
+                          <li key={review.week} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-[var(--border-main)] py-2.5 text-[15px]">
+                            <span className="w-12 shrink-0 font-mono text-xs text-[var(--text-muted)]">Week {review.week}</span>
+                            <span className="min-w-0 flex-1 text-[var(--text-soft)]">{review.topic}</span>
+                            <span className="text-sm">
+                              <a href={review.post} target="_blank" rel="noopener noreferrer" className="link-grow inline-flex items-center gap-1 text-[var(--accent-main)]">View post<FiArrowUpRight aria-hidden="true" /></a>
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
+                  )}
+                </div>
               </li>
             ))}
           </ol>

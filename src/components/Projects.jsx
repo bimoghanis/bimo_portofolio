@@ -17,6 +17,7 @@ import RestaurantDbThumb from "../assets/bootcamp/restaurant-db.jpg";
 import SellerGmvThumb from "../assets/bootcamp/seller-gmv.jpg";
 import PythonThumb from "../assets/bootcamp/python-functions.jpg";
 import ChurnThumb from "../assets/bootcamp/churn-visualization.jpg";
+import UsedCarThumb from "../assets/bootcamp/used-car-analysis.jpg";
 
 /* Homework files live in public/docs/bootcamp. PDFs open from the site; code and notebooks open on GitHub, which renders them. */
 const DOCS = `${import.meta.env.BASE_URL}docs/bootcamp/`;
@@ -168,15 +169,38 @@ const projects = [
     category: "Data",
     bootcamp: true,
     date: "2026",
-    description: "Cleaned 9,994 e-commerce orders and built a Looker Studio dashboard with sales, transaction, and customer scorecards, a daily sales trend, top 10 products, and sales by segment, category, and country.",
+    description: "Built a one-page Looker Studio dashboard for 2017 e-commerce sales: $733K across 1,687 transactions and 693 customers, with a daily trend, top 10 products, and sales by segment, category, and US state.",
     image: DashboardThumb,
     tech: ["Looker Studio", "Excel", "Data Cleaning"],
     caseStudy: {
-      problem: "Give stakeholders a one-page view of e-commerce sales performance.",
+      problem: "Give stakeholders a one-page view of e-commerce sales performance for 2017 (Alchemist mini project).",
       role: "I cleaned the order data and built the dashboard in Looker Studio.",
-      process: "Cleaned 9,994 orders (dates, formats, consistency), then built scorecards for total sales, transactions and unique customers, a daily sales trend, a top 10 products table, and breakdowns by segment, category and country.",
-      result: "One interactive page that answers the main sales questions at a glance.",
+      process: "Cleaned 9,994 order rows (dates, formats, consistency), then built scorecards for total sales, transactions and unique customers, a daily sales trend, a top 10 products table, and breakdowns by segment, category and US state.",
+      result: "2017 sales reached $733,215 from 1,687 transactions and 693 unique customers. Technology led categories ($271.7K), Consumer was the largest segment (45.3%), and California and New York stood out on the map.",
     },
+    docs: [
+      { label: "Open dashboard", href: "https://datastudio.google.com/reporting/3ec62b4f-4f38-460c-b616-059424e18f21" },
+      { label: "Dashboard (PDF)", href: "https://drive.google.com/file/d/1Hql6oQ0kKc3TqB-hxE4B2HB5ZiohSj2N/view" },
+    ],
+  },
+  {
+    title: "Used Car Price Analysis",
+    category: "Data",
+    bootcamp: true,
+    date: "2026",
+    description: "Cleaned 1,310 used-car listings (missing values, 10 duplicates, coded columns), grouped 15 brands into market segments, and adjusted prices for inflation: premium cars cost about 3x more, and mileage pulls price down (r = -0.50).",
+    image: UsedCarThumb,
+    tech: ["Python", "Pandas", "Seaborn", "Data Wrangling"],
+    caseStudy: {
+      problem: "Turn a messy used-car listing dataset into something reliable enough to answer pricing questions (Wrangler mini project).",
+      role: "I did the full wrangling and analysis in Python.",
+      process: "Checked missing values in year, transmission and mileage, removed 10 duplicate rows, decoded fuel and transmission codes with replace() and map(), grouped brands into Mass Market, Value and Premium segments, and built an inflation-adjusted price in 2023 rupiah.",
+      result: "Median adjusted price is Rp256.7M for Premium vs. about Rp77M for Mass Market and Value brands. Mileage correlates negatively with price (Pearson -0.50, Spearman -0.64), and average price by fuel type is misleading because brand mix differs per fuel.",
+    },
+    docs: [
+      { label: "Notebook on GitHub", href: `${GH_DOCS}mini-wrangler-used-car-analysis.ipynb` },
+      { label: "Report (PDF)", href: "https://drive.google.com/file/d/1XwCkU7cexHh50EMlR8trrJxBZrgKMQz4/view" },
+    ],
   },
   {
     title: "E-commerce SQL Analysis",
