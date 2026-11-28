@@ -3,9 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
-  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
 /*
@@ -19,8 +19,8 @@
   color-scheme: light;
 
   /* Font */
-  --font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* Background */
   --bg-main: #ffffff;
@@ -47,12 +47,12 @@
   --border-soft: #f0efed;
 
   /* Accent: dark oak */
-  --accent-main: #4a2c14;
+  --accent-main: #c2255c;
   /* Lighter cognac for the headline accent words, so they read as an accent next to the near-black text. */
-  --accent-display: #8b5a2b;
-  --accent-secondary: #8a5a2e;
-  --accent-soft: rgba(74, 44, 20, 0.08);
-  --accent-glow: rgba(74, 44, 20, 0.16);
+  --accent-display: #d6336c;
+  --accent-secondary: #f2784b;
+  --accent-soft: rgba(194, 37, 92, 0.08);
+  --accent-glow: rgba(194, 37, 92, 0.16);
 
   /* Soft surfaces (old pastel names, now warm neutrals) */
   --clay-sky: #f1efea;
@@ -75,12 +75,12 @@
   --shadow-clay-pill: none;
   --shadow-clay-icon: none;
   --shadow-main: rgba(31, 24, 18, 0.08);
-  --shadow-accent: rgba(74, 44, 20, 0.18);
+  --shadow-accent: rgba(194, 37, 92, 0.18);
 
   /* Dark oak wood (navbar capsule, footer). Grain is SVG turbulence stretched sideways. */
-  --wood-base: linear-gradient(180deg, #1c0f07, #130a04);
-  --wood-grain-a: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='160'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.0018 0.42' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.03  0 0 0 0 0.016  0 0 0 0 0.008  0.55 0 0 0 -0.18'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
-  --wood-grain-b: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='120'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.003 0.7' numOctaves='1' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.32  0 0 0 0 0.2  0 0 0 0 0.11  0.22 0 0 0 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
+  --wood-base: linear-gradient(110deg, #2a0f3d 0%, #6b1f6e 45%, #c2255c 78%, #f2784b 100%);
+  --wood-grain-a: none;
+  --wood-grain-b: none;
   --on-wood: #ffffff;
   --on-wood-muted: rgba(255, 255, 255, 0.72);
   --on-wood-line: rgba(255, 255, 255, 0.2);
@@ -114,11 +114,11 @@
   --border-soft: #222222;
 
   /* Accent: oak gold */
-  --accent-main: #d9ab72;
-  --accent-display: #d9ab72;
-  --accent-secondary: #e8c49a;
-  --accent-soft: rgba(217, 171, 114, 0.12);
-  --accent-glow: rgba(217, 171, 114, 0.2);
+  --accent-main: #ff5c8a;
+  --accent-display: #ff6f91;
+  --accent-secondary: #ffa36c;
+  --accent-soft: rgba(255, 92, 138, 0.12);
+  --accent-glow: rgba(255, 92, 138, 0.2);
 
   /* Soft surfaces */
   --clay-sky: #1c1c1c;
@@ -134,9 +134,9 @@
   --shadow-main: rgba(0, 0, 0, 0.5);
   --shadow-accent: rgba(217, 171, 114, 0.2);
 
-  --wood-base: linear-gradient(180deg, #140a04, #0d0602);
-  --wood-grain-a: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='160'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.0018 0.42' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.02  0 0 0 0 0.01  0 0 0 0 0.005  0.55 0 0 0 -0.18'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
-  --wood-grain-b: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='120'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.003 0.7' numOctaves='1' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.19  0 0 0 0 0.1  0.2 0 0 0 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
+  --wood-base: linear-gradient(110deg, #1d0a2b 0%, #4a1650 45%, #8e1c47 78%, #b8562f 100%);
+  --wood-grain-a: none;
+  --wood-grain-b: none;
 }
 
 html {
@@ -163,11 +163,11 @@ body {
   box-sizing: border-box;
 }
 
-/* Headings use the characterful display face; body text stays Geist */
+/* One typeface family, per Apple's HIG: San Francisco via the system font on Apple devices, Inter elsewhere. Headings use the Display cut. */
 h1,
 h2,
 .font-display {
-  font-family: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
+  font-family: var(--font-display);
   font-optical-sizing: auto;
 }
 
@@ -382,23 +382,27 @@ h2,
   border-color: var(--accent-main);
 }
 
-/* ─── Page background: pure white (or charcoal) with a fine neutral-grey dot grid that fades toward the bottom of the screen ─── */
-.dot-grid {
-  position: fixed;
-  inset: 0;
+/* ─── Page background: pure white (or charcoal) with a soft sunset aura behind the hero that fades out before the first section ─── */
+.page-aura {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 120vh;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.16) 1px, transparent 1.4px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
-  mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
+  background-image:
+    radial-gradient(70% 60% at 50% -10%, rgba(242, 120, 75, 0.16), transparent 70%),
+    radial-gradient(55% 50% at 20% 0%, rgba(194, 37, 92, 0.12), transparent 70%),
+    radial-gradient(55% 50% at 85% 5%, rgba(107, 31, 110, 0.1), transparent 70%);
 }
 
-.dark .dot-grid {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1.4px);
+.dark .page-aura {
+  background-image:
+    radial-gradient(70% 60% at 50% -10%, rgba(255, 163, 108, 0.14), transparent 70%),
+    radial-gradient(55% 50% at 20% 0%, rgba(255, 92, 138, 0.12), transparent 70%),
+    radial-gradient(55% 50% at 85% 5%, rgba(150, 60, 160, 0.14), transparent 70%);
 }
 
-/* ─── Torch: the dots darken around the cursor (same 26px grid, no colour tint) ─── */
+/* ─── Torch: a faint dot pattern appears around the cursor (no colour tint) ─── */
 .torch {
   position: fixed;
   inset: 0;
@@ -664,4 +668,20 @@ h2,
   background-size: 300% 300%;
   animation: holoRainbowShift 4s ease infinite;
 }
+
+
+
+/* Headline accent: one sunset ramp split across the two accent words (magenta -> coral -> orange) */
+.accent-gradient {
+  background-image: linear-gradient(90deg, var(--accent-display), #e8496a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.accent-gradient + .accent-gradient,
+.accent-gradient-2 {
+  background-image: linear-gradient(90deg, #e8496a, var(--accent-secondary));
+}
+.dark .accent-gradient { background-image: linear-gradient(90deg, var(--accent-display), #ff8a7a); }
+.dark .accent-gradient-2 { background-image: linear-gradient(90deg, #ff8a7a, var(--accent-secondary)); }
 

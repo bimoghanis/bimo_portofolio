@@ -457,7 +457,7 @@ const Projects = () => {
 
           <div className="flex flex-col gap-7">
             <div>
-              <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-bold leading-none tracking-[-0.04em] text-[var(--text-main)]">
+              <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-semibold leading-none tracking-[-0.022em] text-[var(--text-main)]">
                 Featured Projects
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
@@ -513,7 +513,7 @@ const Projects = () => {
                     <span className="font-mono text-xs text-[var(--text-muted)]">{String(index + 1).padStart(2, "0")}</span>
                     <span className="min-w-0">
                       <span
-                        className={`block font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.035em] transition-colors duration-200 ${
+                        className={`block font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.022em] transition-colors duration-200 ${
                           isActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
                         }`}
                       >
@@ -604,7 +604,7 @@ const Projects = () => {
               <div className="flex items-start justify-between gap-5">
                 <div>
                   <p className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-main)]">Case Study</p>
-                  <h3 id="case-study-title" className="text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{activeCaseStudy.title}</h3>
+                  <h3 id="case-study-title" className="text-2xl font-semibold tracking-[-0.022em] md:text-3xl">{activeCaseStudy.title}</h3>
                 </div>
                 <button
                   type="button"

@@ -117,7 +117,7 @@ const About = () => {
             <span className="text-[var(--accent-main)]">03</span> — About me
           </p>
           <div>
-            <h2 className="max-w-4xl text-[clamp(2.25rem,4.6vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--text-main)] [text-wrap:balance]">
+            <h2 className="max-w-4xl text-[clamp(2.25rem,4.6vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.022em] text-[var(--text-main)] [text-wrap:balance]">
               I build practical data workflows and web products.
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--text-muted)]">
@@ -129,7 +129,7 @@ const About = () => {
         {/* Background + Skills */}
         <div className="grid gap-12 border-t border-[var(--border-main)] pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
           <div className="reveal" data-delay="100">
-            <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)]">Background & Focus</h3>
+            <h3 className="font-display text-2xl font-bold tracking-[-0.022em] text-[var(--text-main)]">Background & Focus</h3>
 
             <p className="mt-5 text-lg leading-relaxed text-[var(--text-muted)]">
               Most of my work is in data: migrating, validating, and documenting it so others can rely on it. On the side I build React interfaces and Python/ML projects. I care about handoffs: documentation and analysis that someone else can rerun without asking me.
@@ -150,7 +150,7 @@ const About = () => {
           </div>
 
           <div className="reveal" data-delay="200">
-            <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)]">Skills & Tools</h3>
+            <h3 className="font-display text-2xl font-bold tracking-[-0.022em] text-[var(--text-main)]">Skills & Tools</h3>
 
             <div className="mt-6 space-y-7">
               {skillGroups.map((group) => (
@@ -184,7 +184,7 @@ const About = () => {
 
         {/* Education */}
         <div className="mt-12">
-          <h3 className="reveal mb-8 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text-main)]">Education & Degrees</h3>
+          <h3 className="reveal mb-8 font-display text-3xl font-bold tracking-[-0.022em] text-[var(--text-main)]">Education & Degrees</h3>
 
           <ol className="border-t border-[var(--border-main)]">
             {education.map((edu, index) => (
@@ -198,7 +198,7 @@ const About = () => {
                   <p className="flex items-center gap-1.5"><FiMapPin aria-hidden="true" />{edu.location}</p>
                 </div>
                 <div>
-                  <h4 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)]">{edu.title}</h4>
+                  <h4 className="font-display text-2xl font-bold tracking-[-0.022em] text-[var(--text-main)]">{edu.title}</h4>
                   <p className="mt-1.5 text-lg text-[var(--text-soft)]">{edu.degree}</p>
                   <p className="mt-2 inline-flex items-center gap-2 text-sm font-medium" style={{ color: edu.badgeColor }}>
                     <span className="h-1.5 w-1.5 rounded-full" style={{ background: edu.badgeColor }} aria-hidden="true" />

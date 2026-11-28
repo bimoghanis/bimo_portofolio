@@ -31,7 +31,8 @@ export default function useCountUp(target, duration = 1800) {
 
           const animate = (now) => {
             const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
+            // The first frame's timestamp can be slightly earlier than startTime; clamp so the count never goes negative.
+            const progress = Math.min(Math.max(elapsed / duration, 0), 1);
             // ease-out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
             setCount(Math.round(eased * numericTarget));

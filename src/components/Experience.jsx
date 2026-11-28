@@ -69,7 +69,7 @@ const Experience = () => {
             <span className="text-[var(--accent-main)]">01</span> — Experience
           </p>
           <div>
-            <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-bold leading-none tracking-[-0.04em] text-[var(--text-main)]">
+            <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-semibold leading-none tracking-[-0.022em] text-[var(--text-main)]">
               Professional Experience
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
@@ -94,7 +94,7 @@ const Experience = () => {
               </div>
 
               <div>
-                <h3 className="font-display text-2xl font-bold leading-snug tracking-[-0.03em] text-[var(--text-main)] transition-colors duration-300 group-hover:text-[var(--accent-main)]">
+                <h3 className="font-display text-2xl font-bold leading-snug tracking-[-0.022em] text-[var(--text-main)] transition-colors duration-300 group-hover:text-[var(--accent-main)]">
                   {exp.title}
                 </h3>
                 <p className="mt-1.5 flex items-center gap-2 text-base text-[var(--text-muted)]"><FiBriefcase className="shrink-0 text-sm" aria-hidden="true" />{exp.company}</p>

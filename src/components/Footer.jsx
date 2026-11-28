@@ -86,7 +86,7 @@ const Footer = () => {
 
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 pt-16 md:px-12 lg:px-24">
         <div className="reveal" data-delay="80">
-          <h2 className="max-w-3xl text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-[var(--on-wood)] [text-wrap:balance]">
+          <h2 className="max-w-3xl text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.022em] text-[var(--on-wood)] [text-wrap:balance]">
             Let&apos;s work together.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--on-wood-muted)]">
@@ -95,7 +95,7 @@ const Footer = () => {
 
           <a data-goatcounter-click="footer-email-me"
             href={mailtoLink}
-            className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[var(--on-wood)] px-6 py-3 text-[15px] font-semibold text-[#130a04] transition-opacity hover:opacity-90"
+            className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[var(--on-wood)] px-6 py-3 text-[15px] font-semibold text-[#2a0f3d] transition-opacity hover:opacity-90"
           >
             <FiMail className="text-base" aria-hidden="true" />
             Email Me

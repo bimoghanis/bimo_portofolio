@@ -50,7 +50,7 @@ const CvMenu = ({ compact = false, onWood = false }) => {
         aria-expanded={open}
         aria-label="Download CV"
         className={`${compact ? "flex w-full" : "inline-flex"} items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-[background-color,color,opacity] duration-500 hover:opacity-90 ${
-          onWood ? "bg-white text-[#130a04]" : "bg-[var(--text-main)] text-[var(--bg-main)]"
+          onWood ? "bg-white text-[#2a0f3d]" : "bg-[var(--text-main)] text-[var(--bg-main)]"
         }`}
       >
         <FiDownload aria-hidden="true" />

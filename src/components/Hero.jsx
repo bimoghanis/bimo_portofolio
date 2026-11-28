@@ -57,13 +57,13 @@ const Hero = () => {
           </div>
 
           <h1
-            className="mt-8 text-[clamp(2.75rem,6.4vw,5.75rem)] font-bold leading-[0.96] tracking-[-0.04em] text-[var(--text-main)] [text-wrap:balance]"
+            className="mt-8 text-[clamp(2.75rem,6.4vw,5.75rem)] font-semibold leading-[0.96] tracking-[-0.022em] text-[var(--text-main)] [text-wrap:balance]"
             aria-label="Data & Software Engineer."
           >
             {headline.map((item, index) => (
               <span key={item.word} aria-hidden="true">
                 <span
-                  className={`word-rise ${item.accent ? "text-[var(--accent-display)]" : ""}`}
+                  className={`word-rise ${item.accent ? `accent-gradient${item.word === "Engineer." ? " accent-gradient-2" : ""}` : ""}`}
                   style={{ animationDelay: `${180 + index * 90}ms` }}
                 >
                   {item.word}
@@ -105,7 +105,7 @@ const Hero = () => {
               className={`py-7 ${index !== 0 ? "border-t border-[var(--border-main)] sm:border-l sm:border-t-0" : ""}`}
             >
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-display m-0 text-[clamp(2.25rem,4vw,3.25rem)] font-bold leading-none tracking-[-0.05em] text-[var(--text-main)] tabular-nums">
+              <dd className="font-display m-0 text-[clamp(2.25rem,4vw,3.25rem)] font-bold leading-none tracking-[-0.022em] text-[var(--text-main)] tabular-nums">
                 <StatValue value={stat.value} suffix={stat.suffix} text={stat.text} />
               </dd>
               <p className="mt-3 inline-flex items-center gap-2 text-base text-[var(--text-muted)]" aria-hidden="true">{stat.icon && <stat.icon className="text-[var(--accent-main)]" />}{stat.label}</p>
