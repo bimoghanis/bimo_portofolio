@@ -3,22 +3,23 @@ import PropTypes from "prop-types";
 import useScrollReveal from "../hooks/useScrollReveal";
 import { FiArrowUpRight, FiX, FiDatabase, FiCpu, FiGlobe, FiSmartphone, FiFileText } from "react-icons/fi";
 
-import Logotunc from "../assets/tunc.png";
-import Webpemilihankel from "../assets/webpemilihankelompok.png";
-import Leg5appandro from "../assets/leg5andro.png";
-import ClinicImage from "../assets/website aldiora.png";
-import serviceopertation from "../assets/serviceoperation.png";
-import HousePriceThumb from "../assets/decisiontree.png";
-import sentimentAnalysisThumb from "../assets/sentimenanalisis.png";
-import CampaignThumb from "../assets/bootcamp/campaign-analysis.jpg";
-import DashboardThumb from "../assets/bootcamp/sales-dashboard.jpg";
-import SqlThumb from "../assets/bootcamp/ecommerce-sql.jpg";
-import RestaurantDbThumb from "../assets/bootcamp/restaurant-db.jpg";
-import SellerGmvThumb from "../assets/bootcamp/seller-gmv.jpg";
-import PythonThumb from "../assets/bootcamp/python-functions.jpg";
-import ChurnThumb from "../assets/bootcamp/churn-visualization.jpg";
-import UsedCarThumb from "../assets/bootcamp/used-car-analysis.jpg";
+import Logotunc from "../assets/covers/tunc-migration.jpg";
+import Webpemilihankel from "../assets/covers/group-selection.jpg";
+import Leg5appandro from "../assets/covers/leg5.jpg";
+import ClinicImage from "../assets/covers/aldiora.jpg";
+import serviceopertation from "../assets/covers/service-operations.jpg";
+import HousePriceThumb from "../assets/covers/house-price.jpg";
+import sentimentAnalysisThumb from "../assets/covers/nlp-sentiment.jpg";
+import CampaignThumb from "../assets/covers/campaign-analysis.jpg";
+import DashboardThumb from "../assets/covers/sales-dashboard.jpg";
+import SqlThumb from "../assets/covers/ecommerce-sql.jpg";
+import RestaurantDbThumb from "../assets/covers/restaurant-db.jpg";
+import SellerGmvThumb from "../assets/covers/seller-gmv.jpg";
+import PythonThumb from "../assets/covers/python-functions.jpg";
+import ChurnThumb from "../assets/covers/churn-visualization.jpg";
+import UsedCarThumb from "../assets/covers/used-car-analysis.jpg";
 
+/* Covers in assets/covers share one layout: the headline result on the left, the real chart, schema or screenshot on the right. */
 /* Homework files live in public/docs/bootcamp. PDFs open from the site; code and notebooks open on GitHub, which renders them. */
 const DOCS = `${import.meta.env.BASE_URL}docs/bootcamp/`;
 const GH_DOCS = "https://github.com/bimoghanis/bimo_portofolio/blob/main/public/docs/bootcamp/";
@@ -26,6 +27,7 @@ const GH_DOCS = "https://github.com/bimoghanis/bimo_portofolio/blob/main/public/
 const projects = [
   {
     title: "Service Operations Data Analysis",
+    featured: 2,
     category: "Data",
     date: "Oct 2025",
     description: "Cleaned 2,666 service records down to 1,986 usable rows and found satisfaction 15% lower in night sessions, with the sharpest drop in AI-handled sessions.",
@@ -84,6 +86,7 @@ const projects = [
   },
   {
     title: "Aldiora Clinic Website",
+    featured: 4,
     category: "Web",
     date: "Dec 2025 – Mar 2026",
     description: "Designed and shipped a live, mobile-first clinic website with WhatsApp booking, built on reusable React and Tailwind components.",
@@ -105,6 +108,7 @@ const projects = [
   },
   {
     title: "Telkom University National Campus",
+    featured: 1,
     category: "Data",
     date: "Jul 2023 – Sep 2024",
     description: "Mapped branch-campus database structures and documented the ETL flows behind a 50M+ record migration, using DBeaver and Pentaho PDI.",
@@ -128,6 +132,7 @@ const projects = [
   /* ── Digital Skola Data Scientist Bootcamp (Batch 66) ── */
   {
     title: "Credit Card Campaign Analysis",
+    featured: 3,
     category: "Data",
     bootcamp: true,
     date: "2026",
@@ -392,16 +397,21 @@ const Projects = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeCaseStudy, setActiveCaseStudy] = useState(null);
   const [activeInsight, setActiveInsight] = useState("quality");
+  const [showAll, setShowAll] = useState(false);
   const revealRef = useScrollReveal();
   const sectionRef = useRef(null);
   const hoverToken = useRef(0);
 
-  const filteredProjects =
+  /* "All" opens on the featured projects; the rest sit behind "Show all". Other filters list everything they match. */
+  const matchingProjects =
     activeFilter === "All"
-      ? projects
+      ? [...projects].sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99))
       : activeFilter === "Bootcamp"
         ? projects.filter((project) => project.bootcamp)
         : projects.filter((project) => project.category === activeFilter);
+  const isCollapsed = activeFilter === "All" && !showAll;
+  const filteredProjects = isCollapsed ? matchingProjects.filter((project) => project.featured) : matchingProjects;
+  const hiddenCount = matchingProjects.length - filteredProjects.length;
   const activeProject = filteredProjects[Math.min(activeIndex, filteredProjects.length - 1)];
 
   const openCaseStudy = (project) => {
@@ -452,7 +462,7 @@ const Projects = () => {
             <span className="text-[var(--accent-main)]">02</span> — Projects
           </p>
 
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-7">
             <div>
               <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--text-main)]">
                 Featured Projects
@@ -472,6 +482,7 @@ const Projects = () => {
                   onClick={() => {
                     setActiveFilter(filter);
                     setActiveIndex(0);
+                    setShowAll(false);
                     clearAccent();
                   }}
                   className={`text-base transition-colors duration-200 ${
@@ -504,26 +515,28 @@ const Projects = () => {
                     onFocus={() => showProject(index)}
                     onClick={() => showProject(index)}
                     aria-current={isActive ? "true" : undefined}
-                    className="grid w-full grid-cols-[40px_minmax(0,1fr)_auto] items-baseline gap-3 py-6 text-left"
+                    className="grid w-full grid-cols-[40px_minmax(0,1fr)] items-baseline gap-3 py-6 text-left"
                   >
                     <span className="font-mono text-xs text-[var(--text-muted)]">{String(index + 1).padStart(2, "0")}</span>
-                    <span
-                      className={`font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.035em] transition-colors duration-200 ${
-                        isActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
-                      }`}
-                    >
-                      {project.title}
-                    </span>
-                    <span className="hidden text-right font-mono text-xs leading-5 text-[var(--text-muted)] sm:block">
-                      <span className="flex justify-end text-[var(--accent-main)]"><CategoryLabel category={project.category} /></span>
-                      {project.bootcamp ? `Data Scientist Bootcamp · ${project.date}` : project.date}
+                    <span className="min-w-0">
+                      <span
+                        className={`block font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.035em] transition-colors duration-200 ${
+                          isActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
+                        }`}
+                      >
+                        {project.title}
+                      </span>
+                      <span className="mt-2 hidden flex-wrap items-center gap-x-3 font-mono text-xs text-[var(--text-muted)] lg:flex">
+                        <span className="text-[var(--accent-main)]"><CategoryLabel category={project.category} /></span>
+                        <span>{project.bootcamp ? `Data Scientist Bootcamp · ${project.date}` : project.date}</span>
+                      </span>
                     </span>
                   </button>
 
                   {/* Mobile: details inline */}
                   <div className="grid gap-4 pb-6 pl-[48px] lg:hidden">
                     {project.image && (
-                      <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-[16/9] w-full rounded-xl border border-[var(--border-main)] object-cover object-top" />
+                      <img src={project.image} alt={`${project.title} cover`} loading="lazy" className="aspect-[16/10] w-full rounded-xl border border-[var(--border-main)] object-cover" />
                     )}
                     <p className="flex items-center gap-2 font-mono text-xs text-[var(--accent-main)]"><CategoryLabel category={project.category} /> · {project.bootcamp ? `Data Scientist Bootcamp, Digital Skola · ${project.date}` : project.date}</p>
                     <p className="text-base leading-relaxed text-[var(--text-muted)]">{project.description}</p>
@@ -532,6 +545,23 @@ const Projects = () => {
                 </li>
               );
             })}
+            {(hiddenCount > 0 || (activeFilter === "All" && showAll)) && (
+              <li className="pt-8">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (showAll) sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    setShowAll(!showAll);
+                    setActiveIndex(0);
+                    clearAccent();
+                  }}
+                  aria-expanded={showAll}
+                  className="clay-button bg-[var(--bg-main)] px-6 py-3 text-sm font-medium text-[var(--text-soft)]"
+                >
+                  {showAll ? "Show featured only" : `Show all ${matchingProjects.length} projects`}
+                </button>
+              </li>
+            )}
           </ol>
 
           {/* Desktop: sticky preview of the hovered project */}
@@ -540,11 +570,11 @@ const Projects = () => {
               {activeProject.image ? (
                 <img
                   src={activeProject.image}
-                  alt={`${activeProject.title} screenshot`}
-                  className="aspect-[4/3] w-full rounded-2xl border border-[var(--border-main)] bg-[var(--bg-soft)] object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.015]"
+                  alt={`${activeProject.title} cover`}
+                  className="aspect-[16/10] w-full rounded-2xl border border-[var(--border-main)] bg-[var(--bg-soft)] object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.015]"
                 />
               ) : (
-                <div className="grid aspect-[4/3] w-full place-items-center rounded-2xl border border-[var(--border-main)] bg-[var(--bg-soft)] text-xs text-[var(--text-muted)]">
+                <div className="grid aspect-[16/10] w-full place-items-center rounded-2xl border border-[var(--border-main)] bg-[var(--bg-soft)] text-xs text-[var(--text-muted)]">
                   No image provided
                 </div>
               )}
@@ -593,7 +623,7 @@ const Projects = () => {
                 </button>
               </div>
 
-              <img src={activeCaseStudy.image} alt="" className="mt-6 h-48 w-full rounded-xl border border-[var(--border-main)] object-cover object-top md:h-60" />
+              <img src={activeCaseStudy.image} alt="" className="mt-6 aspect-[16/10] w-full rounded-xl border border-[var(--border-main)] object-cover" />
 
               <div className="mt-7 grid gap-5">
                 {[
