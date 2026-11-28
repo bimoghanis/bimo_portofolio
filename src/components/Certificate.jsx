@@ -62,6 +62,10 @@ import IbmLlmBasicsPdf from "../assets/certificates/ibm_llm_basics.pdf";
 import IbmMasteringPromptingImage from "../assets/certificates/ibm_mastering_prompting.png";
 import IbmMasteringPromptingPdf from "../assets/certificates/ibm_mastering_prompting.pdf";
 
+/* Hacktiv8 Certificate Assets */
+import Hacktiv8AiAgentDataImage from "../assets/certificates/hacktiv8_ai_agent_data_analysis.png";
+import Hacktiv8AiAgentDataPdf from "../assets/certificates/hacktiv8_ai_agent_data_analysis.pdf";
+
 /* Coursera IBM Certificate Assets */
 import CourseraDataAnalysisPythonImage from "../assets/certificates/coursera_data_analysis_with_python.png";
 import CourseraDataVizCognosImage from "../assets/certificates/coursera_data_visualization_dashboards_excel_cognos.png";
@@ -262,6 +266,16 @@ const ibmCertificates = [
 ];
 
 const certificates = [
+  {
+    title: "Data: AI Agent for Data Analysis",
+    organizer: "Hacktiv8 × IBM SkillsBuild",
+    note: "Final score 92.35 / 100",
+    date: "28 Jul 2026",
+    category: "AI for Data",
+    image: Hacktiv8AiAgentDataImage,
+    link: Hacktiv8AiAgentDataPdf,
+  },
+
   ...courseraCertificates,
 
   {
@@ -490,7 +504,10 @@ const Certificate = () => {
                     {cert.title}
                   </button>
                 </h3>
-                <p className="mt-0.5 text-base text-[var(--text-muted)]">{cert.organizer}</p>
+                <p className="mt-0.5 text-base text-[var(--text-muted)]">
+                  {cert.organizer}
+                  {cert.note && <span className="text-[var(--success-main)]"> · {cert.note}</span>}
+                </p>
               </div>
 
               <p className="hidden font-mono text-xs text-[var(--accent-main)] md:block">{cert.category}</p>

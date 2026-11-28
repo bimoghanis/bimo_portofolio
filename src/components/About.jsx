@@ -1,4 +1,4 @@
-import { FiAward, FiMapPin, FiCalendar, FiChevronDown, FiArrowUpRight } from "react-icons/fi";
+import { FiAward, FiMapPin, FiCalendar, FiChevronDown, FiArrowUpRight, FiGlobe } from "react-icons/fi";
 import {
   SiReact, SiNextdotjs, SiVite, SiTailwindcss, SiJavascript, SiTypescript,
   SiPython, SiPandas, SiNumpy, SiScikitlearn, SiPytorch, SiPostgresql,
@@ -92,6 +92,7 @@ const About = () => {
   const highlights = [
     { icon: FiAward, label: "Academic Degree", value: "S.Kom. (Informatics)" },
     { icon: FiMapPin, label: "Location", value: "Jakarta, Indonesia" },
+    { icon: FiGlobe, label: "English", value: "EPrT 527 · Telkom University, 2026" },
   ];
 
 
