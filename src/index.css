@@ -674,6 +674,9 @@ h2,
 
 /* Headline accent: one sunset ramp split across the two accent words (magenta -> coral -> orange) */
 .accent-gradient {
+  /* background-clip:text only paints inside the box; with tight line-height the box ends above descenders (the g in "Engineer"), so extend it downward without moving the layout. */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
   background-image: linear-gradient(90deg, var(--accent-display), #e8496a);
   -webkit-background-clip: text;
   background-clip: text;
