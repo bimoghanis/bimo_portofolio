@@ -6,7 +6,7 @@ import {
 } from "react-icons/si";
 import { TbSql, TbApi, TbTransform } from "react-icons/tb";
 
-/* App/brand icon per skill. color: null means it follows the text color (brand marks that are too dark for dark mode). */
+/* App/brand icon per skill. Icons render in the muted text colour so the page keeps one accent; `color` is the brand colour, kept for reference. */
 const skillIcons = {
   React: { Icon: SiReact, color: "#61DAFB" },
   "Next.js": { Icon: SiNextdotjs, color: null },
@@ -56,7 +56,7 @@ const About = () => {
       duration: "Aug 2024 – 2026",
       location: "Bandung, West Java",
       badge: "GPA 3.71 / 4.00",
-      badgeColor: "var(--success-main)",
+      badgeColor: "var(--accent-main)",
       detail: "Coursework in software engineering, data analytics, artificial intelligence, and machine learning.",
     },
     {
@@ -93,7 +93,7 @@ const About = () => {
       duration: "Jun 2026",
       location: "Online",
       badge: "Final score 92.35 / 100",
-      badgeColor: "var(--success-main)",
+      badgeColor: "var(--accent-main)",
       detail: "Three live evening sessions (9 hours) on building and using AI agents for data analysis, finished with a graded final project.",
     },
   ];
@@ -117,7 +117,7 @@ const About = () => {
             <span className="text-[var(--accent-main)]">03</span> — About me
           </p>
           <div>
-            <h2 className="max-w-4xl text-[clamp(2.25rem,4.6vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.05em] text-[var(--text-main)] [text-wrap:balance]">
+            <h2 className="max-w-4xl text-[clamp(2.25rem,4.6vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--text-main)] [text-wrap:balance]">
               I build practical data workflows and web products.
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--text-muted)]">
@@ -167,8 +167,7 @@ const About = () => {
                         >
                           {Icon && (
                             <Icon
-                              className="shrink-0 text-[17px]"
-                              style={icon.color ? { color: icon.color } : undefined}
+                              className="shrink-0 text-[17px] text-[var(--text-muted)]"
                               aria-hidden="true"
                             />
                           )}

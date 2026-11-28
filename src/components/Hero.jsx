@@ -57,13 +57,13 @@ const Hero = () => {
           </div>
 
           <h1
-            className="mt-8 text-[clamp(2.75rem,6.4vw,5.75rem)] font-bold leading-[0.96] tracking-[-0.045em] text-[var(--text-main)] [text-wrap:balance]"
+            className="mt-8 text-[clamp(2.75rem,6.4vw,5.75rem)] font-bold leading-[0.96] tracking-[-0.04em] text-[var(--text-main)] [text-wrap:balance]"
             aria-label="Data & Software Engineer."
           >
             {headline.map((item, index) => (
               <span key={item.word} aria-hidden="true">
                 <span
-                  className={`word-rise ${item.accent ? "text-[var(--accent-main)]" : ""}`}
+                  className={`word-rise ${item.accent ? "text-[var(--accent-display)]" : ""}`}
                   style={{ animationDelay: `${180 + index * 90}ms` }}
                 >
                   {item.word}

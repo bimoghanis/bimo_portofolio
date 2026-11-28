@@ -69,7 +69,7 @@ const Experience = () => {
             <span className="text-[var(--accent-main)]">01</span> — Experience
           </p>
           <div>
-            <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--text-main)]">
+            <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-bold leading-none tracking-[-0.04em] text-[var(--text-main)]">
               Professional Experience
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">

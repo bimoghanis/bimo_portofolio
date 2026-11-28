@@ -461,7 +461,7 @@ const Certificate = () => {
           </p>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--text-main)]">
+              <h2 className="text-[clamp(2.25rem,4.6vw,3.6rem)] font-bold leading-none tracking-[-0.04em] text-[var(--text-main)]">
                 Licenses & Certifications
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
