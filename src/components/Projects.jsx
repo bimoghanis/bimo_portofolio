@@ -414,7 +414,7 @@ const Projects = () => {
                     </span>
                     <span className="hidden text-right font-mono text-xs leading-5 text-[var(--text-muted)] sm:block">
                       <span className="flex justify-end text-[var(--accent-main)]"><CategoryLabel category={project.category} /></span>
-                      {project.bootcamp ? `Digital Skola · ${project.date}` : project.date}
+                      {project.bootcamp ? `Data Scientist Bootcamp · ${project.date}` : project.date}
                     </span>
                   </button>
 
@@ -423,7 +423,7 @@ const Projects = () => {
                     {project.image && (
                       <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-[16/9] w-full rounded-xl border border-[var(--border-main)] object-cover object-top" />
                     )}
-                    <p className="flex items-center gap-2 font-mono text-xs text-[var(--accent-main)]"><CategoryLabel category={project.category} /> · {project.bootcamp ? `Digital Skola · ${project.date}` : project.date}</p>
+                    <p className="flex items-center gap-2 font-mono text-xs text-[var(--accent-main)]"><CategoryLabel category={project.category} /> · {project.bootcamp ? `Data Scientist Bootcamp, Digital Skola · ${project.date}` : project.date}</p>
                     <p className="text-base leading-relaxed text-[var(--text-muted)]">{project.description}</p>
                     <ProjectActions project={project} onCaseStudy={() => openCaseStudy(project)} />
                   </div>
@@ -449,7 +449,7 @@ const Projects = () => {
               <p className="mt-5 flex gap-4 font-mono text-xs text-[var(--text-muted)]">
                 <span className="text-[var(--accent-main)]"><CategoryLabel category={activeProject.category} /></span>
                 <span>{activeProject.date}</span>
-                {activeProject.bootcamp && <span>Digital Skola bootcamp</span>}
+                {activeProject.bootcamp && <span>Data Scientist Bootcamp, Digital Skola</span>}
               </p>
               <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">{activeProject.description}</p>
               <p className="mt-4 font-mono text-xs leading-relaxed text-[var(--text-soft)]">

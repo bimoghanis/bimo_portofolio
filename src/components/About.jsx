@@ -69,8 +69,8 @@ const About = () => {
       detail: "Focus on database systems, full-stack web, and mobile development.",
     },
     {
-      title: "Digital Skola",
-      degree: "Data Scientist Bootcamp (Batch 66)",
+      title: "Data Scientist Bootcamp",
+      degree: "Digital Skola · Batch 66",
       duration: "Sep 2026 – Dec 2026",
       location: "Online",
       badge: "In progress",
