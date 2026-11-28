@@ -121,7 +121,7 @@ const About = () => {
               I build practical data workflows and web products.
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--text-muted)]">
-              I’m aiming for junior Data Analyst, Data Engineer, BI, and software roles, where clean data and clear tools help a team move faster.
+              I’m looking for Data Analyst, Data Engineer, BI, and software roles, where clean data helps a team make decisions faster.
             </p>
           </div>
         </div>
@@ -132,7 +132,7 @@ const About = () => {
             <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-main)]">Background & Focus</h3>
 
             <p className="mt-5 text-lg leading-relaxed text-[var(--text-muted)]">
-              Most of my work is in data: migrating, validating, and documenting it so others can rely on it. On the side I build React interfaces and Python/ML projects. I care about clear handoffs, reproducible analysis, and tools people actually use.
+              Most of my work is in data: migrating, validating, and documenting it so others can rely on it. On the side I build React interfaces and Python/ML projects. I care about handoffs: documentation and analysis that someone else can rerun without asking me.
             </p>
 
             <dl className="mt-8 border-t border-[var(--border-main)]">
@@ -220,7 +220,7 @@ const About = () => {
                             <span className="w-12 shrink-0 font-mono text-xs text-[var(--text-muted)]">Week {review.week}</span>
                             <span className="min-w-0 flex-1 text-[var(--text-soft)]">{review.topic}</span>
                             <span className="text-sm">
-                              <a href={review.post} target="_blank" rel="noopener noreferrer" className="link-grow inline-flex items-center gap-1 text-[var(--accent-main)]">View post<FiArrowUpRight aria-hidden="true" /></a>
+                              <a data-goatcounter-click={`lpr-post-week-${review.week}`} href={review.post} target="_blank" rel="noopener noreferrer" className="link-grow inline-flex items-center gap-1 text-[var(--accent-main)]">View post<FiArrowUpRight aria-hidden="true" /></a>
                             </span>
                           </li>
                         ))}

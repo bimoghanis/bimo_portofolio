@@ -69,7 +69,7 @@ const CvMenu = ({ compact = false, onWood = false }) => {
         }`}
       >
         {cvOptions.map((option, index) => (
-          <a
+          <a data-goatcounter-click={`cv-download-${option.download}`}
             key={option.label}
             role="menuitem"
             href={option.file}

@@ -20,7 +20,7 @@ const experiences = [
     location: "Depok, West Java",
     description: [
       "Designed the Aldiora Beauty Clinic website in Figma and built it with React and Vite, with WhatsApp-based booking.",
-      "Launched it on Vercel with a custom domain, so clients can book straight through WhatsApp.",
+      "Launched it on Vercel with a custom domain.",
     ],
   },
   {

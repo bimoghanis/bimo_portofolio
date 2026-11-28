@@ -92,10 +92,10 @@ const Footer = () => {
             Let&apos;s work together.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--on-wood-muted)]">
-            Open to junior data analyst, data engineer, BI, and software roles. If you have a role or a data problem in mind, my inbox is open.
+            Open to data analyst, data engineer, BI, and software roles. If you have a role or a data problem in mind, email me.
           </p>
 
-          <a
+          <a data-goatcounter-click="footer-email-me"
             href={mailtoLink}
             className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[var(--on-wood)] px-6 py-3 text-[15px] font-semibold text-[#130a04] transition-opacity hover:opacity-90"
           >
@@ -122,7 +122,7 @@ const Footer = () => {
                   return (
                     <li key={link.label} className="min-w-0">
                       {link.href ? (
-                        <a
+                        <a data-goatcounter-click={link.download ? `cv-download-${link.download}` : link.external ? `footer-${link.label.toLowerCase()}` : undefined}
                           href={link.href}
                           className={linkStyle}
                           {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

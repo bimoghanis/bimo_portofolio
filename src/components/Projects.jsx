@@ -28,7 +28,7 @@ const projects = [
     title: "Service Operations Data Analysis",
     category: "Data",
     date: "Oct 2025",
-    description: "Found a 15% satisfaction drop in night sessions after cleaning 2,666 service records down to 1,986 usable rows, pointing staffing and monitoring to where it matters.",
+    description: "Cleaned 2,666 service records down to 1,986 usable rows and found satisfaction 15% lower in night sessions, with the sharpest drop in AI-handled sessions.",
     image: serviceopertation,
     tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
     demo: "https://drive.google.com/drive/folders/1IK5_sZJ-BDbkCw4QGl1sIJMVCeU668jI?usp=sharing",
@@ -37,7 +37,7 @@ const projects = [
       problem: "The service-operation dataset contained missing AI response and accuracy fields, making it difficult to compare satisfaction across sessions.",
       role: "I profiled and cleaned the dataset, then explored satisfaction patterns by session timing and AI interaction.",
       process: "Reviewed 2,666 rows, isolated 1,986 usable records after cleaning, and compared response and satisfaction trends with Python, Pandas, Matplotlib, and Seaborn.",
-      result: "Night-session satisfaction was 15% lower, with the clearest drop in AI sessions. This creates a practical direction for staffing and response monitoring.",
+      result: "Night-session satisfaction was 15% lower, and the drop was clearest in AI sessions, so night staffing and AI response quality are the first things to check.",
       insightViews: {
         quality: [
           { label: "Usable rows", value: "1,986", percent: 74.5 },
@@ -63,7 +63,7 @@ const projects = [
       problem: "Classify the sentiment of Amazon reviews while keeping the workflow reproducible and inspectable.",
       role: "I prepared the text data, fine-tuned a DistilBERT model, and documented evaluation and error analysis.",
       process: "Built the preprocessing and training workflow with Hugging Face and PyTorch, then reviewed misclassified examples to understand model limitations.",
-      result: "The project demonstrates an end-to-end transformer workflow, from dataset preparation through evaluation and error analysis.",
+      result: "A fine-tuned DistilBERT classifier with every step documented, from data preparation to evaluation and a review of the reviews it got wrong.",
     },
   },
   {
@@ -79,7 +79,7 @@ const projects = [
       problem: "Estimate house prices while testing whether a smaller feature set can keep the regression workflow useful.",
       role: "I trained the regression model and compared feature subsets selected with a Genetic Algorithm.",
       process: "Built a reproducible Google Colab workflow with Python and Scikit-learn, then evaluated feature-selection alternatives.",
-      result: "The notebook shows how a metaheuristic feature-selection step can be compared alongside a standard regression workflow.",
+      result: "The notebook compares the full-feature regression model with models trained on the feature subsets the Genetic Algorithm picked.",
     },
   },
   {
@@ -359,17 +359,17 @@ const ProjectActions = ({ project, onCaseStudy }) => {
         </button>
       )}
       {hasDemo && (
-        <a href={project.demo} target="_blank" rel="noopener noreferrer" className={linkStyle}>
+        <a data-goatcounter-click={`project-demo-${project.title}`} href={project.demo} target="_blank" rel="noopener noreferrer" className={linkStyle}>
           {project.caseStudy && project.actionLabel === "Case Study" ? "Source materials" : project.actionLabel} <FiArrowUpRight className="text-xs" aria-hidden="true" />
         </a>
       )}
       {project.github && (
-        <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkStyle}>
+        <a data-goatcounter-click={`project-github-${project.title}`} href={project.github} target="_blank" rel="noopener noreferrer" className={linkStyle}>
           GitHub <FiArrowUpRight className="text-xs" aria-hidden="true" />
         </a>
       )}
       {project.docs?.map((doc) => (
-        <a key={doc.href} href={doc.href} target="_blank" rel="noopener noreferrer" className={linkStyle}>
+        <a data-goatcounter-click={`project-doc-${project.title}-${doc.label}`} key={doc.href} href={doc.href} target="_blank" rel="noopener noreferrer" className={linkStyle}>
           <FiFileText aria-hidden="true" />
           {doc.label}
           <FiArrowUpRight className="text-xs" aria-hidden="true" />
@@ -458,7 +458,7 @@ const Projects = () => {
                 Featured Projects
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
-                Selected work across data analysis, machine learning, web, and mobile, with the tools and a link for each.
+                Data analysis, machine learning, web, and mobile work. Most entries link to a notebook, report, or live site.
               </p>
             </div>
 
@@ -614,7 +614,7 @@ const Projects = () => {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-main)]">Data snapshot</p>
-                      <p className="mt-1 text-sm text-[var(--text-muted)]">Switch the view to inspect the key finding.</p>
+                      <p className="mt-1 text-sm text-[var(--text-muted)]">Switch views to see data quality or satisfaction by session.</p>
                     </div>
                     <div className="flex gap-2">
                       {[["quality", "Data quality"], ["satisfaction", "Sessions"]].map(([key, label]) => (
@@ -653,17 +653,17 @@ const Projects = () => {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {activeCaseStudy.demo && activeCaseStudy.demo !== "#" && (
-                  <a href={activeCaseStudy.demo} target="_blank" rel="noopener noreferrer" className="clay-button-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium">
+                  <a data-goatcounter-click={`project-demo-${activeCaseStudy.title}`} href={activeCaseStudy.demo} target="_blank" rel="noopener noreferrer" className="clay-button-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium">
                     Open source material <FiArrowUpRight aria-hidden="true" />
                   </a>
                 )}
                 {activeCaseStudy.github && (
-                  <a href={activeCaseStudy.github} target="_blank" rel="noopener noreferrer" className="clay-button inline-flex items-center gap-2 bg-[var(--bg-main)] px-4 py-2.5 text-sm font-medium text-[var(--text-soft)]">
+                  <a data-goatcounter-click={`project-github-${activeCaseStudy.title}`} href={activeCaseStudy.github} target="_blank" rel="noopener noreferrer" className="clay-button inline-flex items-center gap-2 bg-[var(--bg-main)] px-4 py-2.5 text-sm font-medium text-[var(--text-soft)]">
                     View GitHub <FiArrowUpRight aria-hidden="true" />
                   </a>
                 )}
                 {activeCaseStudy.docs?.map((doc, index) => (
-                  <a
+                  <a data-goatcounter-click={`project-doc-${activeCaseStudy.title}-${doc.label}`}
                     key={doc.href}
                     href={doc.href}
                     target="_blank"

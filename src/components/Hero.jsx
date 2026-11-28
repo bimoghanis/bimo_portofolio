@@ -81,13 +81,13 @@ const Hero = () => {
           </p>
 
           <div className="reveal mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" data-delay="300">
-            <a
+            <a data-goatcounter-click="hero-get-in-touch"
               href="#contact"
               className="clay-button-primary inline-flex items-center gap-2 px-7 py-3.5 text-[15px] font-semibold"
             >
               Get in Touch
             </a>
-            <a
+            <a data-goatcounter-click="hero-view-my-work"
               href="#projects"
               className="link-grow group inline-flex items-center gap-2 text-[15px] font-medium text-[var(--text-soft)] transition-colors hover:text-[var(--text-main)]"
             >

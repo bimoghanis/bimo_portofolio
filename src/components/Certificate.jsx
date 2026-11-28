@@ -509,7 +509,7 @@ const Certificate = () => {
               <p className="hidden font-mono text-xs text-[var(--accent-main)] md:block">{cert.category}</p>
               <p className="col-start-2 font-mono text-xs text-[var(--text-muted)] md:col-start-auto md:text-right">{formatCertificateDate(cert.date)}</p>
 
-              <a
+              <a data-goatcounter-click={`certificate-verify-${cert.title}`}
                 href={cert.link}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -573,7 +573,7 @@ const Certificate = () => {
             </div>
 
             <div className="border-t border-[var(--border-soft)] px-5 py-3.5 text-right">
-              <a
+              <a data-goatcounter-click={`certificate-verify-${selectedCert.title}`}
                 href={selectedCert.link}
                 target="_blank"
                 rel="noopener noreferrer"
