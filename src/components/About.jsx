@@ -75,7 +75,7 @@ const About = () => {
       location: "Online",
       badge: "In progress",
       badgeColor: "var(--accent-main)",
-      detail: "Hands-on work in SQL, Python, Pandas, statistics, and Looker Studio dashboards. Six projects are listed under Projects.",
+      detail: "Hands-on work in SQL, Python, Pandas, statistics, data visualization, and Looker Studio dashboards. Seven projects are listed under Projects.",
     },
   ];
 

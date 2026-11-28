@@ -16,6 +16,7 @@ import SqlThumb from "../assets/bootcamp/ecommerce-sql.jpg";
 import RestaurantDbThumb from "../assets/bootcamp/restaurant-db.jpg";
 import SellerGmvThumb from "../assets/bootcamp/seller-gmv.jpg";
 import PythonThumb from "../assets/bootcamp/python-functions.jpg";
+import ChurnThumb from "../assets/bootcamp/churn-visualization.jpg";
 
 /* Homework files live in public/docs/bootcamp. PDFs open from the site; code and notebooks open on GitHub, which renders them. */
 const DOCS = `${import.meta.env.BASE_URL}docs/bootcamp/`;
@@ -141,6 +142,25 @@ const projects = [
     docs: [
       { label: "Open in Colab", href: "https://colab.research.google.com/drive/17M2S9bc0zRNwHc_R8aOlZ9y6uHIK7z0t?usp=sharing" },
       { label: "Notebook on GitHub", href: `${GH_DOCS}hw5-credit-card-campaign-analysis.ipynb` },
+    ],
+  },
+  {
+    title: "Credit Card Churn Visualization",
+    category: "Data",
+    bootcamp: true,
+    date: "2026",
+    description: "Visualized 10,127 credit-card customers to see who churns: 16.1% left, and churned customers stand out by low activity (about 45 transactions and $3,095 a year) rather than by income.",
+    image: ChurnThumb,
+    tech: ["Python", "Seaborn", "Matplotlib", "Pandas"],
+    caseStudy: {
+      problem: "A bank wanted to understand its credit-card customers and spot early signs of churn.",
+      role: "I explored the BankChurners dataset and built every chart with written insights.",
+      process: "Pie and donut charts for churn and gender, bar charts for education and income, an age histogram, a churn-by-income countplot, a transaction scatterplot, and a correlation heatmap.",
+      result: "Churn is 16.1%. Income barely separates churners (13.5% to 17.3% across groups), but transaction behavior does: churned customers cluster at low counts and amounts, and transaction count and amount correlate strongly (r ≈ 0.81).",
+    },
+    docs: [
+      { label: "Open in Colab", href: "https://colab.research.google.com/drive/1dlWmzohCmSdhA71-iMV3SAUUzOANKOPm?usp=sharing" },
+      { label: "Notebook on GitHub", href: `${GH_DOCS}hw6-churn-data-visualization.ipynb` },
     ],
   },
   {
