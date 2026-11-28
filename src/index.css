@@ -379,20 +379,20 @@ h2,
   border-color: var(--accent-main);
 }
 
-/* ─── Page background: pure white (or charcoal) with a fine dot grid that fades toward the bottom of the screen ─── */
+/* ─── Page background: pure white (or charcoal) with a fine neutral-grey dot grid that fades toward the bottom of the screen ─── */
 .dot-grid {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--text-main) 17%, transparent) 1px, transparent 1.4px);
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.16) 1px, transparent 1.4px);
   background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
   mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
 }
 
 .dark .dot-grid {
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--text-main) 13%, transparent) 1px, transparent 1.4px);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1.4px);
 }
 
 /* ─── Torch: the dots darken around the cursor (same 26px grid, no colour tint) ─── */
@@ -404,9 +404,13 @@ h2,
   opacity: 0;
   transition: opacity 0.6s ease;
   background:
-    radial-gradient(circle, color-mix(in srgb, var(--text-main) 30%, transparent) 1px, transparent 1.4px) 0 0 / 26px 26px;
+    radial-gradient(circle, rgba(0, 0, 0, 0.3) 1px, transparent 1.4px) 0 0 / 26px 26px;
   -webkit-mask-image: radial-gradient(300px circle at var(--torch-x, 50%) var(--torch-y, 30%), #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
   mask-image: radial-gradient(300px circle at var(--torch-x, 50%) var(--torch-y, 30%), #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+}
+
+.dark .torch {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 1px, transparent 1.4px) 0 0 / 26px 26px;
 }
 
 .torch-on .torch {
