@@ -87,6 +87,7 @@ const projects = [
   },
   {
     title: "ARVA.id Corporate Website",
+    featured: 4,
     category: "Web",
     date: "Oct – Nov 2026",
     description: "Built the official website for ARVA Investment Holdings at Sofyan Corp: a multi-page React and TypeScript site presenting its capabilities, portfolio, contributions, and recognitions, now live at arva.id.",
@@ -103,7 +104,6 @@ const projects = [
   },
   {
     title: "Aldiora Clinic Website",
-    featured: 4,
     category: "Web",
     date: "Dec 2025 – Apr 2026",
     description: "Designed and shipped a live, mobile-first clinic website with WhatsApp booking, built on reusable React and Tailwind components.",
