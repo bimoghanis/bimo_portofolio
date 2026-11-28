@@ -7,6 +7,7 @@ import Logotunc from "../assets/covers/tunc-migration.jpg";
 import Webpemilihankel from "../assets/covers/group-selection.jpg";
 import Leg5appandro from "../assets/covers/leg5.jpg";
 import ClinicImage from "../assets/covers/aldiora.jpg";
+import ArvaCover from "../assets/covers/arva.jpg";
 import serviceopertation from "../assets/covers/service-operations.jpg";
 import HousePriceThumb from "../assets/covers/house-price.jpg";
 import sentimentAnalysisThumb from "../assets/covers/nlp-sentiment.jpg";
@@ -82,6 +83,22 @@ const projects = [
       role: "I trained the regression model and compared feature subsets selected with a Genetic Algorithm.",
       process: "Built a reproducible Google Colab workflow with Python and Scikit-learn, then evaluated feature-selection alternatives.",
       result: "The notebook compares the full-feature regression model with models trained on the feature subsets the Genetic Algorithm picked.",
+    },
+  },
+  {
+    title: "ARVA.id Corporate Website",
+    category: "Web",
+    date: "Oct – Nov 2026",
+    description: "Built the official website for ARVA Investment Holdings at Sofyan Corp: a multi-page React and TypeScript site presenting its capabilities, portfolio, contributions, and recognitions, now live at arva.id.",
+    image: ArvaCover,
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    demo: "https://arva.id",
+    actionLabel: "Visit Site",
+    caseStudy: {
+      problem: "ARVA Investment Holdings needed an official site to present its three strategic initiatives, capabilities, network, and recognitions to partners and institutions.",
+      role: "I developed the website as part of the Sofyan Corp IT team and wrote the handover documentation for the next developer.",
+      process: "React 19 with TypeScript, Vite, and Tailwind CSS v4, with React Router pages for Capabilities, Background and the 2026–2045 roadmap, Network, Contribution, Acknowledgement, and Contact. Scroll animations use a lightweight IntersectionObserver that respects reduced-motion settings, and a preview mode let management review draft pages while visitors saw an under-construction notice.",
+      result: "The site is live at arva.id, with a README and handover guide covering how to run, build, and update it.",
     },
   },
   {
