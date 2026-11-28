@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { FiMenu, FiX, FiDownload, FiSun, FiMoon, FiChevronDown } from "react-icons/fi";
 import PropTypes from "prop-types";
-import cvEnglish from "../assets/CV_Bimo Ghanis ENG August.pdf";
-import cvIndonesian from "../assets/CV_Bimo Ghanis INDO August.pdf";
+import cvEnglish from "../assets/CV-Bimo-Ghanis-EN.pdf";
+import cvIndonesian from "../assets/CV-Bimo-Ghanis-ID.pdf";
 import bgLogo from "../assets/bg-logo.png";
 
 import useTheme from "../hooks/useTheme";

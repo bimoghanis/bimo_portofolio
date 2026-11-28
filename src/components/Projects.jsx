@@ -88,7 +88,7 @@ const projects = [
     title: "Aldiora Clinic Website",
     featured: 4,
     category: "Web",
-    date: "Dec 2025 – Mar 2026",
+    date: "Dec 2025 – Apr 2026",
     description: "Designed and shipped a live, mobile-first clinic website with WhatsApp booking, built on reusable React and Tailwind components.",
     image: ClinicImage,
     tech: ["React", "Vite", "Tailwind CSS"],

@@ -10,8 +10,8 @@ import {
 } from "react-icons/fi";
 import useScrollReveal from "../hooks/useScrollReveal";
 import bgLogo from "../assets/bg-logo.png";
-import cvEnglish from "../assets/CV_Bimo Ghanis ENG August.pdf";
-import cvIndonesian from "../assets/CV_Bimo Ghanis INDO August.pdf";
+import cvEnglish from "../assets/CV-Bimo-Ghanis-EN.pdf";
+import cvIndonesian from "../assets/CV-Bimo-Ghanis-ID.pdf";
 
 const logoMask = (url) => ({
   WebkitMaskImage: `url(${url})`,
@@ -66,8 +66,6 @@ const Footer = () => {
     {
       title: "Currently",
       links: [
-        { label: "Speech AI Evaluation, RWS" },
-        { label: "Web Developer, ARGHA Co." },
         { label: "Data Scientist Bootcamp, Digital Skola" },
         { label: "Open to full-time roles" },
       ],

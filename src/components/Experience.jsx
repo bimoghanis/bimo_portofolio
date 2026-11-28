@@ -5,22 +5,22 @@ const experiences = [
   {
     title: "Speech AI Evaluation Specialist (Freelance)",
     company: "RWS",
-    duration: "Aug 2026 – Present",
-    location: "Remote",
+    duration: "Aug 2026 – Nov 2026",
+    location: "Maidenhead, UK (Remote)",
     description: [
-      "Evaluate AI-generated Indonesian speech and video dubbing side by side for accuracy, naturalness, lip-sync, and speaker consistency.",
-      "Score outputs against multi-dimension rubrics and write feedback used to train speech AI models.",
+      "Evaluated AI-generated Indonesian speech and video dubbing side by side for accuracy, naturalness, lip-sync, and speaker consistency.",
+      "Scored outputs against multi-dimension rubrics and wrote feedback used to train speech AI models.",
       "Scored 94/100 on QA audits (target 70), with 73% of audited submissions rated Exceptional.",
     ],
   },
   {
     title: "Web Developer (Freelance)",
     company: "ARGHA Co.",
-    duration: "Dec 2025 – Present",
+    duration: "Dec 2025 – Apr 2026",
     location: "Depok, West Java",
     description: [
       "Designed the Aldiora Beauty Clinic website in Figma and built it with React and Vite, with WhatsApp-based booking.",
-      "Launched it on Vercel with a custom domain.",
+      "Deployed it on Vercel and set up the custom domain through GoDaddy.",
     ],
   },
   {
