@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import PropTypes from "prop-types";
 import useScrollReveal from "../hooks/useScrollReveal";
-import { FiArrowUpRight, FiX, FiDatabase, FiCpu, FiGlobe, FiSmartphone } from "react-icons/fi";
+import { FiArrowUpRight, FiX, FiDatabase, FiCpu, FiGlobe, FiSmartphone, FiFileText } from "react-icons/fi";
 
 import Logotunc from "../assets/tunc.png";
 import Webpemilihankel from "../assets/webpemilihankelompok.png";
@@ -16,6 +16,10 @@ import SqlThumb from "../assets/bootcamp/ecommerce-sql.jpg";
 import RestaurantDbThumb from "../assets/bootcamp/restaurant-db.jpg";
 import SellerGmvThumb from "../assets/bootcamp/seller-gmv.jpg";
 import PythonThumb from "../assets/bootcamp/python-functions.jpg";
+
+/* Homework files live in public/docs/bootcamp. PDFs open from the site; code and notebooks open on GitHub, which renders them. */
+const DOCS = `${import.meta.env.BASE_URL}docs/bootcamp/`;
+const GH_DOCS = "https://github.com/bimoghanis/bimo_portofolio/blob/main/public/docs/bootcamp/";
 
 const projects = [
   {
@@ -134,6 +138,7 @@ const projects = [
       process: "Paired t-tests on usage before vs. one and two months after the campaign, a Wilcoxon test as a robustness check, and Welch's t-test to compare men and women, with Shapiro–Wilk and Levene checks first.",
       result: "No significant lift after one month (p = 0.19), a significant medium-size lift after two months (+5.8, Cohen's d 0.63). Women's usage rose from the first month, men's only in the second.",
     },
+    docs: [{ label: "Full notebook", href: `${GH_DOCS}hw5-credit-card-campaign-analysis.ipynb` }],
   },
   {
     title: "E-commerce Sales Dashboard",
@@ -143,6 +148,12 @@ const projects = [
     description: "Cleaned 9,994 e-commerce orders and built a Looker Studio dashboard with sales, transaction, and customer scorecards, a daily sales trend, top 10 products, and sales by segment, category, and country.",
     image: DashboardThumb,
     tech: ["Looker Studio", "Excel", "Data Cleaning"],
+    caseStudy: {
+      problem: "Give stakeholders a one-page view of e-commerce sales performance.",
+      role: "I cleaned the order data and built the dashboard in Looker Studio.",
+      process: "Cleaned 9,994 orders (dates, formats, consistency), then built scorecards for total sales, transactions and unique customers, a daily sales trend, a top 10 products table, and breakdowns by segment, category and country.",
+      result: "One interactive page that answers the main sales questions at a glance.",
+    },
   },
   {
     title: "E-commerce SQL Analysis",
@@ -152,6 +163,13 @@ const projects = [
     description: "Answered five business questions on an online-sales database in PostgreSQL, from monthly product lists and top categories to average GMV and above-average customer tenure.",
     image: SqlThumb,
     tech: ["PostgreSQL", "SQL", "DBeaver"],
+    caseStudy: {
+      problem: "Answer five business questions from an online-sales and customers database.",
+      role: "I wrote and ran every query in PostgreSQL using DBeaver.",
+      process: "Filtered by date parts, grouped with HAVING, computed GMV as quantity × average price, compared customers against a subquery average, and joined sales to customers by city.",
+      result: "Office led all categories with 88,383 units, ahead of Apparel (32,438) and Drinkware (30,501), and the average GMV for Bags came to about 80.40.",
+    },
+    docs: [{ label: "Full report (PDF)", href: `${DOCS}hw1-sql-ecommerce.pdf` }],
   },
   {
     title: "Restaurant Reviews Database",
@@ -161,6 +179,16 @@ const projects = [
     description: "Designed a restaurant-review schema with a cascading foreign key and ran full CRUD plus ranking queries (top-rated restaurant, review counts, latest review) for a Flask app in GitHub Codespaces.",
     image: RestaurantDbThumb,
     tech: ["PostgreSQL", "Flask", "Codespaces"],
+    caseStudy: {
+      problem: "Manage relational data end to end for a restaurant-review app.",
+      role: "I designed the schema and wrote all the SQL.",
+      process: "Two tables linked by a foreign key with ON DELETE CASCADE, sample data, create/read/update/delete queries and joins, plus an extra menu table with its own foreign key.",
+      result: "Ranking queries for the top-rated restaurant, review counts, and each restaurant's latest review, running behind a Flask app in GitHub Codespaces.",
+    },
+    docs: [
+      { label: "Full report (PDF)", href: `${DOCS}hw2-restaurant-reviews-sql.pdf` },
+      { label: "SQL script", href: `${GH_DOCS}hw2-restaurant-reviews.sql` },
+    ],
   },
   {
     title: "Seller GMV Analysis",
@@ -170,6 +198,13 @@ const projects = [
     description: "Merged transaction and seller data in Pandas to compute GMV, pivot it by category group and month, and find the top sellers for August and September 2017.",
     image: SellerGmvThumb,
     tech: ["Pandas", "NumPy", "Matplotlib"],
+    caseStudy: {
+      problem: "Find which sellers drive the most value in an e-commerce dataset.",
+      role: "I cleaned, combined and summarized the data in Pandas.",
+      process: "Built a title-case full-name column, computed GMV as amount minus seller discount plus delivery fee, mapped categories into two groups, pivoted GMV by month, and merged transactions with seller data.",
+      result: "Found the top seller by GMV for August 2017 and the seller with the most Fashion transactions in September 2017.",
+    },
+    docs: [{ label: "Full notebook", href: `${GH_DOCS}hw4-seller-gmv-analysis.ipynb` }],
   },
   {
     title: "Python Functions from Scratch",
@@ -179,6 +214,13 @@ const projects = [
     description: "Wrote five Python functions without built-in shortcuts like max() or sum(): largest of three numbers, list average, even/odd counts, letter ordering, and character frequency.",
     image: PythonThumb,
     tech: ["Python"],
+    caseStudy: {
+      problem: "Practise core programming logic without leaning on built-in helpers.",
+      role: "I wrote and tested each function.",
+      process: "Loops and conditionals only, with no max(), min(), sum() or mean(), and test cases for every function.",
+      result: "Five working functions: largest of three numbers, list average, even/odd counts, lowercase-then-uppercase ordering, and character frequency.",
+    },
+    docs: [{ label: "Full code", href: `${GH_DOCS}hw3-python-functions.py` }],
   },
 ];
 
@@ -273,7 +315,14 @@ const ProjectActions = ({ project, onCaseStudy }) => {
           GitHub <FiArrowUpRight className="text-xs" aria-hidden="true" />
         </a>
       )}
-      {!project.github && !hasDemo && !project.caseStudy && (
+      {project.docs?.map((doc) => (
+        <a key={doc.href} href={doc.href} target="_blank" rel="noopener noreferrer" className={linkStyle}>
+          <FiFileText aria-hidden="true" />
+          {doc.label}
+          <FiArrowUpRight className="text-xs" aria-hidden="true" />
+        </a>
+      ))}
+      {!project.github && !hasDemo && !project.caseStudy && !project.docs && (
         <span className="font-mono text-xs text-[var(--text-muted)]">Private project</span>
       )}
     </div>
@@ -560,6 +609,17 @@ const Projects = () => {
                     View GitHub <FiArrowUpRight aria-hidden="true" />
                   </a>
                 )}
+                {activeCaseStudy.docs?.map((doc, index) => (
+                  <a
+                    key={doc.href}
+                    href={doc.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${index === 0 ? "clay-button-primary" : "clay-button bg-[var(--bg-main)] text-[var(--text-soft)]"} inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium`}
+                  >
+                    <FiFileText aria-hidden="true" /> {doc.label} <FiArrowUpRight aria-hidden="true" />
+                  </a>
+                ))}
               </div>
             </article>
           </div>
