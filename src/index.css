@@ -50,7 +50,7 @@
   --accent-main: #c2255c;
   /* Lighter cognac for the headline accent words, so they read as an accent next to the near-black text. */
   --accent-display: #d6336c;
-  --accent-secondary: #f2784b;
+  --accent-secondary: #d9572e;
   --accent-soft: rgba(194, 37, 92, 0.08);
   --accent-glow: rgba(194, 37, 92, 0.16);
 
@@ -78,7 +78,8 @@
   --shadow-accent: rgba(194, 37, 92, 0.18);
 
   /* Dark oak wood (navbar capsule, footer). Grain is SVG turbulence stretched sideways. */
-  --wood-base: linear-gradient(110deg, #2a0f3d 0%, #6b1f6e 45%, #c2255c 78%, #f2784b 100%);
+  /* Sunset surface. The orange end is #c4502c so white text on it stays at 4.6:1. */
+  --wood-base: linear-gradient(110deg, #2a0f3d 0%, #6b1f6e 45%, #c2255c 78%, #c4502c 100%);
   --wood-grain-a: none;
   --wood-grain-b: none;
   --on-wood: #ffffff;
@@ -134,7 +135,7 @@
   --shadow-main: rgba(0, 0, 0, 0.5);
   --shadow-accent: rgba(217, 171, 114, 0.2);
 
-  --wood-base: linear-gradient(110deg, #1d0a2b 0%, #4a1650 45%, #8e1c47 78%, #b8562f 100%);
+  --wood-base: linear-gradient(110deg, #1d0a2b 0%, #4a1650 45%, #8e1c47 78%, #a8482a 100%);
   --wood-grain-a: none;
   --wood-grain-b: none;
 }
@@ -452,7 +453,7 @@ h2,
   opacity: 0;
   transform: translate3d(0, 0.45em, 0);
   filter: blur(8px);
-  animation: wordRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: wordRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes wordRise {
@@ -685,3 +686,10 @@ h2,
 .dark .accent-gradient { background-image: linear-gradient(90deg, var(--accent-display), #ff8a7a); }
 .dark .accent-gradient-2 { background-image: linear-gradient(90deg, #ff8a7a, var(--accent-secondary)); }
 
+
+/* Theme switch: the circular reveal in useTheme animates the new snapshot; turn off the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

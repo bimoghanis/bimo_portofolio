@@ -427,6 +427,15 @@ const hiddenCertificates = new Set([
   "Earn it! Accept it! Share it! | IBM SkillsBuild",
 ]);
 
+/* List thumbnails show the issuer's name in a uniform tile; the certificate image itself opens in the preview. */
+const issuerMarks = {
+  "IBM / Coursera": "Coursera",
+  "IBM SkillsBuild": "IBM",
+  "Hacktiv8 × IBM SkillsBuild": "Hacktiv8",
+  "One Third Consulting & Abroad OTCA": "OTCA",
+};
+const issuerMark = (organizer) => issuerMarks[organizer] ?? organizer;
+
 /* "25 Jun 2026" and "July 2025" both display as "Jun 2026" / "Jul 2025". */
 const formatCertificateDate = (date) => {
   const parts = date.trim().split(/\s+/);
@@ -486,15 +495,12 @@ const Certificate = () => {
               <button
                 type="button"
                 onClick={() => setSelectedCert(cert)}
-                className="block aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--border-main)] bg-[var(--bg-soft)]"
+                className="grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-lg border border-[var(--border-main)] bg-[var(--bg-soft)] px-1.5 transition-colors duration-300 group-hover:border-[var(--accent-main)]"
                 aria-label={`Preview ${cert.title}`}
               >
-                <img
-                  src={cert.image}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+                <span className="text-center text-[11px] font-semibold leading-tight tracking-[-0.01em] text-[var(--text-soft)] transition-colors duration-300 group-hover:text-[var(--accent-main)] md:text-[13px]">
+                  {issuerMark(cert.organizer)}
+                </span>
               </button>
 
               <div className="min-w-0">

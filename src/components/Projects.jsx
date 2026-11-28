@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import PropTypes from "prop-types";
 import useScrollReveal from "../hooks/useScrollReveal";
-import { FiArrowUpRight, FiX, FiDatabase, FiCpu, FiGlobe, FiSmartphone, FiFileText } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowRight, FiX, FiDatabase, FiCpu, FiGlobe, FiSmartphone, FiFileText } from "react-icons/fi";
 
 import Logotunc from "../assets/covers/tunc-migration.jpg";
 import Webpemilihankel from "../assets/covers/group-selection.jpg";
@@ -508,12 +508,12 @@ const Projects = () => {
                     onFocus={() => showProject(index)}
                     onClick={() => showProject(index)}
                     aria-current={isActive ? "true" : undefined}
-                    className="grid w-full grid-cols-[40px_minmax(0,1fr)] items-baseline gap-3 py-6 text-left"
+                    className="group grid w-full grid-cols-[40px_minmax(0,1fr)_auto] items-baseline gap-3 py-6 text-left"
                   >
                     <span className="font-mono text-xs text-[var(--text-muted)]">{String(index + 1).padStart(2, "0")}</span>
                     <span className="min-w-0">
                       <span
-                        className={`block font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.022em] transition-colors duration-200 ${
+                        className={`block font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.022em] transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:group-hover:translate-x-1.5 ${
                           isActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
                         }`}
                       >
@@ -524,6 +524,12 @@ const Projects = () => {
                         <span>{project.bootcamp ? `Data Scientist Bootcamp · ${project.date}` : project.date}</span>
                       </span>
                     </span>
+                    <FiArrowRight
+                      className={`hidden self-center text-xl text-[var(--accent-main)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:block ${
+                        isActive ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                      }`}
+                      aria-hidden="true"
+                    />
                   </button>
 
                   {/* Mobile: details inline */}
