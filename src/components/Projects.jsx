@@ -138,7 +138,10 @@ const projects = [
       process: "Paired t-tests on usage before vs. one and two months after the campaign, a Wilcoxon test as a robustness check, and Welch's t-test to compare men and women, with Shapiro–Wilk and Levene checks first.",
       result: "No significant lift after one month (p = 0.19), a significant medium-size lift after two months (+5.8, Cohen's d 0.63). Women's usage rose from the first month, men's only in the second.",
     },
-    docs: [{ label: "Full notebook", href: `${GH_DOCS}hw5-credit-card-campaign-analysis.ipynb` }],
+    docs: [
+      { label: "Open in Colab", href: "https://colab.research.google.com/drive/17M2S9bc0zRNwHc_R8aOlZ9y6uHIK7z0t?usp=sharing" },
+      { label: "Notebook on GitHub", href: `${GH_DOCS}hw5-credit-card-campaign-analysis.ipynb` },
+    ],
   },
   {
     title: "E-commerce Sales Dashboard",
@@ -204,7 +207,10 @@ const projects = [
       process: "Built a title-case full-name column, computed GMV as amount minus seller discount plus delivery fee, mapped categories into two groups, pivoted GMV by month, and merged transactions with seller data.",
       result: "Found the top seller by GMV for August 2017 and the seller with the most Fashion transactions in September 2017.",
     },
-    docs: [{ label: "Full notebook", href: `${GH_DOCS}hw4-seller-gmv-analysis.ipynb` }],
+    docs: [
+      { label: "Open in Colab", href: "https://colab.research.google.com/drive/1YButh7-9yBjVYwH_UEp0GYX1L-P12eHY?usp=sharing" },
+      { label: "Notebook on GitHub", href: `${GH_DOCS}hw4-seller-gmv-analysis.ipynb` },
+    ],
   },
   {
     title: "Python Functions from Scratch",
@@ -220,7 +226,10 @@ const projects = [
       process: "Loops and conditionals only, with no max(), min(), sum() or mean(), and test cases for every function.",
       result: "Five working functions: largest of three numbers, list average, even/odd counts, lowercase-then-uppercase ordering, and character frequency.",
     },
-    docs: [{ label: "Full code", href: `${GH_DOCS}hw3-python-functions.py` }],
+    docs: [
+      { label: "Open in Colab", href: "https://colab.research.google.com/drive/109Lk_DR-HXJoDUPxJxnrIsfWJDWLKkfl?usp=sharing" },
+      { label: "Code on GitHub", href: `${GH_DOCS}hw3-python-functions.py` },
+    ],
   },
 ];
 
