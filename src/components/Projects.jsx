@@ -424,7 +424,6 @@ const Projects = () => {
     const el = sectionRef.current;
     if (!el) return;
     el.style.removeProperty("--accent-main");
-    el.style.removeProperty("--project-tint");
   };
 
   const showProject = async (index) => {
@@ -441,7 +440,6 @@ const Projects = () => {
     }
     const dark = document.documentElement.classList.contains("dark");
     el.style.setProperty("--accent-main", toReadableAccent(rgb, dark));
-    el.style.setProperty("--project-tint", `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${dark ? 0.1 : 0.06})`);
   };
 
   return (
@@ -450,11 +448,6 @@ const Projects = () => {
       ref={sectionRef}
       className="relative py-12 text-[var(--text-main)] transition-colors duration-200 md:py-16"
     >
-      <div
-        className="pointer-events-none absolute inset-0 transition-[background-color] duration-500 motion-reduce:transition-none"
-        style={{ backgroundColor: "var(--project-tint, transparent)" }}
-        aria-hidden="true"
-      />
       <div ref={revealRef} className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
         <div className="reveal mb-8 grid gap-3 lg:grid-cols-[200px_1fr] lg:gap-8">
