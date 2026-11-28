@@ -269,9 +269,8 @@ const certificates = [
   {
     title: "Data: AI Agent for Data Analysis",
     organizer: "Hacktiv8 × IBM SkillsBuild",
-    note: "Final score 92.35 / 100",
     date: "28 Jul 2026",
-    category: "AI for Data",
+    category: "Mini Bootcamp",
     image: Hacktiv8AiAgentDataImage,
     link: Hacktiv8AiAgentDataPdf,
   },
@@ -504,10 +503,7 @@ const Certificate = () => {
                     {cert.title}
                   </button>
                 </h3>
-                <p className="mt-0.5 text-base text-[var(--text-muted)]">
-                  {cert.organizer}
-                  {cert.note && <span className="text-[var(--success-main)]"> · {cert.note}</span>}
-                </p>
+                <p className="mt-0.5 text-base text-[var(--text-muted)]">{cert.organizer}</p>
               </div>
 
               <p className="hidden font-mono text-xs text-[var(--accent-main)] md:block">{cert.category}</p>

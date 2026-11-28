@@ -87,6 +87,15 @@ const About = () => {
         { week: 7, topic: "Hypothesis testing & data visualization", post: "https://www.linkedin.com/posts/bimo-ghanis-surya-putra-wibowo_lpr-week-7-digital-skola-data-scientist-bootcamp-ugcPost-7529903984812417024-wBx2/" },
       ],
     },
+    {
+      title: "AI Agent for Data Analysis",
+      degree: "Hacktiv8 × IBM SkillsBuild · Mini bootcamp",
+      duration: "Jun 2026",
+      location: "Online",
+      badge: "Final score 92.35 / 100",
+      badgeColor: "var(--success-main)",
+      detail: "Three live evening sessions (9 hours) on building and using AI agents for data analysis, finished with a graded final project.",
+    },
   ];
 
   const highlights = [
