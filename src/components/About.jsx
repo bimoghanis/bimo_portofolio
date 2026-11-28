@@ -68,6 +68,15 @@ const About = () => {
       badgeColor: "var(--accent-main)",
       detail: "Focus on database systems, full-stack web, and mobile development.",
     },
+    {
+      title: "Digital Skola",
+      degree: "Data Scientist Bootcamp (Batch 66)",
+      duration: "Sep 2026 – Dec 2026",
+      location: "Online",
+      badge: "In progress",
+      badgeColor: "var(--accent-main)",
+      detail: "Hands-on work in SQL, Python, Pandas, statistics, and Looker Studio dashboards. Six projects are listed under Projects.",
+    },
   ];
 
   const highlights = [

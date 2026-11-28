@@ -10,6 +10,12 @@ import ClinicImage from "../assets/website aldiora.png";
 import serviceopertation from "../assets/serviceoperation.png";
 import HousePriceThumb from "../assets/decisiontree.png";
 import sentimentAnalysisThumb from "../assets/sentimenanalisis.png";
+import CampaignThumb from "../assets/bootcamp/campaign-analysis.jpg";
+import DashboardThumb from "../assets/bootcamp/sales-dashboard.jpg";
+import SqlThumb from "../assets/bootcamp/ecommerce-sql.jpg";
+import RestaurantDbThumb from "../assets/bootcamp/restaurant-db.jpg";
+import SellerGmvThumb from "../assets/bootcamp/seller-gmv.jpg";
+import PythonThumb from "../assets/bootcamp/python-functions.jpg";
 
 const projects = [
   {
@@ -112,6 +118,68 @@ const projects = [
     demo: "#",
     actionLabel: "View Project",
   },
+
+  /* ── Digital Skola Data Scientist Bootcamp (Batch 66) ── */
+  {
+    title: "Credit Card Campaign Analysis",
+    category: "Data",
+    bootcamp: true,
+    date: "2026",
+    description: "Tested whether a credit-card campaign lifted usage for 200 customers: no real change after one month (p = 0.19), a clear lift after two months (+5.8 on average, p < 0.001), with women responding faster than men.",
+    image: CampaignThumb,
+    tech: ["Python", "SciPy", "Pandas", "Seaborn"],
+    caseStudy: {
+      problem: "A bank ran a campaign to raise credit-card usage and needed to know whether it worked, and for whom.",
+      role: "I explored the data, checked test assumptions, and ran the hypothesis tests.",
+      process: "Paired t-tests on usage before vs. one and two months after the campaign, a Wilcoxon test as a robustness check, and Welch's t-test to compare men and women, with Shapiro–Wilk and Levene checks first.",
+      result: "No significant lift after one month (p = 0.19), a significant medium-size lift after two months (+5.8, Cohen's d 0.63). Women's usage rose from the first month, men's only in the second.",
+    },
+  },
+  {
+    title: "E-commerce Sales Dashboard",
+    category: "Data",
+    bootcamp: true,
+    date: "2026",
+    description: "Cleaned 9,994 e-commerce orders and built a Looker Studio dashboard with sales, transaction, and customer scorecards, a daily sales trend, top 10 products, and sales by segment, category, and country.",
+    image: DashboardThumb,
+    tech: ["Looker Studio", "Excel", "Data Cleaning"],
+  },
+  {
+    title: "E-commerce SQL Analysis",
+    category: "Data",
+    bootcamp: true,
+    date: "2026",
+    description: "Answered five business questions on an online-sales database in PostgreSQL, from monthly product lists and top categories to average GMV and above-average customer tenure.",
+    image: SqlThumb,
+    tech: ["PostgreSQL", "SQL", "DBeaver"],
+  },
+  {
+    title: "Restaurant Reviews Database",
+    category: "Data",
+    bootcamp: true,
+    date: "2026",
+    description: "Designed a restaurant-review schema with a cascading foreign key and ran full CRUD plus ranking queries (top-rated restaurant, review counts, latest review) for a Flask app in GitHub Codespaces.",
+    image: RestaurantDbThumb,
+    tech: ["PostgreSQL", "Flask", "Codespaces"],
+  },
+  {
+    title: "Seller GMV Analysis",
+    category: "Data",
+    bootcamp: true,
+    date: "2026",
+    description: "Merged transaction and seller data in Pandas to compute GMV, pivot it by category group and month, and find the top sellers for August and September 2017.",
+    image: SellerGmvThumb,
+    tech: ["Pandas", "NumPy", "Matplotlib"],
+  },
+  {
+    title: "Python Functions from Scratch",
+    category: "Data",
+    bootcamp: true,
+    date: "Oct 2026",
+    description: "Wrote five Python functions without built-in shortcuts like max() or sum(): largest of three numbers, list average, even/odd counts, letter ordering, and character frequency.",
+    image: PythonThumb,
+    tech: ["Python"],
+  },
 ];
 
 const categoryIcons = {
@@ -133,7 +201,7 @@ const CategoryLabel = ({ category }) => {
 
 CategoryLabel.propTypes = { category: PropTypes.string.isRequired };
 
-const filters = ["All", "Web", "Data", "Machine Learning", "Mobile"];
+const filters = ["All", "Web", "Data", "Machine Learning", "Mobile", "Bootcamp"];
 
 /* Accent taken from a project screenshot: the most saturated pixel of a 24x24 thumbnail,
    darkened for light mode or lightened for dark mode so text stays readable. */
@@ -229,7 +297,9 @@ const Projects = () => {
   const filteredProjects =
     activeFilter === "All"
       ? projects
-      : projects.filter((project) => project.category === activeFilter);
+      : activeFilter === "Bootcamp"
+        ? projects.filter((project) => project.bootcamp)
+        : projects.filter((project) => project.category === activeFilter);
   const activeProject = filteredProjects[Math.min(activeIndex, filteredProjects.length - 1)];
 
   const openCaseStudy = (project) => {
@@ -344,7 +414,7 @@ const Projects = () => {
                     </span>
                     <span className="hidden text-right font-mono text-xs leading-5 text-[var(--text-muted)] sm:block">
                       <span className="flex justify-end text-[var(--accent-main)]"><CategoryLabel category={project.category} /></span>
-                      {project.date}
+                      {project.bootcamp ? `Digital Skola · ${project.date}` : project.date}
                     </span>
                   </button>
 
@@ -353,7 +423,7 @@ const Projects = () => {
                     {project.image && (
                       <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-[16/9] w-full rounded-xl border border-[var(--border-main)] object-cover object-top" />
                     )}
-                    <p className="flex items-center gap-2 font-mono text-xs text-[var(--accent-main)]"><CategoryLabel category={project.category} /> · {project.date}</p>
+                    <p className="flex items-center gap-2 font-mono text-xs text-[var(--accent-main)]"><CategoryLabel category={project.category} /> · {project.bootcamp ? `Digital Skola · ${project.date}` : project.date}</p>
                     <p className="text-base leading-relaxed text-[var(--text-muted)]">{project.description}</p>
                     <ProjectActions project={project} onCaseStudy={() => openCaseStudy(project)} />
                   </div>
@@ -379,6 +449,7 @@ const Projects = () => {
               <p className="mt-5 flex gap-4 font-mono text-xs text-[var(--text-muted)]">
                 <span className="text-[var(--accent-main)]"><CategoryLabel category={activeProject.category} /></span>
                 <span>{activeProject.date}</span>
+                {activeProject.bootcamp && <span>Digital Skola bootcamp</span>}
               </p>
               <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">{activeProject.description}</p>
               <p className="mt-4 font-mono text-xs leading-relaxed text-[var(--text-soft)]">

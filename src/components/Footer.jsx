@@ -68,6 +68,7 @@ const Footer = () => {
       links: [
         { label: "Speech AI Evaluation, RWS" },
         { label: "Web Developer, ARGHA Co." },
+        { label: "Data Scientist Bootcamp, Digital Skola" },
         { label: "Open to full-time roles" },
       ],
     },
