@@ -6,6 +6,7 @@ import cvIndonesian from "../assets/CV-Bimo-Ghanis-ID.pdf";
 import bgLogo from "../assets/bg-logo.png";
 
 import useTheme from "../hooks/useTheme";
+import { setKaiho } from "../hooks/useKaiho";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -288,6 +289,16 @@ const Navbar = () => {
           >
             <button
               type="button"
+              onClick={() => setKaiho(true)}
+              data-goatcounter-click="kaiho-open-navbar"
+              aria-label="Open 解放, the game-style version of this portfolio"
+              title="解放 · game mode"
+              className={scrolled ? `${woodButton} px-3` : `${iconButton} px-3.5`}
+            >
+              <span lang="ja" className="text-[15px] font-semibold tracking-[0.08em]">解放</span>
+            </button>
+            <button
+              type="button"
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               className={scrolled ? `${woodButton} w-10` : `${iconButton} w-10 px-0`}
@@ -353,6 +364,15 @@ const Navbar = () => {
 
                 <CvMenu compact onWood />
               </div>
+              <button
+                type="button"
+                onClick={() => { setMenuOpen(false); setKaiho(true); }}
+                data-goatcounter-click="kaiho-open-menu"
+                className={`${woodButton} mt-2 w-full justify-center gap-2`}
+              >
+                <span lang="ja" className="font-semibold tracking-[0.08em]">解放</span>
+                <span className="text-xs opacity-75">Game mode</span>
+              </button>
             </div>
           </div>
         </div>
