@@ -317,6 +317,9 @@ html.kaiho body {
 }
 
 .kh-figure {
+  pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -464,9 +467,9 @@ html.kaiho body {
   z-index: 30;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 24px;
-  min-height: 78px;
+  min-height: 72px;
   padding: 26px clamp(20px, 4.5vw, 56px) 16px;
   background: var(--kh-paper);
   color: var(--kh-black);
@@ -800,7 +803,6 @@ html.kaiho body {
 }
 
 .kh-trophy:hover {
-  transform: translateY(-3px);
   box-shadow: inset 0 -3px 0 var(--kh-blaze);
 }
 
@@ -991,6 +993,440 @@ html.kaiho body {
   100% { transform: scale(1.04); }
 }
 
+/* Embers canvas sits under the content */
+.kh-embers {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kh > main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Small icon buttons in the top bar (achievements, sound) */
+.kh-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--kh-paper);
+  font-family: var(--kh-display);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  box-shadow: inset 0 0 0 1px var(--kh-line);
+  transform: skewX(-10deg);
+  cursor: pointer;
+}
+
+.kh-icon-btn > * {
+  transform: skewX(10deg);
+}
+
+.kh-icon-btn:hover,
+.kh-icon-btn[aria-pressed="true"] {
+  color: var(--kh-blaze);
+  box-shadow: inset 0 0 0 1px var(--kh-blaze);
+}
+
+/* Title screen */
+.kh-start {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--kh-black);
+  cursor: pointer;
+  animation: khStartIn 0.5s ease both;
+}
+
+@keyframes khStartIn {
+  from { opacity: 0; }
+}
+
+.kh-start-lines {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(162deg, transparent calc(50% - 2px), rgba(248, 96, 0, 0.9) calc(50% - 2px), rgba(248, 96, 0, 0.9) calc(50% + 2px), transparent calc(50% + 2px)),
+    repeating-conic-gradient(from 0deg at 50% 48%, rgba(255, 255, 255, 0.9) 0deg 0.5deg, transparent 0.5deg 4deg);
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 48%, transparent 14%, #000 50%, transparent 95%);
+  mask-image: radial-gradient(70% 70% at 50% 48%, transparent 14%, #000 50%, transparent 95%);
+  opacity: 0.1;
+}
+
+.kh-start-inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+}
+
+.kh-start-logo {
+  width: 74px;
+  height: 56px;
+  background: var(--kh-paper);
+  animation: khRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kh-start-kanji {
+  margin-top: 6px;
+  font-family: var(--kh-brush);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  color: var(--kh-blaze);
+  animation: khRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.kh-start-title {
+  font-family: var(--kh-display);
+  font-weight: 400;
+  font-size: clamp(3.6rem, 12vw, 9.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  animation: khRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.kh-start-sub {
+  font-family: var(--kh-jp);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  color: var(--kh-muted);
+  animation: khRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+
+.kh-start-press {
+  margin-top: 44px;
+  padding: 10px 20px;
+  border: 0;
+  background: none;
+  color: var(--kh-paper);
+  font-family: var(--kh-display);
+  font-size: 22px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: khBlink 1.4s steps(2, jump-none) infinite;
+}
+
+@keyframes khRise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes khBlink {
+  50% { opacity: 0.15; }
+}
+
+.kh-start-exit {
+  position: absolute;
+  right: clamp(16px, 4vw, 48px);
+  top: 24px;
+  z-index: 2;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--kh-muted);
+  font-family: var(--kh-jp);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.kh-start-exit:hover {
+  color: var(--kh-blaze);
+}
+
+/* Achievement toasts */
+.kh-toasts {
+  position: fixed;
+  right: clamp(16px, 3vw, 40px);
+  bottom: 96px;
+  z-index: 70;
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.kh-toast {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  width: min(360px, calc(100vw - 32px));
+  padding: 14px 16px;
+  background: var(--kh-paper);
+  color: var(--kh-black);
+  box-shadow: 8px 8px 0 var(--kh-blaze);
+  animation: khToast 3.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kh-toast .kh-medal {
+  height: 56px;
+  font-family: var(--kh-brush);
+  font-size: 15px;
+}
+
+.kh-toast em {
+  display: block;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b84600;
+}
+
+.kh-toast strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--kh-display);
+  font-weight: 400;
+  font-size: 22px;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.kh-toast span > span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #4a4642;
+}
+
+@keyframes khToast {
+  0% { opacity: 0; transform: translateX(110%) skewX(-8deg); }
+  10% { opacity: 1; transform: none; }
+  85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(30px); }
+}
+
+@media (max-width: 1023px) {
+  .kh-toasts { bottom: 20px; left: 16px; right: 16px; }
+  .kh-toast { width: auto; }
+}
+
+/* Achievements list */
+.kh-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.78);
+  backdrop-filter: blur(4px);
+  animation: khStartIn 0.2s ease both;
+}
+
+.kh-modal-box {
+  width: min(620px, 100%);
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--kh-ink);
+  box-shadow: inset 4px 0 0 var(--kh-blaze);
+  animation: khPanelIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kh-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.kh-ach-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.kh-ach-list li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  background: rgba(244, 241, 236, 0.04);
+  opacity: 0.55;
+}
+
+.kh-ach-list li.is-done {
+  opacity: 1;
+}
+
+.kh-ach-list li:not(.is-done) .kh-medal {
+  background: #2a2826;
+  color: var(--kh-muted);
+}
+
+.kh-ach-list .kh-medal {
+  height: 56px;
+  font-family: var(--kh-brush);
+  font-size: 14px;
+}
+
+.kh-ach-list strong {
+  display: block;
+  font-family: var(--kh-display);
+  font-weight: 400;
+  font-size: 19px;
+  text-transform: uppercase;
+}
+
+.kh-ach-list span > span {
+  display: block;
+  font-size: 13px;
+  color: var(--kh-muted);
+}
+
+/* Hidden move: charge meter, flash, shake, slam */
+.kh-charge {
+  position: fixed;
+  left: 50%;
+  bottom: 110px;
+  z-index: 75;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.kh-charge span {
+  font-family: var(--kh-brush);
+  font-size: 30px;
+  color: var(--kh-blaze);
+}
+
+.kh-charge i {
+  display: block;
+  width: 220px;
+  height: 8px;
+  background: #2a2826;
+  transform: skewX(-14deg);
+  overflow: hidden;
+}
+
+.kh-charge i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--kh-blood), var(--kh-blaze), #ffd27a);
+  animation: khChargeFill 0.9s linear forwards;
+  transform-origin: left center;
+}
+
+@keyframes khChargeFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.kh-charging .kh-aura {
+  animation: khAuraPulse 0.25s ease-in-out infinite;
+}
+
+.kh-unleashed > main {
+  animation: khShake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.kh-unleashed .kh-aura {
+  opacity: 1;
+  transform: scale(1.35);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kh-unleashed .kh-speed {
+  opacity: 0.16;
+  transition: opacity 0.2s ease;
+}
+
+@keyframes khShake {
+  10%, 90% { transform: translate3d(-2px, 1px, 0); }
+  20%, 80% { transform: translate3d(4px, -2px, 0); }
+  30%, 50%, 70% { transform: translate3d(-7px, 3px, 0); }
+  40%, 60% { transform: translate3d(7px, -3px, 0); }
+}
+
+.kh-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 76;
+  pointer-events: none;
+  background: #fff;
+  animation: khFlash 0.7s ease-out forwards;
+}
+
+@keyframes khFlash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+.kh-slam {
+  position: fixed;
+  inset: 0;
+  z-index: 77;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: var(--kh-brush);
+  font-size: clamp(7rem, 24vw, 20rem);
+  color: var(--kh-blaze);
+  -webkit-text-stroke: 4px var(--kh-black);
+  text-shadow: 0 0 60px rgba(248, 96, 0, 0.6);
+  animation: khSlam 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes khSlam {
+  0% { transform: scale(3); opacity: 0; filter: blur(8px); }
+  12% { transform: scale(0.94); opacity: 1; filter: blur(0); }
+  18% { transform: scale(1); }
+  78% { opacity: 1; }
+  100% { transform: scale(1.06); opacity: 0; }
+}
+
+/* 3D tilt with glare on project covers and trophies */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.kh-cover[data-tilt]::after,
+.kh-trophy[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.28), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  mix-blend-mode: soft-light;
+}
+
+.kh-cover[data-tilt]:hover::after,
+.kh-trophy[data-tilt]:hover::after {
+  opacity: 1;
+}
+
+.kh-trophy {
+  position: relative;
+}
+
 /* Smaller screens: stack everything and drop the fixed figure */
 @media (max-width: 1023px) {
   .kh-vert { display: none; }
@@ -1053,18 +1489,36 @@ html.kaiho body {
   .kh-keys { display: none; }
 }
 
-@media (hover: none) {
-  .kh-keys { display: none; }
+@media (hover: none), (max-width: 1023px) {
+  .kh-bottom { display: none; }
 }
 
 @media (max-width: 640px) {
   .kh-brand-name { display: none; }
 
-  .kh-top { padding-top: 20px; }
+  .kh-top {
+    gap: 8px;
+    padding-top: 18px;
+  }
 
-  .kh-btn {
-    padding: 7px 12px;
-    font-size: 15px;
+  .kh-brand {
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .kh-logo {
+    width: 34px;
+    height: 26px;
+  }
+
+  .kh-actions { gap: 6px; }
+
+  .kh-btn,
+  .kh-icon-btn {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 14px;
+    white-space: nowrap;
   }
 }
 

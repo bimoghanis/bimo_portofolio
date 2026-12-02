@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiDownload, FiX } from "react-icons/fi";
+import PropTypes from "prop-types";
+import { FiAward, FiDownload, FiVolume2, FiVolumeX, FiX, FiLock } from "react-icons/fi";
 import "./kaiho.css";
 import avatar from "../../assets/bimo-portrait-ink.webp";
 import bgLogo from "../../assets/bg-logo.png";
@@ -9,8 +10,13 @@ import { projects } from "../../data/projects";
 import { visibleCertificates } from "../../data/certificates";
 import { cvFiles } from "../../data/contact";
 import { Missions, Arsenal, Certified, Profile, Contact } from "./screens";
+import Embers from "./Embers";
+import { sfx, enableAudio } from "./sfx";
+import { achievementDefs, loadAchievements, saveAchievements } from "./achievements";
+import { buzz, useGamepad, useSwipe } from "./input";
 
-/* 解放 (kaihō): the game-style portfolio. A main menu opens five screens; arrow keys, Enter and Esc work throughout. */
+/* 解放 (kaihō): the game-style portfolio. A title screen leads to a main menu with five screens.
+   Keyboard, gamepad and swipes all work; sound is opt-in; achievements reward exploring. */
 
 const fontsHref =
   "https://fonts.googleapis.com/css2?family=Anton&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap";
@@ -48,7 +54,7 @@ const menuItems = [
     desc: ["Contact", "Open to data analyst, data engineer, BI and software roles. Email, WhatsApp, LinkedIn, or grab the CV."],
   },
 ];
-
+const screenOrder = menuItems.map((item) => item.key);
 const screenKanji = { menu: "解放", profile: "人物", missions: "任務", arsenal: "武器庫", certified: "資格", contact: "連絡" };
 
 /* Abilities: how many of the projects actually use each tool */
@@ -66,8 +72,9 @@ const abilities = abilityDefs.map((ability) => ({
 const abilityMax = Math.max(8, ...abilities.map((a) => a.count));
 
 const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+const isTouch = () => window.matchMedia?.("(hover: none)").matches;
 
-function CvButton() {
+function CvButton({ onDownload }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
@@ -86,7 +93,14 @@ function CvButton() {
       {open && (
         <div className="kh-cv-menu" role="menu">
           {cvFiles.map((cv) => (
-            <a key={cv.download} role="menuitem" href={cv.file} download={cv.download} data-goatcounter-click={`cv-download-${cv.download}`}>
+            <a
+              key={cv.download}
+              role="menuitem"
+              href={cv.file}
+              download={cv.download}
+              onClick={onDownload}
+              data-goatcounter-click={`cv-download-${cv.download}`}
+            >
               {cv.label}
             </a>
           ))}
@@ -96,13 +110,121 @@ function CvButton() {
   );
 }
 
+CvButton.propTypes = { onDownload: PropTypes.func.isRequired };
+
+/* Title screen: any key, click, tap or gamepad button starts the game */
+function StartScreen({ onStart }) {
+  return (
+    <div className="kh-start" role="dialog" aria-label="解放 title screen" onPointerDown={(event) => {
+      if (event.target.closest("[data-skip-start]")) return;
+      onStart();
+    }}>
+      <div className="kh-start-lines" aria-hidden="true" />
+      <button type="button" className="kh-start-exit" data-skip-start onClick={() => setKaiho(false)}>
+        通常 · Exit <FiX aria-hidden="true" style={{ display: "inline" }} />
+      </button>
+      <div className="kh-start-inner">
+        <span
+          className="kh-start-logo"
+          aria-hidden="true"
+          style={{ WebkitMask: `url(${bgLogo}) center / contain no-repeat`, mask: `url(${bgLogo}) center / contain no-repeat` }}
+        />
+        <p className="kh-start-kanji" lang="ja">解放</p>
+        <h1 className="kh-start-title">Bimo Ghanis</h1>
+        <p className="kh-start-sub">DATA &amp; SOFTWARE ENGINEER · PORTFOLIO</p>
+        <button type="button" className="kh-start-press" data-skip-start onClick={onStart} autoFocus>
+          {isTouch() ? "Tap to start" : "Press any key"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+StartScreen.propTypes = { onStart: PropTypes.func.isRequired };
+
+function AchievementsPanel({ unlocked, onClose }) {
+  const closeRef = useRef(null);
+  useEffect(() => closeRef.current?.focus(), []);
+  return (
+    <div className="kh-modal" role="dialog" aria-modal="true" aria-labelledby="kh-ach-title" onPointerDown={(event) => {
+      if (event.target === event.currentTarget) onClose();
+    }}>
+      <div className="kh-modal-box">
+        <div className="kh-modal-head">
+          <h2 id="kh-ach-title" className="kh-label">
+            Achievements · 実績 {unlocked.size}/{achievementDefs.length}
+          </h2>
+          <button ref={closeRef} type="button" className="kh-btn kh-btn-ghost" onClick={onClose} aria-label="Close achievements">
+            <span><FiX aria-hidden="true" style={{ display: "inline" }} /></span>
+          </button>
+        </div>
+        <ul className="kh-ach-list">
+          {achievementDefs.map((a) => {
+            const done = unlocked.has(a.id);
+            return (
+              <li key={a.id} className={done ? "is-done" : undefined}>
+                <span className="kh-medal" aria-hidden="true">{done ? a.jp : <FiLock />}</span>
+                <span>
+                  <strong>{done ? a.title : "???"}</strong>
+                  <span>{done ? a.desc : a.hint ?? "Keep exploring."}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+AchievementsPanel.propTypes = { unlocked: PropTypes.instanceOf(Set).isRequired, onClose: PropTypes.func.isRequired };
+
 export default function Kaiho() {
+  const [started, setStarted] = useState(false);
   const [screen, setScreen] = useState("menu");
   const [selected, setSelected] = useState(1);
   const [wiping, setWiping] = useState(false);
-  const [intro, setIntro] = useState(() => !reducedMotion());
+  const [intro, setIntro] = useState(false);
+  const [sound, setSound] = useState(() => {
+    try { return localStorage.getItem("kaiho-sound") === "1"; } catch { return false; }
+  });
+  const [unlocked, setUnlocked] = useState(loadAchievements);
+  const [toasts, setToasts] = useState([]);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [charging, setCharging] = useState(false);
+  const [unleashed, setUnleashed] = useState(false);
+
   const stageRef = useRef(null);
   const timers = useRef([]);
+  const soundRef = useRef(sound);
+  const unlockedRef = useRef(unlocked);
+  const visited = useRef(new Set());
+  const missionsSeen = useRef(new Set());
+  const projectsSeen = useRef(new Set());
+  const chargeTimer = useRef(0);
+  const taps = useRef([]);
+  const tiltEl = useRef(null);
+  const startedRef = useRef(false);
+
+  const later = (fn, ms) => timers.current.push(window.setTimeout(fn, ms));
+
+  const play = useCallback((name) => {
+    if (soundRef.current) sfx[name]?.();
+  }, []);
+
+  const unlock = useCallback((id) => {
+    if (unlockedRef.current.has(id)) return;
+    const next = new Set(unlockedRef.current).add(id);
+    unlockedRef.current = next;
+    saveAchievements(next);
+    setUnlocked(next);
+    const def = achievementDefs.find((a) => a.id === id);
+    const key = `${id}-${Date.now()}`;
+    setToasts((list) => [...list, { key, def }]);
+    later(() => setToasts((list) => list.filter((t) => t.key !== key)), 3400);
+    if (soundRef.current) sfx.unlock();
+    buzz(20);
+  }, []);
 
   // Page chrome while the mode is open: fonts, dark page background, title.
   useEffect(() => {
@@ -118,60 +240,169 @@ export default function Kaiho() {
     const previousTitle = document.title;
     root.classList.add("kaiho");
     document.title = "Bimo Ghanis · 解放";
-    const introTimer = window.setTimeout(() => setIntro(false), 1500);
     const pending = timers.current;
+    const charge = chargeTimer;
     return () => {
       root.classList.remove("kaiho");
       document.title = previousTitle;
-      window.clearTimeout(introTimer);
       pending.forEach(window.clearTimeout);
+      window.clearTimeout(charge.current);
     };
   }, []);
 
-  // Screen change behind an ink sweep; the swap happens while the slab covers the page.
-  const go = useCallback((next) => {
-    if (reducedMotion()) {
-      setScreen(next);
-      window.scrollTo(0, 0);
-      return;
+  const start = useCallback(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    setStarted(true);
+    play("start");
+    buzz(25);
+    if (!reducedMotion()) {
+      setIntro(true);
+      later(() => setIntro(false), 1500);
     }
-    setWiping(true);
-    timers.current.push(
-      window.setTimeout(() => {
+    unlock("first");
+  }, [play, unlock]);
+
+  // Screen change behind an ink sweep; the swap happens while the slab covers the page.
+  const go = useCallback(
+    (next) => {
+      play(next === "menu" ? "back" : "confirm");
+      buzz(10);
+      if (next !== "menu") {
+        visited.current.add(next);
+        if (visited.current.size === screenOrder.length) unlock("explorer");
+      }
+      if (reducedMotion()) {
         setScreen(next);
         window.scrollTo(0, 0);
-      }, 260),
-      window.setTimeout(() => setWiping(false), 580),
-    );
-  }, []);
+        return;
+      }
+      setWiping(true);
+      later(() => {
+        setScreen(next);
+        window.scrollTo(0, 0);
+      }, 260);
+      later(() => setWiping(false), 580);
+    },
+    [play, unlock],
+  );
 
-  // Keyboard: arrows and Enter on the menu, Esc or Backspace to come back.
+  const select = useCallback(
+    (index) => {
+      if (index === selected) return;
+      play("select");
+      setSelected(index);
+    },
+    [selected, play],
+  );
+
+  // The hidden move: hold Space on the menu (or tap the figure three times).
+  const release = useCallback(() => {
+    window.clearTimeout(chargeTimer.current);
+    setCharging(false);
+    setUnleashed(true);
+    play("release");
+    buzz([30, 40, 80]);
+    unlock("secret");
+    later(() => setUnleashed(false), 2600);
+  }, [play, unlock]);
+
+  const onScreenEvent = useCallback(
+    (type, payload) => {
+      if (type === "mission") {
+        missionsSeen.current.add(payload);
+        if (missionsSeen.current.size >= experiences.length) unlock("briefing");
+      } else if (type === "project") {
+        projectsSeen.current.add(payload);
+        if (projectsSeen.current.size >= 5) unlock("keen");
+      } else if (type === "cert") {
+        unlock("verified");
+      } else if (type === "contact" || type === "cv") {
+        unlock("recruiter");
+      }
+      if (type === "select") {
+        play("select");
+        buzz(6);
+      }
+    },
+    [play, unlock],
+  );
+
+  // Keyboard (gamepads and swipes are translated into the same keys).
   useEffect(() => {
+    const isControl = (target) => target instanceof HTMLButtonElement || target instanceof HTMLAnchorElement;
     const onKey = (event) => {
       if (event.altKey || event.metaKey || event.ctrlKey) return;
-      const tag = event.target?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (!started) {
+        if (!["Tab", "Shift"].includes(event.key)) {
+          event.preventDefault();
+          start();
+        }
+        return;
+      }
+      if (panelOpen) {
+        if (event.key === "Escape") setPanelOpen(false);
+        return;
+      }
+      if (event.key === " " && screen === "menu" && !isControl(event.target)) {
+        event.preventDefault();
+        if (!event.repeat && !charging && !unleashed) {
+          setCharging(true);
+          play("charge");
+          chargeTimer.current = window.setTimeout(release, 900);
+        }
+        return;
+      }
       if (/^[1-5]$/.test(event.key)) {
-        const target = menuItems[Number(event.key) - 1];
-        if (target.key !== screen) go(target.key);
+        const target = screenOrder[Number(event.key) - 1];
+        if (target !== screen) go(target);
+      } else if ((event.key === "PageDown" || event.key === "PageUp") && screen !== "menu") {
+        event.preventDefault();
+        const i = screenOrder.indexOf(screen);
+        const step = event.key === "PageDown" ? 1 : -1;
+        go(screenOrder[(i + step + screenOrder.length) % screenOrder.length]);
       } else if (screen === "menu") {
         if (event.key === "ArrowDown") {
           event.preventDefault();
-          setSelected((index) => (index + 1) % menuItems.length);
+          select((selected + 1) % menuItems.length);
         } else if (event.key === "ArrowUp") {
           event.preventDefault();
-          setSelected((index) => (index - 1 + menuItems.length) % menuItems.length);
-        } else if (event.key === "Enter" && !(event.target instanceof HTMLButtonElement || event.target instanceof HTMLAnchorElement)) {
+          select((selected - 1 + menuItems.length) % menuItems.length);
+        } else if (event.key === "Enter" && !isControl(event.target)) {
           go(menuItems[selected].key);
         }
-      } else if (event.key === "Escape" || (event.key === "Backspace" && tag !== "INPUT")) {
+      } else if (event.key === "Escape" || event.key === "Backspace") {
         event.preventDefault();
         go("menu");
       }
     };
+    const onKeyUp = (event) => {
+      if (event.key === " " && charging) {
+        window.clearTimeout(chargeTimer.current);
+        setCharging(false);
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [screen, selected, go]);
+    window.addEventListener("keyup", onKeyUp);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKeyUp);
+    };
+  }, [started, screen, selected, panelOpen, charging, unleashed, go, select, start, play, release]);
+
+  useGamepad(() => unlock("gamer"));
+
+  useSwipe(
+    () => {
+      if (!started || screen === "menu") return;
+      go(screenOrder[(screenOrder.indexOf(screen) + 1) % screenOrder.length]);
+    },
+    () => {
+      if (!started || screen === "menu") return;
+      const i = screenOrder.indexOf(screen);
+      go(i === 0 ? "menu" : screenOrder[i - 1]);
+    },
+  );
 
   // Parallax: the aura, figure and kanji drift at different depths with the pointer.
   useEffect(() => {
@@ -193,12 +424,59 @@ export default function Kaiho() {
     };
   }, [screen]);
 
+  // 3D tilt with a moving glare on anything marked data-tilt (project covers, trophies).
+  const resetTilt = () => {
+    const el = tiltEl.current;
+    if (!el) return;
+    el.style.removeProperty("--rx");
+    el.style.removeProperty("--ry");
+    tiltEl.current = null;
+  };
+  const onPointerMove = (event) => {
+    if (event.pointerType !== "mouse" || reducedMotion()) return;
+    const el = event.target.closest?.("[data-tilt]");
+    if (tiltEl.current && tiltEl.current !== el) resetTilt();
+    if (!el) return;
+    tiltEl.current = el;
+    const r = el.getBoundingClientRect();
+    const px = (event.clientX - r.left) / r.width;
+    const py = (event.clientY - r.top) / r.height;
+    el.style.setProperty("--rx", `${((0.5 - py) * 10).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${((px - 0.5) * 14).toFixed(2)}deg`);
+    el.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+  };
+
+  const toggleSound = () => {
+    const next = !sound;
+    if (next && !enableAudio()) return;
+    soundRef.current = next;
+    setSound(next);
+    try { localStorage.setItem("kaiho-sound", next ? "1" : "0"); } catch { /* Session only. */ }
+    if (next) sfx.select();
+  };
+
+  const tapFigure = () => {
+    const now = Date.now();
+    taps.current = [...taps.current.filter((t) => now - t < 1200), now];
+    if (taps.current.length >= 3) {
+      taps.current = [];
+      release();
+    }
+  };
+
   const back = () => go("menu");
   const current = menuItems[selected];
+  const screenProps = { onBack: back, onEvent: onScreenEvent };
 
   return (
-    <div className="kh">
+    <div
+      className={`kh${unleashed ? " kh-unleashed" : ""}${charging ? " kh-charging" : ""}`}
+      onPointerMove={onPointerMove}
+      onPointerLeave={resetTilt}
+    >
       <div className="kh-speed" aria-hidden="true" />
+      <Embers boost={unleashed} />
       <div key={screen} className="kh-vert" aria-hidden="true">{screenKanji[screen]}</div>
 
       <header className="kh-top">
@@ -211,7 +489,26 @@ export default function Kaiho() {
           <span><span className="kh-brand-name">BIMO GHANIS · </span>解放</span>
         </button>
         <div className="kh-actions">
-          <CvButton />
+          <button
+            type="button"
+            className="kh-icon-btn"
+            onClick={() => setPanelOpen(true)}
+            aria-label={`Achievements, ${unlocked.size} of ${achievementDefs.length} unlocked`}
+          >
+            <FiAward aria-hidden="true" />
+            <span>{unlocked.size}/{achievementDefs.length}</span>
+          </button>
+          <button
+            type="button"
+            className="kh-icon-btn"
+            onClick={toggleSound}
+            aria-pressed={sound}
+            aria-label={sound ? "Turn sound off" : "Turn sound on"}
+            data-goatcounter-click="kaiho-sound"
+          >
+            {sound ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}
+          </button>
+          <CvButton onDownload={() => onScreenEvent("cv")} />
           <button
             type="button"
             className="kh-btn kh-btn-ghost"
@@ -234,8 +531,8 @@ export default function Kaiho() {
                   type="button"
                   className="kh-item"
                   aria-current={index === selected ? "true" : undefined}
-                  onMouseEnter={() => setSelected(index)}
-                  onFocus={() => setSelected(index)}
+                  onMouseEnter={() => select(index)}
+                  onFocus={() => select(index)}
                   onClick={() => go(item.key)}
                   data-goatcounter-click={`kaiho-menu-${item.key}`}
                 >
@@ -249,10 +546,10 @@ export default function Kaiho() {
               {current.desc[1]}
             </p>
 
-            <div ref={stageRef} className="kh-stage" aria-hidden="true">
-              <div className="kh-aura" />
-              <img className="kh-figure" src={avatar} alt="" />
-              <span className="kh-stage-kanji">ビモ</span>
+            <div ref={stageRef} className="kh-stage">
+              <div className="kh-aura" aria-hidden="true" />
+              <img className="kh-figure" src={avatar} alt="" onClick={tapFigure} draggable="false" />
+              <span className="kh-stage-kanji" aria-hidden="true">ビモ</span>
             </div>
 
             <div className="kh-plate">
@@ -279,29 +576,56 @@ export default function Kaiho() {
             </aside>
           </section>
         )}
-        {screen === "profile" && <Profile onBack={back} />}
-        {screen === "missions" && <Missions onBack={back} />}
-        {screen === "arsenal" && <Arsenal onBack={back} />}
-        {screen === "certified" && <Certified onBack={back} />}
-        {screen === "contact" && <Contact onBack={back} />}
+        {screen === "profile" && <Profile {...screenProps} />}
+        {screen === "missions" && <Missions {...screenProps} />}
+        {screen === "arsenal" && <Arsenal {...screenProps} />}
+        {screen === "certified" && <Certified {...screenProps} />}
+        {screen === "contact" && <Contact {...screenProps} />}
       </main>
 
-      <footer className="kh-bottom">
-        <span>{screen === "menu" ? "I turn messy data into systems people can trust." : "Press Esc to return to the menu."}</span>
-        <span className="kh-keys" aria-hidden="true">
+      <footer className="kh-bottom" aria-hidden="true">
+        <span className="kh-keys">
           <span><kbd>↑↓</kbd>Select</span>
-          {screen === "menu" && <span><kbd>⏎</kbd>Confirm</span>}
-          {screen !== "menu" && <span><kbd>Esc</kbd>Back</span>}
+          {screen === "menu" ? <span><kbd>⏎</kbd>Confirm</span> : <span><kbd>Esc</kbd>Back</span>}
           <span><kbd>1-5</kbd>Jump</span>
+          {screen === "menu" && <span><kbd>␣</kbd>Hold ???</span>}
         </span>
       </footer>
 
+      {charging && (
+        <div className="kh-charge" aria-hidden="true">
+          <span>集中</span>
+          <i />
+        </div>
+      )}
+      {unleashed && (
+        <>
+          <div className="kh-flash" aria-hidden="true" />
+          <div className="kh-slam" aria-hidden="true">解放</div>
+        </>
+      )}
+
+      <div className="kh-toasts" role="status" aria-live="polite">
+        {toasts.map((toast) => (
+          <div key={toast.key} className="kh-toast">
+            <span className="kh-medal" aria-hidden="true">{toast.def.jp}</span>
+            <span>
+              <em>Achievement unlocked · 実績解除</em>
+              <strong>{toast.def.title}</strong>
+              <span>{toast.def.desc}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {panelOpen && <AchievementsPanel unlocked={unlocked} onClose={() => setPanelOpen(false)} />}
       {wiping && <div className="kh-wipe" aria-hidden="true" />}
       {intro && (
         <div className="kh-intro" aria-hidden="true">
           <span>始動</span>
         </div>
       )}
+      {!started && <StartScreen onStart={start} />}
     </div>
   );
 }

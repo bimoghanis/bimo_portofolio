@@ -6,6 +6,7 @@ import { projects } from "../../data/projects";
 import { visibleCertificates, issuerMark, formatCertificateDate } from "../../data/certificates";
 import { education, skillGroups } from "../../data/profile";
 import { mailtoLink, whatsappLink, linkedinLink, githubLink, cvFiles, email } from "../../data/contact";
+import Decode from "./Decode";
 
 /* Formal kanji numerals, as used for chapter numbers */
 const kanjiNumerals = ["壱", "弐", "参", "肆", "伍", "陸", "漆", "捌", "玖", "拾"];
@@ -27,6 +28,16 @@ function useListKeys(length, setIndex) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [length, setIndex]);
+}
+
+/* Tell the shell which item is in view (for achievements); changes after the first also make the select sound */
+function useReportItem(onEvent, type, value) {
+  const first = useRef(true);
+  useEffect(() => {
+    onEvent(type, value);
+    if (first.current) first.current = false;
+    else onEvent("select");
+  }, [onEvent, type, value]);
 }
 
 /* On narrow screens the detail panel sits under the list, so bring it into view after a tap */
@@ -54,7 +65,7 @@ export function ScreenHead({ title, sub, onBack }) {
         <FiArrowLeft aria-hidden="true" /> 戻る · MENU
       </button>
       <div className="kh-screen-head">
-        <h1 ref={headingRef} tabIndex={-1} className="kh-title">{title}</h1>
+        <h1 ref={headingRef} tabIndex={-1} className="kh-title"><Decode text={title} /></h1>
         <p className="kh-sub">{sub}</p>
       </div>
     </header>
@@ -90,9 +101,10 @@ ExternalButton.propTypes = {
   track: PropTypes.string,
 };
 
-export function Missions({ onBack }) {
+export function Missions({ onBack, onEvent }) {
   const [index, setIndex] = useState(0);
   useListKeys(experiences.length, setIndex);
+  useReportItem(onEvent, "mission", index);
   const panelRef = useRevealPanel(index);
   const job = experiences[index];
 
@@ -136,7 +148,7 @@ export function Missions({ onBack }) {
   );
 }
 
-Missions.propTypes = { onBack: PropTypes.func.isRequired };
+Missions.propTypes = { onBack: PropTypes.func.isRequired, onEvent: PropTypes.func.isRequired };
 
 const arsenalFilters = [
   { key: "All", label: "All", test: () => true },
@@ -150,13 +162,14 @@ const arsenalFilters = [
 /* Featured projects first, then the rest in their usual order */
 const orderedProjects = [...projects].sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99));
 
-export function Arsenal({ onBack }) {
+export function Arsenal({ onBack, onEvent }) {
   const [filter, setFilter] = useState("All");
   const [index, setIndex] = useState(0);
   const list = useMemo(() => orderedProjects.filter(arsenalFilters.find((f) => f.key === filter).test), [filter]);
   useListKeys(list.length, setIndex);
   const panelRef = useRevealPanel(index);
   const project = list[Math.min(index, list.length - 1)];
+  useReportItem(onEvent, "project", project.title);
   const links = [
     project.demo && project.demo !== "#" ? { label: project.actionLabel ?? "Open", href: project.demo } : null,
     project.github ? { label: "GitHub", href: project.github } : null,
@@ -209,7 +222,7 @@ export function Arsenal({ onBack }) {
 
         <article key={project.title} ref={panelRef} className="kh-panel" aria-live="polite">
           {project.image && (
-            <div className="kh-cover">
+            <div className="kh-cover" data-tilt>
               <img src={project.image} alt={`${project.title} cover`} />
             </div>
           )}
@@ -257,9 +270,9 @@ export function Arsenal({ onBack }) {
   );
 }
 
-Arsenal.propTypes = { onBack: PropTypes.func.isRequired };
+Arsenal.propTypes = { onBack: PropTypes.func.isRequired, onEvent: PropTypes.func.isRequired };
 
-export function Certified({ onBack }) {
+export function Certified({ onBack, onEvent }) {
   return (
     <section className="kh-screen" aria-labelledby="kh-certified">
       <ScreenHead title="Certified" sub={`資格 · ${visibleCertificates.length} UNLOCKED`} onBack={onBack} />
@@ -272,6 +285,8 @@ export function Certified({ onBack }) {
             target="_blank"
             rel="noopener noreferrer"
             className="kh-trophy"
+            data-tilt
+            onClick={() => onEvent("cert")}
             style={{ animationDelay: `${Math.min(i, 12) * 35}ms` }}
             data-goatcounter-click={`kaiho-certificate-${cert.title}`}
           >
@@ -289,7 +304,7 @@ export function Certified({ onBack }) {
   );
 }
 
-Certified.propTypes = { onBack: PropTypes.func.isRequired };
+Certified.propTypes = { onBack: PropTypes.func.isRequired, onEvent: PropTypes.func.isRequired };
 
 export function Profile({ onBack }) {
   return (
@@ -339,9 +354,9 @@ export function Profile({ onBack }) {
   );
 }
 
-Profile.propTypes = { onBack: PropTypes.func.isRequired };
+Profile.propTypes = { onBack: PropTypes.func.isRequired, onEvent: PropTypes.func };
 
-export function Contact({ onBack }) {
+export function Contact({ onBack, onEvent }) {
   const channels = [
     { label: "Email", note: email, href: mailtoLink },
     { label: "WhatsApp", note: "Chat directly", href: whatsappLink },
@@ -360,6 +375,7 @@ export function Contact({ onBack }) {
             key={channel.label}
             href={channel.href}
             data-goatcounter-click={`kaiho-contact-${channel.label.toLowerCase()}`}
+            onClick={() => onEvent("contact")}
             {...(/^https?:/.test(channel.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             <span>
@@ -370,7 +386,7 @@ export function Contact({ onBack }) {
           </a>
         ))}
         {cvFiles.map((cv) => (
-          <a key={cv.download} href={cv.file} download={cv.download} data-goatcounter-click={`cv-download-${cv.download}`}>
+          <a key={cv.download} href={cv.file} download={cv.download} onClick={() => onEvent("cv")} data-goatcounter-click={`cv-download-${cv.download}`}>
             <span>
               {cv.label}
               <small>PDF download</small>
@@ -383,4 +399,4 @@ export function Contact({ onBack }) {
   );
 }
 
-Contact.propTypes = { onBack: PropTypes.func.isRequired };
+Contact.propTypes = { onBack: PropTypes.func.isRequired, onEvent: PropTypes.func.isRequired };
